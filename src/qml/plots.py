@@ -1,0 +1,154 @@
+"""Matplotlib figures. Palette: fixed categorical order, validated CVD-safe default."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
+
+plt.rcParams.update(
+    {
+        "figure.dpi": 110,
+        "savefig.dpi": 150,
+        "axes.edgecolor": TEXT2,
+        "axes.labelcolor": TEXT,
+        "axes.titlesize": 11,
+        "axes.labelsize": 9,
+        "xtick.color": TEXT2,
+        "ytick.color": TEXT2,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+        "axes.grid": True,
+        "grid.color": GRID,
+        "grid.linewidth": 0.6,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "legend.frameon": False,
+        "legend.fontsize": 8,
+        "lines.linewidth": 2,
+    }
+)
+
+
+def _save(fig, path: Path, source_note: str):
+    fig.text(0.01, 0.005, source_note, fontsize=6.5, color=TEXT2, ha="left", va="bottom")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def plot_overview(grid: pd.DataFrame, path: Path, note: str):
+    t = pd.to_datetime(grid["t_us"], unit="us", utc=True)
+    fig, axes = plt.subplots(3, 1, figsize=(10, 7), sharex=True)
+    axes[0].plot(t, grid["mid"], color=SERIES[0], lw=1)
+    axes[0].set_ylabel("Mid price (USDT)")
+    axes[0].set_title("BTCUSDT top of book over the day (1-second as-of samples)")
+    axes[1].plot(t, grid["spread_bps"], color=SERIES[0], lw=0.6)
+    axes[1].set_ylabel("Spread (bps)")
+    axes[2].plot(t, grid["quote_rate"].rolling(60, min_periods=1).mean(), color=SERIES[0], lw=0.8)
+    axes[2].set_ylabel("Quote updates / s\n(trailing 1-min mean)")
+    axes[2].set_xlabel("Time (UTC)")
+    for name, ts in grid.attrs.get("split_edges", []):
+        for ax in axes:
+            ax.axvline(pd.to_datetime(ts, unit="us", utc=True), color=TEXT2, lw=0.8, ls="--")
+        axes[0].annotate(name, (pd.to_datetime(ts, unit="us", utc=True), axes[0].get_ylim()[1]),
+                         fontsize=7, color=TEXT2, va="top", ha="left")
+    _save(fig, path, note)
+
+
+def plot_distributions(events: pd.DataFrame, path: Path, note: str):
+    fig, axes = plt.subplots(2, 2, figsize=(10, 6.5))
+    ax = axes[0, 0]
+    ticks = np.round(events["spread"].to_numpy() / 0.01).astype(int)
+    vc = pd.Series(ticks).value_counts().sort_index()
+    vc = vc[vc.index <= 20]
+    ax.bar(vc.index, vc.values / len(ticks) * 100, color=SERIES[0], width=0.8)
+    ax.set_yscale("log")
+    ax.set_xlabel("Spread (ticks of 0.01 USDT)")
+    ax.set_ylabel("% of quote updates (log)")
+    ax.set_title("Quoted spread")
+    ax = axes[0, 1]
+    ax.hist(events["obi"], bins=100, color=SERIES[0])
+    ax.set_xlabel("Level-1 order book imbalance")
+    ax.set_ylabel("Quote updates")
+    ax.set_title("Order book imbalance")
+    ax = axes[1, 0]
+    lat = events["latency_us"].to_numpy() / 1000
+    hi = np.quantile(lat, 0.999)
+    ax.hist(lat[lat <= hi], bins=150, color=SERIES[0])
+    ax.set_yscale("log")
+    ax.set_xlabel("local_timestamp - timestamp (ms), clipped at 99.9th pct")
+    ax.set_ylabel("Quote updates (log)")
+    ax.set_title("Exchange-to-capture delay")
+    ax = axes[1, 1]
+    ofi = events["ofi_1000ms"].to_numpy()
+    lo, hi = np.quantile(ofi, [0.005, 0.995])
+    ax.hist(ofi[(ofi >= lo) & (ofi <= hi)], bins=150, color=SERIES[0])
+    ax.set_yscale("log")
+    ax.set_xlabel("OFI over trailing 1 s (BTC), 0.5–99.5th pct")
+    ax.set_ylabel("Quote updates (log)")
+    ax.set_title("Order flow imbalance")
+    _save(fig, path, note)
+
+
+def plot_quantile_panels(tables: dict, feature_label: str, path: Path, note: str, horizons):
+    fig, axes = plt.subplots(1, len(horizons), figsize=(12, 3.4), sharey=False)
+    for ax, h in zip(np.atleast_1d(axes), horizons):
+        for k, (split, color) in enumerate([("train", SERIES[0]), ("test", SERIES[1])]):
+            t = tables.get((h, split))
+            if t is None:
+                continue
+            ax.errorbar(t["bin"] + 1 + (k - 0.5) * 0.2, t["y_mean"], yerr=1.96 * t["y_se"],
+                        fmt="o", ms=4, color=color, lw=1.2, capsize=0, label=split)
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_title(f"+{h} ms")
+        ax.set_xlabel(f"{feature_label} decile")
+    np.atleast_1d(axes)[0].set_ylabel("Mean forward mid return (bps)\n±1.96 s.e.")
+    np.atleast_1d(axes)[0].legend(loc="upper left")
+    fig.suptitle(f"Forward mid return by {feature_label} decile at decision time", fontsize=11)
+    _save(fig, path, note)
+
+
+def plot_contemp_vs_pred(df: pd.DataFrame, path: Path, note: str):
+    """df columns: feature, horizon_ms, kind (contemporaneous/predictive), corr."""
+    feats = list(dict.fromkeys(df["feature"]))
+    fig, axes = plt.subplots(1, len(feats), figsize=(4 * len(feats), 3.4), sharey=True)
+    for ax, f in zip(np.atleast_1d(axes), feats):
+        d = df[df["feature"] == f]
+        hs = sorted(d["horizon_ms"].unique())
+        x = np.arange(len(hs))
+        for k, (kind, color) in enumerate([("contemporaneous", SERIES[0]), ("predictive", SERIES[1])]):
+            v = [d[(d.horizon_ms == h) & (d.kind == kind)]["corr"].mean() for h in hs]
+            ax.bar(x + (k - 0.5) * 0.38, v, width=0.36, color=color, label=kind)
+        ax.set_xticks(x, [f"{h} ms" for h in hs])
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_title(f)
+    np.atleast_1d(axes)[0].set_ylabel("Pearson correlation with mid return\n(test period)")
+    np.atleast_1d(axes)[0].legend(loc="upper right")
+    _save(fig, path, note)
+
+
+def plot_latency_sensitivity(df: pd.DataFrame, path: Path, note: str):
+    """Hit rate vs reaction delay; x on symlog because delays span 0..250 ms."""
+    hs = sorted(df["horizon_ms"].unique())
+    fig, axes = plt.subplots(1, len(hs), figsize=(10, 3.6), sharey=True)
+    for ax, h in zip(np.atleast_1d(axes), hs):
+        for k, f in enumerate(sorted(df["feature"].unique())):
+            d = df[(df.horizon_ms == h) & (df.feature == f)].sort_values("delay_ms")
+            ax.plot(d["delay_ms"], d["hit_rate"], marker="o", ms=5, color=SERIES[k], label=f.upper())
+        ax.axhline(0.5, color=TEXT2, lw=0.8, ls="--")
+        ax.set_xscale("symlog", linthresh=1)
+        ax.set_xlabel("Reaction delay d (ms), symlog")
+        ax.set_title(f"Sign hit rate of return over (t+d, t+d+{h} ms]")
+    np.atleast_1d(axes)[0].set_ylabel("Hit rate (non-zero signal & return)")
+    np.atleast_1d(axes)[0].legend(loc="lower left")
+    _save(fig, path, note)

@@ -1,0 +1,94 @@
+# Research plan
+
+## 1. Questions
+
+Using free, publicly downloadable tick data (Tardis.dev, first day of each month),
+we study the top of the limit order book (LOB) of a very liquid crypto spot market
+(Binance BTCUSDT):
+
+* **Q1 – Price formation (contemporaneous).** How much of the mid-price change over
+  an interval is explained by order flow imbalance (OFI) measured over the *same*
+  interval? (Replication target: Cont, Kukanov & Stoikov 2014.)
+* **Q2 – Short-horizon predictability.** Do quantities observable at time *t*
+  (queue imbalance, weighted mid, trailing OFI) predict the mid-price change over
+  (t, t+h] for h ∈ {100 ms, 500 ms, 1 s, 5 s} *out of sample*?
+* **Q3 – Latency.** How fast does any predictability decay when the reaction is
+  delayed by *d* milliseconds, and how does the data's own timestamping (exchange
+  vs capture clocks, conflation) bound what can be measured?
+* **Q4 – Costs (Phase 2+).** Is any predictability economically meaningful once
+  spread, fees and latency are accounted for?
+
+Hypotheses (stated before looking at results; to be reported whether supported or not):
+
+* H1: Same-interval OFI explains a large share of mid changes, increasing with h.
+* H2: Level-1 queue imbalance has positive out-of-sample predictive correlation
+  with the next mid move (Gould & Bonart 2016; Cartea, Donnelly & Jaimungal 2018).
+* H3: Predictive correlations are much smaller than contemporaneous ones.
+* H4: Predictive magnitudes are far below round-trip taker costs.
+
+## 2. Prior work (selected)
+
+| Topic | Reference | Relevance |
+|---|---|---|
+| OFI and price impact | Cont, Kukanov & Stoikov (2014), *J. Financial Econometrics* 12(1) | OFI definition used here; linear contemporaneous impact |
+| Multi-level OFI | Xu, Gould & Howison (2018), arXiv:1907.06230 | Phase 2 extension (needs depth data) |
+| Cross-impact of OFI | Cont, Cucuringu & Zhang (2023), *Quantitative Finance* 23(1) | Contemporaneous vs forward-looking OFI, cross-asset |
+| Queue imbalance | Gould & Bonart (2016), *Market Microstructure and Liquidity* 2(2) | Imbalance as one-tick-ahead predictor |
+| Order-book signals | Cartea, Donnelly & Jaimungal (2018), *Applied Math. Finance* 25(1) | Volume imbalance in trading strategies |
+| Micro-price | Stoikov (2018), *Quantitative Finance* 18(12) | Proper micro-price; we only implement the weighted mid in Phase 1 |
+| Deep LOB models | Zhang, Zohren & Roberts (2019), *IEEE TSP* (DeepLOB); Kolm, Turiel & Westray (2023), *Mathematical Finance* | Phase 3+ benchmarks |
+| Universal features | Sirignano & Cont (2019), *Quantitative Finance* 19(9) | Cross-asset model universality |
+| Benchmark data | Ntakaris et al. (2018), *J. Forecasting* (FI-2010) | Known leakage/overlap pitfalls in LOB benchmarks |
+| Textbooks | Hasbrouck (2007) *Empirical Market Microstructure*; Bouchaud, Bonart, Donier & Gould (2018) *Trades, Quotes and Prices*; Cartea, Jaimungal & Penalva (2015) *Algorithmic and High-Frequency Trading* | Background, notation |
+| Leakage / CV | López de Prado (2018) *Advances in Financial Machine Learning* (purging, embargo) | Split design |
+| OOS R² | Campbell & Thompson (2008), *Review of Financial Studies* 21(4) | Zero-forecast benchmark |
+
+Existing open-source tools surveyed (none of their code is vendored here):
+
+* `tardis-dev` Python client / `tardis-machine` – data access (we use plain HTTPS instead to avoid a dependency).
+* `hftbacktest` (nkaz001) – queue-position- and latency-aware backtester; candidate for Phase 3.
+* ABIDES (J.P. Morgan AI Research) – agent-based market simulator.
+* LOBSTER – academic NASDAQ LOB data (not free; not used).
+
+The reference list was compiled from the author's knowledge; bibliographic details
+should be verified before citing (tracked as an open item).
+
+## 3. Data
+
+See [data-source.md](data-source.md). Phase 1 uses **one day**: Binance spot
+BTCUSDT `quotes`, 2025-11-01 (UTC). One day is enough to build and validate the
+pipeline; it is **not** enough for general conclusions.
+
+## 4. Methodology and leakage controls
+
+* **Clocks.** `timestamp` (exchange) and `local_timestamp` (capture) are kept
+  separately. All decisions, features and labels use the **capture clock**,
+  because a live system can only act on information once it has arrived. The
+  difference is analysed as latency.
+* **Ordering.** Events are sorted by `local_timestamp`, ties broken by capture
+  order; inversions in either clock are counted.
+* **Causal cleaning.** Outlier filters use only past observations.
+* **Point-in-time sampling.** Features are sampled on a 100 ms grid as-of the
+  last event with `local_timestamp <= t`; the quote's age is recorded.
+* **Labels.** `ret_h(t) = log(mid(asof(t+h)) / mid(asof(t)))` in bps; NaN if t+h
+  is past the end of the data (no padding across the day boundary).
+* **Overlap.** Labels on a 100 ms grid overlap for h > 100 ms. All reported
+  statistics use a non-overlapping sub-sample (stride ≥ h).
+* **Splits.** Chronological 60/20/20 (train/val/test) within the day; a sample is
+  kept only if its whole label window lies inside its split (purge = max h = 5 s).
+  Any coefficient (univariate OLS) is fit on train only and evaluated on val/test.
+* **Contemporaneous vs predictive.** Reported side by side:
+  contemporaneous = feature over (t−h, t] vs return over (t−h, t];
+  predictive = feature at t vs return over (t, t+h].
+* **Reproducibility.** Raw file SHA-256, library versions and split boundaries
+  are written to `reports/phase1/run_metadata.json`. No randomness is used.
+
+## 5. Phases
+
+* **Phase 1 (this release).** Data pipeline, features, labels, descriptive and
+  univariate predictive statistics on one day.
+* **Phase 2 (not started).** Multi-day panel (first-of-month days), trades +
+  `book_snapshot_25` / `incremental_book_L2`, multi-level OFI, Stoikov micro-price,
+  regime/stationarity analysis, walk-forward evaluation.
+* **Phase 3 (not started).** Models (linear → tree → DeepLOB-style), latency-
+  and queue-aware simulation, transaction-cost analysis. No live trading, ever.
