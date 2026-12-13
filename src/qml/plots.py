@@ -40,7 +40,7 @@ plt.rcParams.update(
 
 def _save(fig, path: Path, source_note: str):
     fig.text(0.01, 0.005, source_note, fontsize=6.5, color=TEXT2, ha="left", va="bottom")
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.tight_layout(rect=(0, 0.03 * (1 + source_note.count("\n")), 1, 1))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path)
     plt.close(fig)
@@ -147,8 +147,86 @@ def plot_latency_sensitivity(df: pd.DataFrame, path: Path, note: str):
             ax.plot(d["delay_ms"], d["hit_rate"], marker="o", ms=5, color=SERIES[k], label=f.upper())
         ax.axhline(0.5, color=TEXT2, lw=0.8, ls="--")
         ax.set_xscale("symlog", linthresh=1)
+        ax.set_xlim(0, df["delay_ms"].max() * 1.15)
         ax.set_xlabel("Reaction delay d (ms), symlog")
         ax.set_title(f"Sign hit rate of return over (t+d, t+d+{h} ms]")
     np.atleast_1d(axes)[0].set_ylabel("Hit rate (non-zero signal & return)")
     np.atleast_1d(axes)[0].legend(loc="lower left")
+    _save(fig, path, note)
+
+
+def plot_trade_locations(tab: pd.DataFrame, path: Path, note: str):
+    """tab: index = location, columns = series (e.g. all trades / first fills), values = share."""
+    order = ["below_bid", "at_bid", "inside", "at_ask", "above_ask"]
+    tab = tab.reindex(order)
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    y = np.arange(len(order))
+    for k, col in enumerate(tab.columns):
+        ax.barh(y + (k - 0.5) * 0.38, tab[col] * 100, height=0.36, color=SERIES[k], label=col)
+        for yi, v in zip(y, tab[col]):
+            ax.text(v * 100 + 0.6, yi + (k - 0.5) * 0.38, f"{v * 100:.1f}%", va="center", fontsize=7, color=TEXT)
+    ax.set_yticks(y, [o.replace("_", " ") for o in order])
+    ax.set_xlabel("Share of trades (%)")
+    ax.set_title("Trade price relative to the conflated BBO prevailing at trade time (exchange clock)")
+    ax.legend(loc="lower right")
+    _save(fig, path, note)
+
+
+def plot_ci_bars(df: pd.DataFrame, x: str, group: str, path: Path, ylabel: str, title: str, note: str,
+                 ref: float | None = 0.0):
+    """Grouped bars of df['point'] with [lo, hi] error bars."""
+    xs = list(dict.fromkeys(df[x]))
+    gs = list(dict.fromkeys(df[group]))
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    w = 0.8 / len(gs)
+    for k, gname in enumerate(gs):
+        d = df[df[group] == gname].set_index(x).reindex(xs)
+        pos = np.arange(len(xs)) + (k - (len(gs) - 1) / 2) * w
+        ax.bar(pos, d["point"], width=w * 0.92, color=SERIES[k], label=gname)
+        ax.errorbar(pos, d["point"], yerr=[d["point"] - d["lo"], d["hi"] - d["point"]], fmt="none",
+                    ecolor=TEXT, elinewidth=1, capsize=0)
+    if ref is not None:
+        ax.axhline(ref, color=TEXT2, lw=0.8)
+    ax.set_xticks(np.arange(len(xs)), [str(v) for v in xs])
+    ax.set_xlabel(x.replace("_", " "))
+    ax.set_ylabel(ylabel)
+    ax.set_title(title)
+    ax.legend(loc="upper left")
+    _save(fig, path, note)
+
+
+def plot_microprice(adj: pd.DataFrame, path: Path, note: str):
+    """adj: imb_mid plus one column per adjustment series ending in ' − mid' (ticks)."""
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    # the all-jumps variant (hundreds of ticks, see microprice_mse.csv) would flatten the others
+    cols = [c for c in adj.columns if c.endswith(" − mid") and "all jumps" not in c]
+    for k, c in enumerate(cols):
+        ax.plot(adj["imb_mid"], adj[c], color=SERIES[k], marker="o", ms=5, label=c)
+    ax.axhline(0, color=TEXT2, lw=0.8)
+    ax.set_xlabel("Imbalance I = q_bid / (q_bid + q_ask), bin centre")
+    ax.set_ylabel("Adjustment to mid (ticks)")
+    ax.set_title("Micro-price adjustment by imbalance (1-tick spread, train)")
+    ax.legend(loc="upper left")
+    _save(fig, path, note)
+
+
+def plot_conflation(df: pd.DataFrame, path: Path, note: str):
+    """df columns: feed, feature, horizon_ms, delay_ms, hit_rate."""
+    hs = sorted(df["horizon_ms"].unique())
+    feats = list(dict.fromkeys(df["feature"]))
+    fig, axes = plt.subplots(len(feats), len(hs), figsize=(10, 3.2 * len(feats)), squeeze=False)
+    for r, f in enumerate(feats):
+        for c, h in enumerate(hs):
+            ax = axes[r, c]
+            for k, feed in enumerate(dict.fromkeys(df["feed"])):
+                d = df[(df.feature == f) & (df.horizon_ms == h) & (df.feed == feed)].sort_values("delay_ms")
+                ax.plot(d["delay_ms"], d["hit_rate"], marker="o", ms=5, color=SERIES[k], label=feed)
+            ax.axhline(0.5, color=TEXT2, lw=0.8, ls="--")
+            ax.set_xscale("symlog", linthresh=1)
+            ax.set_xlim(0, df["delay_ms"].max() * 1.15)
+            ax.set_title(f"{f.upper()}, return over (t+d, t+d+{h} ms]")
+            ax.set_xlabel("Reaction delay d (ms), symlog")
+            if c == 0:
+                ax.set_ylabel("Sign hit rate")
+    axes[0, 0].legend(loc="lower left")
     _save(fig, path, note)

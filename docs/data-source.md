@@ -1,4 +1,9 @@
-# Data source: Tardis.dev free CSV datasets
+# Data sources
+
+Two free, key-less sources are used: Tardis.dev free CSV samples (Phase 1+) and
+the Binance public data archive (Phase 2+, see the second half of this page).
+
+# 1. Tardis.dev free CSV datasets
 
 Checked on 2026-12-03/04 from this project's build environment.
 
@@ -13,10 +18,12 @@ Checked on 2026-12-03/04 from this project's build environment.
   day of each month are available"* (observed for 2024-11-02).
 * Successful requests answer HTTP 302 to a signed URL on
   `s3.us-east-1.wasabisys.com`; clients must follow redirects.
-* Anonymous access is **rate limited**: we observed HTTP 429 responses and once a
-  `"This account has reached its data transfer limit"` (code 277) response, which
-  appears to be applied per source IP. `qml.data.download` retries 429 with
-  back-off; if you get code 277, wait or use another network.
+* Anonymous access is **rate limited**: we observed HTTP 429 responses and
+  `"This account has reached its data transfer limit"` (code 277) responses, which
+  appear to be applied per source IP/network. On 2026-12-13 every request from
+  this project's environment returned code 277 with `retryAfterSeconds` ≈ 1.08 M
+  (≈ 12.5 days). `qml.data.download` retries 429 with back-off; if you get code
+  277, wait or use another network.
 
 ## `quotes` schema (observed in the downloaded file)
 
@@ -56,3 +63,47 @@ row position is the tie-breaker (we keep it as `seq`).
 * Only aggregate statistics and figures derived from the data are published in
   `reports/`, with attribution. If Tardis.dev's terms are found to restrict this,
   those files will be removed (open item: confirm with Tardis.dev).
+
+# 2. Binance public data archive (data.binance.vision)
+
+Checked on 2026-12-13.
+
+* Daily zip files at `https://data.binance.vision/data/{spot|futures/um}/daily/{data_type}/{SYMBOL}/{SYMBOL}-{data_type}-{YYYY-MM-DD}.zip`,
+  each with a `.CHECKSUM` file containing its SHA-256. No API key.
+  `qml.binance_archive.download` verifies every file against it.
+* Every calendar day is available for spot `trades`; USD-M futures `bookTicker`
+  exists for older dates only (found: 2023-11-01, 2024-03-01; 2025-11-01 → 404).
+
+## Spot `trades` (no header row)
+
+| column | meaning |
+|---|---|
+| trade_id | sequential trade id |
+| price, qty, quote_qty | price (USDT), base quantity (BTC), quote quantity |
+| time | exchange trade time; **microseconds** in the 2025 file (Binance spot archives switched from ms to µs on 2025-01-01, so the loader infers the unit from magnitude) |
+| is_buyer_maker | True: buyer was the resting order, so the **seller was the aggressor** |
+| is_best_match | always True in our file |
+
+2025-11-01: 1,994,214 trades, ids contiguous, no time inversions. There is **no
+capture timestamp**: trades are placed on the decision clock at time + δ
+(δ = 5 ms by default, see docs/phase2-plan.md).
+
+## USD-M futures `bookTicker` (header row)
+
+| column | meaning |
+|---|---|
+| update_id | order-book update id (strictly increasing in our file) |
+| best_bid_price, best_bid_qty, best_ask_price, best_ask_qty | top of book |
+| transaction_time | matching-engine time, ms |
+| event_time | time the event was published, ms |
+
+2023-11-01: 11,724,531 rows (1.1 GB unzipped), not conflated: median
+inter-arrival 1 ms; 13,068 exact duplicates removed in cleaning. No capture
+timestamp; `event_time` is used as the decision clock (proxy).
+
+## Terms
+
+Binance publishes these files for public download. We have not found a statement
+that explicitly permits redistribution, so the same policy applies as for
+Tardis.dev: raw and row-level processed data are never committed; only aggregate
+statistics and figures are. Reviewing Binance's terms is an open item.

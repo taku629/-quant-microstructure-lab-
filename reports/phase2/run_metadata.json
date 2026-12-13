@@ -1,0 +1,95 @@
+{
+  "version": "0.1.0",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "bootstrap": {
+    "n_boot": 1000,
+    "seed": 20261213,
+    "block_seconds": 60.0
+  },
+  "trade_delay_ms": 5.0,
+  "inputs": {
+    "tardis_quotes": {
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2025/11/01/BTCUSDT.csv.gz",
+      "sha256": "72d192f5389dab8e91c953bd2cec02fa0b277c9b95873659350a91c03976b2e8"
+    },
+    "binance_spot_trades": {
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2025-11-01.zip",
+      "sha256": "bc255b303745b61094aab214d716a681ecefa8064548af91615bca6e8f969833"
+    },
+    "binance_futures_bookticker": {
+      "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-11-01.zip",
+      "sha256": "b941f13c68f41b55bbdf0e29e4746471fe5b1993744455c45e1b728efd698a13"
+    }
+  },
+  "trades_validation": {
+    "n_input": 1994214,
+    "n_missing": 0,
+    "n_nonpositive": 0,
+    "n_duplicate_ids": 0,
+    "n_id_gaps": 0,
+    "n_missing_ids": 0,
+    "n_time_inversions": 0,
+    "n_output": 1994214
+  },
+  "trade_alignment": {
+    "n_trades": 1994214,
+    "n_taker_groups": 377514,
+    "share_outside_bbo_all": 0.5213046343070503,
+    "share_outside_bbo_first_fill": 0.13405860444910653,
+    "median_dist_ticks_outside_first_fill": 300.99999999947613,
+    "aggressor_consistent_share_at_touch": 0.9997545772908479
+  },
+  "microprice": {
+    "n_imb": 10,
+    "n_spread": 1,
+    "iterations": 6,
+    "variants": {
+      "Stoikov micro-price (|\u0394M| \u2264 1 tick)": {
+        "last_iteration_change_ticks": 0.008033139685436397,
+        "n_train_mid_changes": 7857,
+        "n_discarded": 6797
+      },
+      "Stoikov micro-price (all jumps)": {
+        "last_iteration_change_ticks": 93.27397467808737,
+        "n_train_mid_changes": 7857,
+        "n_discarded": 0
+      }
+    },
+    "share_test_samples_outside_state_space": 0.0001157809424568716
+  },
+  "mean_spread_bps_test": 0.0009280052020045432,
+  "conflation": {
+    "cleaning": {
+      "n_input": 11724531,
+      "n_missing": 0,
+      "n_nonpositive": 0,
+      "n_duplicates": 13068,
+      "n_local_ts_inversions": 0,
+      "n_exchange_ts_inversions": 0,
+      "n_crossed_or_locked": 0,
+      "n_price_outliers": 0,
+      "n_negative_latency": 0,
+      "n_output": 11711463,
+      "notes": []
+    },
+    "n_tick_updates": 11711463,
+    "n_conflated_updates": 753288,
+    "tick_interarrival_ms": {
+      "p10": 0.0,
+      "p50": 1.0,
+      "p90": 16.0,
+      "p99": 110.0
+    },
+    "share_updates_same_ms_as_previous": 0.4610109310007581,
+    "n_mid_changes_tick": 382352,
+    "n_mid_changes_conflated": 78005,
+    "event_minus_transaction_ms": {
+      "p50": 6.0,
+      "p99": 12.0,
+      "max": 1765.0
+    },
+    "spread_1tick_share": 0.955461499558168
+  }
+}

@@ -84,6 +84,11 @@ the conflated feed (snapshots ~14.4 ms after each 100 ms boundary) mean no new
 update arrives within 10 ms of a grid point. **This is an artefact of the data's
 time resolution, not evidence that the signals are robust to latency.**
 
+*Update (Phase 2):* the cause is specifically that the **label** is measured on
+the conflated feed. With labels from a tick-by-tick feed, the same signal
+decays within the first 10–50 ms even when the feature comes from a 100 ms
+conflated feed; see [results-phase2.md](results-phase2.md), section G.
+
 ## Hypotheses
 
 * **H1 (contemporaneous OFI explains mid changes, increasing with h): supported**

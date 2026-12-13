@@ -87,8 +87,10 @@ pipeline; it is **not** enough for general conclusions.
 
 * **Phase 1 (this release).** Data pipeline, features, labels, descriptive and
   univariate predictive statistics on one day.
-* **Phase 2 (not started).** Multi-day panel (first-of-month days), trades +
-  `book_snapshot_25` / `incremental_book_L2`, multi-level OFI, Stoikov micro-price,
-  regime/stationarity analysis, walk-forward evaluation.
+* **Phase 2 (done, see [phase2-plan.md](phase2-plan.md), [results-phase2.md](results-phase2.md)).**
+  Trades (Binance archive), trade-flow imbalance, Stoikov micro-price, ridge
+  models, block-bootstrap inference, cost/break-even analysis, tick-by-tick vs
+  conflated feed. The multi-day Tardis panel was blocked by the anonymous quota
+  and is carried over, together with multi-level OFI from depth data.
 * **Phase 3 (not started).** Models (linear → tree → DeepLOB-style), latency-
   and queue-aware simulation, transaction-cost analysis. No live trading, ever.

@@ -1,0 +1,6 @@
+location,all trades,first fill of each taker group
+above_ask,0.267299,0.0875967
+at_ask,0.239967,0.497159
+at_bid,0.238148,0.368307
+below_bid,0.254008,0.0464659
+inside,0.000578176,0.000471519

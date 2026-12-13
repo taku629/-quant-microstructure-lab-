@@ -25,10 +25,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from qml import __version__, analysis, data, features, labels, plots, splits  # noqa: E402
-from qml.clean import validate_and_clean  # noqa: E402
+from qml import __version__, analysis, data, labels, pipeline, plots  # noqa: E402
 
-GRID_MS = 100
+GRID_MS = pipeline.GRID_MS
 HORIZONS = labels.HORIZONS_MS
 DELAYS_MS = (0, 0.5, 1, 2, 5, 10, 50, 100, 250)
 
@@ -60,30 +59,16 @@ def main():
     print(f"raw file {raw} sha256={raw_sha}")
 
     # 2. Load, validate, clean, persist ---------------------------------------
-    df = data.load_quotes_csv(raw)
-
-    clean, rep = validate_and_clean(df)
+    ev, rep = pipeline.build_quote_events(raw)
     print("cleaning:", rep.to_dict())
-    ev = features.build_event_features(clean)
     proc = data_root / "processed" / a.exchange / f"{a.symbol}_quotes_{date}.parquet"
     data.write_parquet(ev, proc)
 
     # The day is [00:00, 24:00) UTC; data end = last observed event.
     day_start = int(pd.Timestamp(date, tz="UTC").value // 1000)
-    day_end = int(ev["local_timestamp"].iloc[-1])
 
     # 3. Point-in-time grid, features, labels, splits ------------------------
-    grid_t = labels.make_grid(ev["local_timestamp"].to_numpy(), GRID_MS)
-    g = labels.sample_on_grid(ev, grid_t, ["mid", "spread", "spread_bps", "obi", "wmid_dev_bps"])
-    for w in HORIZONS:
-        g[f"ofi_{w}ms"] = features.ofi_over_window(ev, g["t_us"].to_numpy(), w)
-    g = pd.concat(
-        [g, labels.forward_returns(ev, g["t_us"].to_numpy(), HORIZONS, day_end),
-         labels.backward_returns(ev, g["t_us"].to_numpy(), HORIZONS)],
-        axis=1,
-    )
-    bounds = splits.chronological_bounds(int(g["t_us"].iloc[0]), day_end)
-    g["split"] = splits.assign_split(g["t_us"].to_numpy(), bounds, max(HORIZONS) * 1000)
+    g, bounds, day_end = pipeline.build_grid(ev, HORIZONS, GRID_MS)
     data.write_parquet(g, data_root / "processed" / a.exchange / f"{a.symbol}_grid{GRID_MS}ms_{date}.parquet")
 
     # 4. Statistics -----------------------------------------------------------

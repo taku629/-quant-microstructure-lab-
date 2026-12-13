@@ -1,0 +1,22 @@
+target,forecast,baseline,mse_ratio,lo,hi,n
+next mid change,weighted mid,mid,0.999791,0.999726,0.999855,17265
+next mid change,Stoikov micro-price (|ΔM| ≤ 1 tick),mid,0.999648,0.999532,0.999757,17265
+next mid change,Stoikov micro-price (|ΔM| ≤ 1 tick),weighted mid,0.999857,0.999807,0.999905,17265
+next mid change,Stoikov micro-price (all jumps),mid,1.42358,1.26317,1.59561,17265
+next mid change,Stoikov micro-price (all jumps),weighted mid,1.42388,1.2635,1.59592,17265
+next mid change,one-step G1 (all jumps),mid,0.944495,0.909179,0.978129,17265
+next mid change,one-step G1 (all jumps),weighted mid,0.944693,0.909421,0.978266,17265
+mid at t+1 s,weighted mid,mid,0.999423,0.999309,0.999534,17274
+mid at t+1 s,Stoikov micro-price (|ΔM| ≤ 1 tick),mid,0.999047,0.99887,0.999225,17274
+mid at t+1 s,Stoikov micro-price (|ΔM| ≤ 1 tick),weighted mid,0.999623,0.999546,0.999698,17274
+mid at t+1 s,Stoikov micro-price (all jumps),mid,9.13159,7.20916,11.6317,17274
+mid at t+1 s,Stoikov micro-price (all jumps),weighted mid,9.13685,7.21267,11.6392,17274
+mid at t+1 s,one-step G1 (all jumps),mid,1.35015,1.24739,1.49622,17274
+mid at t+1 s,one-step G1 (all jumps),weighted mid,1.35093,1.24797,1.49718,17274
+mid at t+5 s,weighted mid,mid,0.999676,0.999588,0.999755,17274
+mid at t+5 s,Stoikov micro-price (|ΔM| ≤ 1 tick),mid,0.99947,0.999324,0.999598,17274
+mid at t+5 s,Stoikov micro-price (|ΔM| ≤ 1 tick),weighted mid,0.999794,0.999733,0.999845,17274
+mid at t+5 s,Stoikov micro-price (all jumps),mid,1.75876,1.54844,2.08033,17274
+mid at t+5 s,Stoikov micro-price (all jumps),weighted mid,1.75933,1.5489,2.08121,17274
+mid at t+5 s,one-step G1 (all jumps),mid,0.92832,0.90221,0.954618,17274
+mid at t+5 s,one-step G1 (all jumps),weighted mid,0.928621,0.902539,0.954882,17274
