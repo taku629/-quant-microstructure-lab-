@@ -1,0 +1,63 @@
+{
+ "version": "0.1.0",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "numba": "0.68.1",
+ "symbols": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "BNBUSDT",
+  "SOLUSDT",
+  "XRPUSDT",
+  "DOGEUSDT",
+  "ADAUSDT",
+  "LTCUSDT",
+  "LINKUSDT"
+ ],
+ "days": [
+  "2023-06-01",
+  "2023-07-01",
+  "2023-08-01",
+  "2023-09-01",
+  "2023-10-01",
+  "2023-11-01",
+  "2023-12-01",
+  "2024-01-01",
+  "2024-02-01",
+  "2024-03-01"
+ ],
+ "config": {
+  "horizons_ms": [
+   100,
+   500,
+   1000,
+   5000
+  ],
+  "latency_ms": 5,
+  "decision_every_ms": 1000,
+  "rest_ms": 1000,
+  "markout_ms": [
+   0,
+   100,
+   1000,
+   5000,
+   30000
+  ],
+  "train_stride": 5,
+  "alphas": [
+   0.0,
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ],
+  "val_fraction": 0.2,
+  "ridge_sets": [
+   "OBI+OFI",
+   "full"
+  ],
+  "large_tick_bps": 2.0
+ }
+}

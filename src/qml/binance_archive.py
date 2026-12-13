@@ -139,3 +139,27 @@ def load_futures_trades(path: Path) -> pd.DataFrame:
         "time_us": to_microseconds(df["time"].to_numpy()),
     })
     return out
+
+
+FUTURES_AGGTRADE_COLUMNS = ["agg_trade_id", "price", "quantity", "first_trade_id", "last_trade_id",
+                            "transact_time", "is_buyer_maker"]
+
+
+def load_futures_aggtrades(path: Path) -> pd.DataFrame:
+    """USD-M futures ``aggTrades`` (header row; ``transact_time`` in ms).
+
+    One row aggregates the fills of one taker order at one price, covering the
+    trade ids ``first_trade_id … last_trade_id``. ``trade_id`` is set to the
+    aggregate id so that ``qml.trades.validate_trades`` applies.
+    """
+    df = pd.read_csv(path, dtype={"agg_trade_id": "int64", "price": "float64", "quantity": "float64",
+                                  "first_trade_id": "int64", "last_trade_id": "int64", "transact_time": "int64"})
+    missing = set(FUTURES_AGGTRADE_COLUMNS) - set(df.columns)
+    if missing:
+        raise ValueError(f"futures aggTrades file missing columns: {sorted(missing)}")
+    return pd.DataFrame({
+        "trade_id": df["agg_trade_id"], "price": df["price"], "qty": df["quantity"],
+        "first_trade_id": df["first_trade_id"], "last_trade_id": df["last_trade_id"],
+        "is_buyer_maker": df["is_buyer_maker"].astype(str).str.lower().map({"true": True, "false": False}),
+        "time_us": to_microseconds(df["transact_time"].to_numpy()),
+    })

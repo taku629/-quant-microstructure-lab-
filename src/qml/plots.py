@@ -305,3 +305,75 @@ def plot_latency_panel(fr: pd.DataFrame, lp: pd.DataFrame, path: Path, note: str
         ax.axhline(0, color=TEXT2, lw=0.8)
     axes[0].legend(loc="lower left")
     _save(fig, path, note)
+
+
+def _short(symbol: str) -> str:
+    return symbol.removesuffix("USDT")
+
+
+def plot_symbol_scatter(sym: pd.DataFrame, panels: list[tuple[str, str]], path: Path, note: str,
+                        zero_line: bool = False, logy: list[bool] | None = None):
+    """One panel per statistic: symbol mean (± 1.96 s.e. across days) vs mean relative tick size."""
+    fig, axes = plt.subplots(1, len(panels), figsize=(4.3 * len(panels), 3.8), squeeze=False)
+    x = sym["rel_tick_bps"].to_numpy()
+    for k, (ax, (col, title)) in enumerate(zip(axes[0], panels)):
+        y, e = sym[col].to_numpy(), 1.96 * sym[f"{col}_se"].to_numpy()
+        ax.errorbar(x, y, yerr=e, fmt="o", ms=5, color=SERIES[0], ecolor=SERIES[0], elinewidth=1, capsize=0)
+        for xi, yi, s in zip(x, y, sym["symbol"]):
+            ax.annotate(_short(s), (xi, yi), xytext=(4, 3), textcoords="offset points", fontsize=7, color=TEXT2)
+        ax.set_xscale("log")
+        if logy and logy[k]:
+            ax.set_yscale("log")
+        if zero_line:
+            ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xlabel("Relative tick size (bps of price), log")
+        ax.set_title(title, fontsize=9.5)
+    _save(fig, path, note)
+
+
+def plot_markouts_by_symbol(mk: pd.DataFrame, sym: pd.DataFrame, path: Path, note: str):
+    """Markout curves per symbol, coloured by relative tick size (sequential, light = small tick)."""
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    order = sym.sort_values("rel_tick_bps")
+    cmap = matplotlib.colormaps["Blues"]
+    n = len(order)
+    ends = []
+    for i, r in enumerate(order.itertuples()):
+        d = mk[mk.symbol == r.symbol].sort_values("tau_ms")
+        c = cmap(0.35 + 0.65 * i / max(n - 1, 1))
+        ax.plot(d["tau_ms"], d["mean"], marker="o", ms=3.5, color=c, lw=1.6)
+        ends.append([d["mean"].iloc[-1], f"{_short(r.symbol)} ({r.rel_tick_bps:.2g} bps)", d["tau_ms"].iloc[-1]])
+    # end labels, pushed apart vertically so that they do not overlap
+    ends.sort(key=lambda e: e[0])
+    gap = 0.035 * (mk["mean"].max() - mk["mean"].min())
+    for k in range(1, len(ends)):
+        ends[k][0] = max(ends[k][0], ends[k - 1][0] + gap)
+    for y, label, x in ends:
+        ax.annotate(label, (x, y), xytext=(6, 0), textcoords="offset points", fontsize=7, color=TEXT2,
+                    va="center")
+    ax.axhline(0, color=TEXT2, lw=0.8)
+    ax.set_xscale("symlog", linthresh=100)
+    ax.set_xlim(0, mk["tau_ms"].max() * 4)
+    ax.set_xlabel("Markout horizon τ after fill (ms), symlog")
+    ax.set_ylabel("Mean markout of passive fills (bps)")
+    ax.set_title("Passive-fill markouts by symbol (label: relative tick size)")
+    _save(fig, path, note)
+
+
+def plot_regression_coefs(rs: pd.DataFrame, symbols: list[str], path: Path, note: str):
+    """Mean daily OLS coefficients (± 1.96 s.e.) per symbol, both queue models."""
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
+    titles = {"side_obi": "Coefficient on side × OBI", "log_queue": "Coefficient on log(queue / median trade)"}
+    xs = np.arange(len(symbols))
+    for ax, (val, title) in zip(axes, titles.items()):
+        for k, qm in enumerate(dict.fromkeys(rs["queue_model"])):
+            d = rs[(rs.value == val) & (rs.queue_model == qm)].set_index("symbol").reindex(symbols)
+            ax.errorbar(xs + (k - 0.5) * 0.2, d["mean"], yerr=[d["mean"] - d["lo"], d["hi"] - d["mean"]], fmt="o",
+                        ms=5, color=SERIES[k], elinewidth=1, capsize=0, label=qm)
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xticks(xs, [_short(s) for s in symbols], rotation=0)
+        ax.set_xlabel("symbol (ordered by relative tick size)")
+        ax.set_ylabel("bps per unit")
+        ax.set_title(title)
+    axes[0].legend(loc="lower right")
+    _save(fig, path, note)

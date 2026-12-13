@@ -129,6 +129,30 @@ immediately. No capture timestamp: trades become available at
 `time + δ_pub`, with δ_pub the day's median bookTicker publication delay
 (an approximation; see docs/phase3-plan.md).
 
+## USD-M futures `aggTrades` (header row)
+
+| column | meaning |
+|---|---|
+| agg_trade_id | aggregate id (contiguous on every symbol-day we loaded) |
+| price, quantity | price and total base quantity of the aggregate |
+| first_trade_id, last_trade_id | range of `trades` ids it aggregates (fills of one taker order at one price) |
+| transact_time | exchange time, ms |
+| is_buyer_maker | True: the seller was the aggressor |
+
+Loaded by `qml.binance_archive.load_futures_aggtrades`. Phase 4 compared the two
+archives on 9 symbols × 10 days (`reports/phase4/trade_id_coverage_*.csv`):
+0.024% of trade ids are missing from `trades`. Only 43% of those lie inside an
+aggTrades id range, but every aggregate's quantity equals the summed quantity
+of the `trades` rows in its range. Both archives agree on volume, and the
+missing ids carry no visible volume.
+
+## Other USD-M symbols (Phase 4)
+
+`bookTicker`, `trades` and `aggTrades` exist for ETHUSDT, BNBUSDT, SOLUSDT,
+XRPUSDT, DOGEUSDT, ADAUSDT, LTCUSDT and LINKUSDT on all ten Phase 3 days. The
+archive has no instrument metadata, so tick sizes are inferred from prices
+(`qml.ticks`). The inferred tick never changed within a symbol over the ten days.
+
 ## Terms
 
 Binance publishes these files for public download. We have not found a statement

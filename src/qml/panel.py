@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import binance_archive, features, labels, trades
+from . import binance_archive, features, labels, ticks, trades
 from .clean import validate_and_clean
 
 HORIZONS_MS = (100, 500, 1000, 5000)
@@ -33,6 +33,7 @@ class Day:
     trades: pd.DataFrame  # validated, signed, with avail_us
     grid: pd.DataFrame  # point-in-time features and labels
     summary: dict
+    tick: float = TICK
 
 
 def off_tick(price: np.ndarray, tick: float) -> np.ndarray:
@@ -41,25 +42,33 @@ def off_tick(price: np.ndarray, tick: float) -> np.ndarray:
     return np.abs(x - np.rint(x)) > 1e-6
 
 
-def load_day(date: dt.date, root: Path, symbol: str = "BTCUSDT") -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+def load_day(date: dt.date, root: Path, symbol: str = "BTCUSDT",
+             tick: float | None = TICK) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Load, filter and clean one symbol-day. ``tick=None`` infers the tick from the
+    quoted prices (``qml.ticks``); the inferred value is then returned in the info dict."""
     bpath = binance_archive.download("futures/um", "bookTicker", symbol, date, root)
     tpath = binance_archive.download("futures/um", "trades", symbol, date, root)
     df = binance_archive.load_futures_bookticker(bpath)
     df.columns = ["timestamp" if c == "transaction_time_us" else "local_timestamp" if c == "event_time_us" else c
                   for c in df.columns]
     df["seq"] = df["update_id"].rank(method="first").astype(np.int64)
-    off = off_tick(df["bid_price"].to_numpy(), TICK) | off_tick(df["ask_price"].to_numpy(), TICK)
+    inferred = {}
+    if tick is None:
+        tick, share = ticks.infer_tick(np.concatenate([df["bid_price"].to_numpy(), df["ask_price"].to_numpy()]))
+        inferred = {"tick": tick, "tick_on_grid_share": share}
+    off = off_tick(df["bid_price"].to_numpy(), tick) | off_tick(df["ask_price"].to_numpy(), tick)
     df = df[~off]
     book, brep = validate_and_clean(df)
     del df
     tr, trep = trades.validate_trades(binance_archive.load_futures_trades(tpath))
-    return book, tr, {"n_off_tick_quotes_dropped": int(off.sum()),
+    return book, tr, inferred | {"n_off_tick_quotes_dropped": int(off.sum()),
                       "book_cleaning": brep.to_dict(), "trade_validation": trep.to_dict(),
                       "bookticker_sha256": binance_archive.sha256(bpath), "trades_sha256": binance_archive.sha256(tpath)}
 
 
-def build_day(date: dt.date, root: Path, symbol: str = "BTCUSDT") -> Day:
-    book, tr, info = load_day(date, root, symbol)
+def build_day(date: dt.date, root: Path, symbol: str = "BTCUSDT", tick: float | None = TICK) -> Day:
+    book, tr, info = load_day(date, root, symbol, tick)
+    tick = info.get("tick", tick)
     book = features.build_event_features(book, ofi_windows_ms=(), inplace=True)
     pub = (book["local_timestamp"] - book["timestamp"]).to_numpy()
     delta_pub_us = int(np.median(pub))
@@ -71,7 +80,7 @@ def build_day(date: dt.date, root: Path, symbol: str = "BTCUSDT") -> Day:
     grid_t = labels.make_grid(ts, GRID_MS, start_us=start, end_us=end)
     g = labels.sample_on_grid(book, grid_t, ["mid", "spread", "obi", "wmid_dev_bps"])
     t = g["t_us"].to_numpy()
-    g["spread_ticks"] = np.rint(g["spread"].to_numpy() / TICK)
+    g["spread_ticks"] = np.rint(g["spread"].to_numpy() / tick)
     for w in sorted(set(HORIZONS_MS) | {CONTEXT_MS}):
         g[f"ofi_{w}ms"] = features.ofi_over_window(book, t, w)
         g = pd.concat([g, trades.trade_flow_features(tr, t, w)], axis=1)
@@ -86,12 +95,12 @@ def build_day(date: dt.date, root: Path, symbol: str = "BTCUSDT") -> Day:
         "first_trade_utc": str(pd.to_datetime(tr["time_us"].iloc[0], unit="us", utc=True)),
         "last_book_utc": str(pd.to_datetime(end, unit="us", utc=True)),
         "max_book_gap_s": float(np.diff(ts).max() / 1e6),
-        "mean_mid": float(mid.mean()), "spread_1tick_share": float(np.mean(np.rint(book["spread"].to_numpy() / TICK) == 1)),
+        "mean_mid": float(mid.mean()), "spread_1tick_share": float(np.mean(np.rint(book["spread"].to_numpy() / tick) == 1)),
         "n_mid_changes": int(np.sum(np.diff(mid) != 0)),
         "realised_vol_1min_bps_annualised_pct": float(np.std(lr) * np.sqrt(525_600) * 100),
         "n_grid": len(g),
     })
-    return Day(date, book, tr, g, info)
+    return Day(date, book, tr, g, info, tick)
 
 
 def feature_sets(h: int) -> dict[str, list[str]]:

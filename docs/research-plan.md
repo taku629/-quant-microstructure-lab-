@@ -97,5 +97,9 @@ pipeline; it is **not** enough for general conclusions.
   vs gradient-boosted trees across days, queue-position-aware passive-order
   simulator, markouts and break-even maker fees, latency. The Tardis.dev panel
   is still blocked by the anonymous quota.
+* **Phase 4 (done, see [phase4-plan.md](phase4-plan.md), [results-phase4.md](results-phase4.md)).**
+  Cross-section of nine USD-M perpetuals by relative tick size, imbalance vs
+  queue length in fill quality, trade-id gaps across the trades and aggTrades
+  archives.
 * **Later phases (not started; need approval).** Inventory-aware market making,
   depth beyond L1, deep models, cross-venue analysis. No live trading, ever.

@@ -79,5 +79,26 @@ Open items found during Phase 3
 36. **research: why predictability rises in 2024** (price level, relative tick
     size, activity) — `research`
 
-Phase 4+ (do **not** start without approval): inventory-aware market making,
-deep models, cross-venue analysis, multi-level depth.
+Phase 4 (implemented; plan and issue list in [phase4-plan.md](phase4-plan.md),
+results in [results-phase4.md](results-phase4.md))
+
+37. Tick-size inference; panel builder for any symbol — **done** (`qml.ticks`, `qml.panel`).
+38. aggTrades loader, trade-id gap coverage, aggTrades as simulator input — **done** (closes #35 as far as the archives allow).
+39. 9-symbol cross-section runner with per-symbol cache — **done**.
+40. Cross-sectional tests (exact permutation Spearman) — **done**.
+41. Markout regression on side·OBI and log queue — **done** (closes #33; corrects a Phase 3 interpretation).
+
+Open items found during Phase 4
+
+42. **research: queue priority** — the simulator always joins the back of the
+    displayed queue; measuring the value of being first at a new price level
+    needs level-creation events and order-level (L3) data — `research`, `data`
+43. **research: what predicts imbalance informativeness across contracts** —
+    relative tick in bps of price did not; candidates: activity, tick relative
+    to short-horizon volatility, trade-size distribution. Pre-register before
+    testing — `research`
+44. **data: trade ids missing from both archives** — ask Binance or compare with a
+    live websocket capture whether these ids are executions — `data`
+
+Phase 5+ (do **not** start without approval): inventory-aware market making,
+deep models, cross-venue / spot–perpetual lead-lag, multi-level depth.

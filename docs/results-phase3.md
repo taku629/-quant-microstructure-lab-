@@ -204,7 +204,10 @@ tercile. Within terciles the gap is 0 (short), not distinguishable from 0
 (medium), and −0.07 bps (long), where the favourable side still has a longer
 median queue (7.6 vs 4.7 BTC).
 
-So most of the reversal is the queue-length effect of H14. Whether a residual
+So most of the reversal is the queue-length effect of H14. *(Corrected in Phase 4: a
+regression that controls for queue length continuously attributes only ≈ 25–40% of
+the BTCUSDT gap to queue length and the rest to imbalance itself; see
+[results-phase4.md](results-phase4.md), section D.)* Whether a residual
 OBI effect remains could not be separated from queue length with terciles
 (open item). Even in the best
 subset (unfavourable side, |OBI| > 0.8), fills lose 0.55 bps at 1 s.
@@ -248,7 +251,7 @@ latency matters most for.
 | H12 GBM not better than ridge by > 0.01 | not supported at ≤ 1 s (+0.016 to +0.019); supported at 5 s |
 | H13 passive fills have negative markouts at τ ≥ 1 s | supported (≈ −0.6 to −0.9 bps, both queue models) |
 | H14 longer queue at join → worse markouts | supported |
-| H15 OBI filter improves markouts; break-even fee < 0 | first part **reversed** (filter makes fills worse, mainly through queue length); second part supported |
+| H15 OBI filter improves markouts; break-even fee < 0 | first part **reversed** (filter makes fills worse; partly through queue length, mostly not — see Phase 4 §D); second part supported |
 | H16 latency lowers fill rate and worsens markouts | supported in direction; magnitude negligible (≤ 0.02 bps) |
 
 ## Caveats and open items

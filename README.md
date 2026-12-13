@@ -10,15 +10,18 @@ predictability, latency, and transaction costs (simulated, never live).
   features, purged chronological splits, non-overlapping evaluation.
 * Every published number is produced by the code in this repo; see
   [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md)
-  and [phase 3](docs/results-phase3.md), including the hypotheses that
+  [phase 3](docs/results-phase3.md) and [phase 4](docs/results-phase4.md), including the hypotheses that
   were **not** supported.
 
-**Status: Phase 3 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 4 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
 gradient-boosted trees across days, and a queue-position-aware passive-order
 simulator (fill rates, markouts, queue position, OBI conditioning, latency).
+Phase 4: a cross-section of nine USD-M perpetuals by relative tick size
+(predictability, queues, maker markouts), imbalance vs queue length in fill
+quality, and the trade-id gaps of the Binance archives.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -73,6 +76,20 @@ the raw files present; ~4.5 min when the per-day cache exists (walk-forward and
 tables only). Download time not included. Outputs go to `reports/phase3/`; two
 consecutive runs produce byte-identical CSV files.
 
+### Phase 4
+
+```bash
+python scripts/run_phase4.py            # first run downloads ~7.4 GB (270 zip files) and builds a ~4.6 GB cache
+```
+
+BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT, DOGEUSDT, ADAUSDT, LTCUSDT,
+LINKUSDT: USD-M `bookTicker`, `trades` and `aggTrades` on the ten Phase 3 days
+(SHA-256 verified). Measured in our container: peak RAM 8.1 GB (building
+BTCUSDT 2024-03-01); ≈ 40 min for the first run in our container (the
+BTCUSDT bookTicker/trades files were already downloaded; download time depends
+on bandwidth); ≈ 3.5 min when the cache exists. Outputs go to `reports/phase4/`; re-running from
+the cache reproduces the CSV files byte for byte.
+
 ## Layout
 
 ```
@@ -94,9 +111,12 @@ src/qml/
   conflation.py emulate a 100 ms conflated feed from tick-by-tick data
   panel.py      per-day futures panel: load, clean, features on both clocks, grid, labels
   lobsim.py     queue-position-aware L1 passive-order simulator (numba) and markouts
+  ticks.py      tick-size inference from quoted prices
+  xsection.py   exact permutation Spearman, markout regressions (Phase 4)
 scripts/run_phase1.py   Phase 1 pipeline
 scripts/run_phase2.py   Phase 2 pipeline
 scripts/run_phase3.py   Phase 3 pipeline (10-day panel, walk-forward, passive-fill study)
+scripts/run_phase4.py   Phase 4 pipeline (9-symbol cross-section, markout regressions, trade-id gaps)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -146,12 +166,32 @@ Details: [docs/results-phase2.md](docs/results-phase2.md).
   (adverse selection), against a half spread of only ≈ 0.01–0.02 bps. Fills behind
   long queues are worse.
 * Quoting only on the side order-book imbalance favours makes fills **worse**,
-  not better (pre-registered hypothesis reversed). Most of this is the
-  queue-length effect.
+  not better (pre-registered hypothesis reversed). Longer queues explain only
+  part of this; see Phase 4.
 * Break-even requires a maker **rebate** of ≥ ~0.5 bps per fill in every tested
   subset. Latency of 1 → 50 ms changes markouts by only ≈ 0.01–0.02 bps.
 
 Details: [docs/results-phase3.md](docs/results-phase3.md).
+
+## Phase 4 headline (9 perpetuals, relative tick 0.03–2.8 bps)
+
+Two of the five pre-registered hypotheses failed outright (both reversed) and three held only in part:
+
+* Imbalance is **not** more predictive for larger-tick contracts. At 100 ms it
+  is the reverse (BTC and ETH are the most predictable; Spearman −0.65 across
+  symbols). At 5 s the large-tick contracts catch up.
+* Passive fills are **worse**, not better, for larger-tick contracts: the 1 s
+  markout runs from −0.6 bps (BTC) to −1.3 bps (ADA), although ADA's half spread
+  is 1.4 bps. Joining the back of a long large-tick queue gets filled mostly when
+  the level breaks. Even short-queue fills lose money on every symbol.
+* Holding queue length fixed, quoting on the imbalance-favoured side helps on the
+  larger-tick contracts but still hurts on BTC and ETH. This corrects a Phase 3
+  interpretation.
+* About 0.02% of trade ids are missing from the `trades` archive. Fewer than half
+  lie inside `aggTrades` ranges, but both archives agree exactly on volume, so the
+  gaps carry no visible volume. Using `aggTrades` changes nothing material.
+
+Details: [docs/results-phase4.md](docs/results-phase4.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence

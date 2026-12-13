@@ -1,0 +1,8 @@
+hypothesis,test,alternative,n_symbols,spearman_symbol_means,p_exact_one_sided,supported_at_0.05,per_day_spearman_mean,per_day_spearman_lo,per_day_spearman_hi,n_days,n_days_in_predicted_direction
+H17,"rel tick vs OBI predictive corr, 100 ms",greater,9,-0.65,0.970555,False,-0.438333,-0.663817,-0.212849,10,1
+H17,"rel tick vs OBI predictive corr, 1 s",greater,9,-0.216667,0.724146,False,-0.108333,-0.386427,0.16976,10,3
+H17,"rel tick vs walk-forward OOS R² ridge OBI+OFI, 100 ms",greater,9,-0.783333,0.993086,False,-0.54375,-0.756257,-0.331243,8,1
+H18,"rel tick vs markout τ=1 s, pessimistic",greater,9,-0.933333,0.999824,False,-0.911667,-0.956311,-0.867022,10,0
+H18,"rel tick vs markout τ=1 s, proportional",greater,9,-0.866667,0.998462,False,-0.888333,-0.945549,-0.831117,10,0
+H19,rel tick vs queue-to-trade ratio,greater,9,-0.1,0.612186,False,-0.153333,-0.228899,-0.0777673,10,1
+H19,"rel tick vs fill rate, pessimistic",less,9,-0.683333,0.0251598,True,-0.638333,-0.731756,-0.544911,10,10

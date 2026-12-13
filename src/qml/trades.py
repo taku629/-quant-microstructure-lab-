@@ -141,3 +141,55 @@ def split_flow_by_quote_time(
     hi = np.searchsorted(a, t_us, side="right")
     b = np.clip(np.searchsorted(tx, quote_exchange_us, side="right"), lo, hi)
     return cs[hi] - cs[b], cs[b] - cs[lo]
+
+
+def id_gap_coverage(trades: pd.DataFrame, agg: pd.DataFrame) -> dict:
+    """Are trade ids missing from a ``trades`` file present in ``aggTrades``?
+
+    ``trades``: trade_id, qty. ``agg``: first_trade_id, last_trade_id, qty.
+    Only ids inside the span of the ``trades`` file are considered. Returns counts
+    of missing ids, how many of them lie inside an aggTrades id range, aggTrades'
+    own gaps, and the base volume that aggTrades report beyond the trades present.
+    """
+    ids = np.unique(trades["trade_id"].to_numpy(np.int64))
+    lo_span, hi_span = int(ids[0]), int(ids[-1])
+    order = np.argsort(agg["first_trade_id"].to_numpy(np.int64), kind="mergesort")
+    f = agg["first_trade_id"].to_numpy(np.int64)[order]
+    lst = agg["last_trade_id"].to_numpy(np.int64)[order]
+    aq = agg["qty"].to_numpy(float)[order]
+    keep = (lst >= lo_span) & (f <= hi_span)
+    f, lst, aq = f[keep], lst[keep], aq[keep]
+    n_overlaps = int(np.sum(f[1:] <= lst[:-1]))
+    if n_overlaps:
+        raise ValueError(f"aggTrades id ranges overlap ({n_overlaps} cases)")
+    f_c, l_c = np.clip(f, lo_span, hi_span), np.clip(lst, lo_span, hi_span)
+    cum = np.concatenate([[0], np.cumsum(l_c - f_c + 1)])
+
+    def covered_upto(x: np.ndarray) -> np.ndarray:  # number of covered ids <= x
+        i = np.searchsorted(f_c, x, side="right") - 1
+        ok = i >= 0
+        out = np.zeros(len(x), dtype=np.int64)
+        out[ok] = cum[i[ok]] + np.minimum(x[ok], l_c[i[ok]]) - f_c[i[ok]] + 1
+        return out
+
+    d = np.diff(ids)
+    g = d > 1
+    g_lo, g_hi = ids[:-1][g] + 1, ids[1:][g] - 1
+    n_missing = int(np.sum(g_hi - g_lo + 1))
+    n_missing_covered = int(np.sum(covered_upto(g_hi) - covered_upto(g_lo - 1)))
+    n_span = hi_span - lo_span + 1
+    n_agg_uncovered = int(n_span - cum[-1])
+    # volume: aggregate qty minus the qty of the trades present inside each range
+    tq = trades.drop_duplicates("trade_id").sort_values("trade_id")["qty"].to_numpy(float)
+    cq = np.concatenate([[0.0], np.cumsum(tq)])
+    present = cq[np.searchsorted(ids, l_c, side="right")] - cq[np.searchsorted(ids, f_c, side="left")]
+    full = (f >= lo_span) & (lst <= hi_span)  # ranges entirely inside the span
+    excess = (aq - present)[full]
+    return {
+        "n_trade_ids_in_span": int(n_span), "n_trade_ids_missing": n_missing,
+        "n_missing_covered_by_aggtrades": n_missing_covered,
+        "n_ids_not_covered_by_aggtrades": n_agg_uncovered,
+        "agg_qty_total": float(aq[full].sum()),
+        "agg_qty_minus_trades_qty": float(excess.sum()),
+        "n_agg_with_qty_mismatch": int(np.sum(np.abs(excess) > 1e-6 * aq[full] + 1e-12 * cq[-1])),
+    }
