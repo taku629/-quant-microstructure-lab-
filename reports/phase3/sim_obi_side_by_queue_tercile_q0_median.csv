@@ -1,0 +1,13 @@
+queue_model,q0_tercile,obi_side,q0_median,n_fills
+pessimistic,short,favourable,0.405,635
+pessimistic,short,unfavourable,0.24,86837
+pessimistic,medium,favourable,2.274,3821
+pessimistic,medium,unfavourable,1.67,83643
+pessimistic,long,favourable,7.5695,47436
+pessimistic,long,unfavourable,4.738,40033
+proportional,short,favourable,0.441,692
+proportional,short,unfavourable,0.27,99962
+proportional,medium,favourable,2.293,4316
+proportional,medium,unfavourable,1.724,96329
+proportional,long,favourable,7.422,54315
+proportional,long,unfavourable,4.699,46336

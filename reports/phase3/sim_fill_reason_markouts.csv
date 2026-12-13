@@ -1,0 +1,31 @@
+queue_model,fill_reason,tau_ms,mean,se,lo,hi,n_days
+pessimistic,opposite touch at our price,0,-0.0323481,0.00230454,-0.036865,-0.0278312,10
+pessimistic,opposite touch at our price,100,-0.349991,0.0141361,-0.377697,-0.322284,10
+pessimistic,opposite touch at our price,1000,-0.64897,0.0219533,-0.691998,-0.605941,10
+pessimistic,opposite touch at our price,5000,-0.860283,0.020101,-0.899681,-0.820885,10
+pessimistic,opposite touch at our price,30000,-0.992623,0.0498298,-1.09029,-0.894956,10
+pessimistic,queue depleted,0,-0.0321604,0.0197019,-0.0707761,0.00645529,10
+pessimistic,queue depleted,100,-0.422548,0.0154858,-0.4529,-0.392196,10
+pessimistic,queue depleted,1000,-0.618499,0.0184588,-0.654679,-0.58232,10
+pessimistic,queue depleted,5000,-0.780513,0.0167059,-0.813256,-0.747769,10
+pessimistic,queue depleted,30000,-0.823141,0.035757,-0.893225,-0.753058,10
+pessimistic,trade through,0,-0.0459156,0.0317048,-0.108057,0.0162259,10
+pessimistic,trade through,100,-0.58008,0.0164239,-0.612271,-0.547889,10
+pessimistic,trade through,1000,-0.813739,0.0206375,-0.854188,-0.773289,10
+pessimistic,trade through,5000,-1.0005,0.021545,-1.04273,-0.958275,10
+pessimistic,trade through,30000,-1.07987,0.0459553,-1.16994,-0.989798,10
+proportional,opposite touch at our price,0,-0.0414014,0.00242811,-0.0461605,-0.0366423,10
+proportional,opposite touch at our price,100,-0.31489,0.0162971,-0.346832,-0.282948,10
+proportional,opposite touch at our price,1000,-0.584226,0.022803,-0.62892,-0.539532,10
+proportional,opposite touch at our price,5000,-0.789655,0.0255309,-0.839695,-0.739614,10
+proportional,opposite touch at our price,30000,-0.967234,0.0719704,-1.1083,-0.826172,10
+proportional,queue depleted,0,-0.0194962,0.0144377,-0.0477941,0.00880173,10
+proportional,queue depleted,100,-0.360506,0.0161053,-0.392072,-0.328939,10
+proportional,queue depleted,1000,-0.568745,0.0218984,-0.611666,-0.525825,10
+proportional,queue depleted,5000,-0.740881,0.0201846,-0.780443,-0.701319,10
+proportional,queue depleted,30000,-0.794883,0.0341248,-0.861767,-0.727998,10
+proportional,trade through,0,-0.0277626,0.0346748,-0.0957252,0.0402,10
+proportional,trade through,100,-0.568176,0.018227,-0.603901,-0.532451,10
+proportional,trade through,1000,-0.763384,0.0227444,-0.807963,-0.718805,10
+proportional,trade through,5000,-0.935718,0.0274053,-0.989433,-0.882004,10
+proportional,trade through,30000,-1.02775,0.0716925,-1.16826,-0.887228,10

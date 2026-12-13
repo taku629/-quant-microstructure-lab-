@@ -2,20 +2,24 @@
 
 Reproducible research on limit-order-book microstructure with **free, public tick
 data**: order-book imbalance, order flow, price formation, short-horizon
-predictability, latency, and (later) transaction costs.
+predictability, latency, and transaction costs (simulated, never live).
 
 * No API keys, no paid data, **no live trading**.
 * Raw data is **never** committed (third-party licence); you download it yourself.
 * Strict leakage control: capture-clock decisions, causal cleaning, point-in-time
   features, purged chronological splits, non-overlapping evaluation.
 * Every published number is produced by the code in this repo; see
-  [docs/results-phase1.md](docs/results-phase1.md), including the hypotheses that
+  [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md)
+  and [phase 3](docs/results-phase3.md), including the hypotheses that
   were **not** supported.
 
-**Status: Phase 2 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 3 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
-Phase 3 is not started. See [docs/research-plan.md](docs/research-plan.md).
+Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
+gradient-boosted trees across days, and a queue-position-aware passive-order
+simulator (fill rates, markouts, queue position, OBI conditioning, latency).
+No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
 
@@ -54,6 +58,21 @@ if it does, `reports/phase1/*.csv` should match the committed versions. If
 anonymous download is throttled (`code 277`, "data transfer limit"), retry later
 or download manually and pass `--raw-file path/to/file.csv.gz`.
 
+### Phase 3
+
+```bash
+python scripts/run_phase3.py            # first run downloads ~1.9 GB (20 zip files) and builds a ~0.9 GB cache
+python scripts/run_phase3.py --rebuild  # rebuild the per-day cache from the raw files
+```
+
+Downloads USD-M futures `bookTicker` and `trades` for BTCUSDT on the first day of
+each month, 2023-06-01 … 2024-03-01, from `https://data.binance.vision`
+(SHA-256 verified). Measured in our container: peak RAM 7.75 GB while building
+the largest day (2024-03-01, 38 M book updates); ~12 min for `--rebuild` with
+the raw files present; ~4.5 min when the per-day cache exists (walk-forward and
+tables only). Download time not included. Outputs go to `reports/phase3/`; two
+consecutive runs produce byte-identical CSV files.
+
 ## Layout
 
 ```
@@ -73,11 +92,14 @@ src/qml/
   inference.py  moving-block bootstrap
   costs.py      executable returns and break-even taker rule (not a backtest)
   conflation.py emulate a 100 ms conflated feed from tick-by-tick data
+  panel.py      per-day futures panel: load, clean, features on both clocks, grid, labels
+  lobsim.py     queue-position-aware L1 passive-order simulator (numba) and markouts
 scripts/run_phase1.py   Phase 1 pipeline
 scripts/run_phase2.py   Phase 2 pipeline
+scripts/run_phase3.py   Phase 3 pipeline (10-day panel, walk-forward, passive-fill study)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
-reports/phase1/         generated figures and aggregate tables (no raw data)
+reports/phase*/         generated figures and aggregate tables (no raw data)
 ```
 
 ## Key definitions
@@ -112,6 +134,24 @@ Details and caveats: [docs/results-phase1.md](docs/results-phase1.md).
   reaction delay. Conflating to 100 ms costs only ~1 point.
 
 Details: [docs/results-phase2.md](docs/results-phase2.md).
+
+## Phase 3 headline (10 days, BTCUSDT perpetual, tick-by-tick top of book)
+
+* OBI and OFI predict the next 100 ms – 5 s mid return on **every** one of 10 days.
+* Walk-forward across days: OOS R² 0.03–0.06. Gradient-boosted trees beat
+  ridge by ≈ 0.016–0.019 R² at ≤ 1 s, consistently across days (we had predicted
+  they would not). Trade-flow imbalance adds 0.014 R² at 100 ms and nothing
+  beyond, far below Phase 2's conflated-feed estimate.
+* Simulated passive orders at the touch lose **0.6–0.7 bps within 1 s** of a fill
+  (adverse selection), against a half spread of only ≈ 0.01–0.02 bps. Fills behind
+  long queues are worse.
+* Quoting only on the side order-book imbalance favours makes fills **worse**,
+  not better (pre-registered hypothesis reversed). Most of this is the
+  queue-length effect.
+* Break-even requires a maker **rebate** of ≥ ~0.5 bps per fill in every tested
+  subset. Latency of 1 → 50 ms changes markouts by only ≈ 0.01–0.02 bps.
+
+Details: [docs/results-phase3.md](docs/results-phase3.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence

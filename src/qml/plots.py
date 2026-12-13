@@ -173,7 +173,7 @@ def plot_trade_locations(tab: pd.DataFrame, path: Path, note: str):
 
 
 def plot_ci_bars(df: pd.DataFrame, x: str, group: str, path: Path, ylabel: str, title: str, note: str,
-                 ref: float | None = 0.0):
+                 ref: float | None = 0.0, legend_kw: dict | None = None):
     """Grouped bars of df['point'] with [lo, hi] error bars."""
     xs = list(dict.fromkeys(df[x]))
     gs = list(dict.fromkeys(df[group]))
@@ -191,7 +191,7 @@ def plot_ci_bars(df: pd.DataFrame, x: str, group: str, path: Path, ylabel: str, 
     ax.set_xlabel(x.replace("_", " "))
     ax.set_ylabel(ylabel)
     ax.set_title(title)
-    ax.legend(loc="upper left")
+    ax.legend(**(legend_kw or {"loc": "upper left"}))
     _save(fig, path, note)
 
 
@@ -229,4 +229,79 @@ def plot_conflation(df: pd.DataFrame, path: Path, note: str):
             if c == 0:
                 ax.set_ylabel("Sign hit rate")
     axes[0, 0].legend(loc="lower left")
+    _save(fig, path, note)
+
+
+def plot_daily_lines(corr: pd.DataFrame, path: Path, note: str):
+    """Per-day predictive correlation; one panel per feature, one line per horizon."""
+    feats = list(dict.fromkeys(corr["feature"]))
+    hs = sorted(corr["horizon_ms"].unique())
+    fig, axes = plt.subplots(1, len(feats), figsize=(12, 3.6), sharey=True)
+    for ax, f in zip(np.atleast_1d(axes), feats):
+        for k, h in enumerate(hs):
+            d = corr[(corr.feature == f) & (corr.horizon_ms == h)].sort_values("date")
+            x = pd.to_datetime(d["date"])
+            ax.plot(x, d["pred_corr"], marker="o", ms=4, color=SERIES[k], label=f"{h} ms")
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_title(f)
+        ax.tick_params(axis="x", rotation=45)
+    np.atleast_1d(axes)[0].set_ylabel("Predictive Pearson correlation\n(non-overlapping, per day)")
+    # below the middle panel, so no data are hidden
+    mid_ax = np.atleast_1d(axes)[len(feats) // 2]
+    mid_ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.32), ncol=len(hs), title="horizon")
+    _save(fig, path, note)
+
+
+def plot_markout_curves(mk: pd.DataFrame, filt: pd.DataFrame, path: Path, note: str, latency_ms: int = 5):
+    """Left: all fills by queue model at ``latency_ms``. Right: OBI-filtered fills (pessimistic model)."""
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4), sharey=False)
+    ax = axes[0]
+    for k, qm in enumerate(dict.fromkeys(mk["queue_model"])):
+        d = mk[(mk.queue_model == qm) & (mk.latency_ms == latency_ms)].sort_values("tau_ms")
+        ax.errorbar(d["tau_ms"], d["mean"], yerr=1.96 * d["se"], marker="o", ms=5, color=SERIES[k], label=qm, capsize=0)
+    ax.set_title(f"All passive fills, latency {latency_ms} ms")
+    ax = axes[1]
+    keep = ["none", "favourable (sign only)", "favourable, |OBI| > 0.8", "unfavourable, |OBI| > 0.8"]
+    for k, fl in enumerate(keep):
+        d = filt[(filt["filter"] == fl) & (filt.queue_model == "pessimistic")].sort_values("tau_ms")
+        ax.errorbar(d["tau_ms"], d["mean"], yerr=1.96 * d["se"], marker="o", ms=5, color=SERIES[k], label=fl, capsize=0)
+    ax.set_title("By OBI at decision (pessimistic queue model)")
+    for ax in axes:
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xscale("symlog", linthresh=100)
+        ax.set_xlim(0, 40000)
+        ax.set_xlabel("Markout horizon τ after fill (ms), symlog")
+        ax.legend(loc="lower left")
+    axes[0].set_ylabel("Mean markout (bps)\n± 1.96 s.e. across days")
+    _save(fig, path, note)
+
+
+def plot_latency_panel(fr: pd.DataFrame, lp: pd.DataFrame, path: Path, note: str):
+    """Left: fill-rate levels (CI = day-to-day spread). Middle/right: within-day paired differences vs the
+    lowest latency, which is the quantity the latency hypothesis is about."""
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
+    lat0 = int(fr["latency_ms"].min())
+    for k, qm in enumerate(dict.fromkeys(fr["queue_model"])):
+        d = fr[fr.queue_model == qm].sort_values("latency_ms")
+        axes[0].errorbar(d["latency_ms"], d["fill_rate"] * 100, yerr=1.96 * d["se"] * 100, marker="o", ms=5,
+                         color=SERIES[k], label=qm, capsize=0)
+        for ax, metric, scale in ((axes[1], "fill_rate", 100), (axes[2], "markout_1000ms_bps", 1)):
+            m = lp[(lp.queue_model == qm) & (lp.metric == metric)].sort_values("latency_ms")
+            ax.errorbar(m["latency_ms"], m["mean"] * scale, yerr=1.96 * m["se"] * scale, marker="o", ms=5,
+                        color=SERIES[k], label=qm, capsize=0)
+    axes[0].set_ylabel("Fill rate of placed orders (%)\n± 1.96 s.e. across days")
+    axes[0].set_title("Fill rate (level)")
+    axes[1].set_ylabel(f"Δ fill rate vs {lat0} ms (pp)\nwithin-day, ± 1.96 s.e.")
+    axes[1].set_title(f"Fill rate: paired difference vs {lat0} ms")
+    axes[2].set_ylabel(f"Δ markout at τ = 1 s vs {lat0} ms (bps)\nwithin-day, ± 1.96 s.e.")
+    axes[2].set_title(f"Markout: paired difference vs {lat0} ms")
+    lats = sorted(fr["latency_ms"].unique())
+    for ax in axes:
+        ax.set_xscale("log")
+        ax.set_xticks(lats, [str(int(v)) for v in lats])
+        ax.minorticks_off()
+        ax.set_xlabel("Latency L from feed publication to order arrival (ms), log")
+    for ax in axes[1:]:
+        ax.axhline(0, color=TEXT2, lw=0.8)
+    axes[0].legend(loc="lower left")
     _save(fig, path, note)

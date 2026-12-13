@@ -56,9 +56,8 @@ def validate_and_clean(
     drop_locked: bool = True,
 ) -> tuple[pd.DataFrame, CleaningReport]:
     rep = CleaningReport(n_input=len(df))
-    out = df.copy()
-    if "seq" not in out.columns:
-        out["seq"] = np.arange(len(out))
+    # no defensive copy: every step below returns a new frame (inputs reach ~40M rows)
+    out = df if "seq" in df.columns else df.assign(seq=np.arange(len(df)))
 
     m = out[PRICE_SIZE_COLS + ["timestamp", "local_timestamp"]].isna().any(axis=1)
     rep.n_missing = int(m.sum())

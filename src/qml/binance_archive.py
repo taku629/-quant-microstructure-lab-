@@ -110,19 +110,32 @@ def load_spot_trades(path: Path) -> pd.DataFrame:
 
 
 def load_futures_bookticker(path: Path) -> pd.DataFrame:
-    df = pd.read_csv(
-        path, dtype={"update_id": "int64", "best_bid_price": "float64", "best_bid_qty": "float64",
-                     "best_ask_price": "float64", "best_ask_qty": "float64",
-                     "transaction_time": "int64", "event_time": "int64"},
-    )
-    missing = set(BOOKTICKER_COLUMNS) - set(df.columns)
+    """Load a bookTicker file without intermediate copies (files reach ~4 GB unzipped)."""
+    dtypes = {"update_id": "int64", "best_bid_price": "float64", "best_bid_qty": "float64",
+              "best_ask_price": "float64", "best_ask_qty": "float64",
+              "transaction_time": "int64", "event_time": "int64"}
+    df = pd.read_csv(path, usecols=BOOKTICKER_COLUMNS, dtype=dtypes)
+    df.columns = ["update_id", "bid_price", "bid_amount", "ask_price", "ask_amount",
+                  "transaction_time_us", "event_time_us"]
+    for c in ("transaction_time_us", "event_time_us"):
+        df[c] = to_microseconds(df[c].to_numpy())
+    return df
+
+
+FUTURES_TRADE_COLUMNS = ["id", "price", "qty", "quote_qty", "time", "is_buyer_maker"]
+
+
+def load_futures_trades(path: Path) -> pd.DataFrame:
+    """USD-M futures ``trades`` (header row; ``time`` in ms). Output uses the same
+    column names as :func:`load_spot_trades` so that ``qml.trades`` applies."""
+    df = pd.read_csv(path, dtype={"id": "int64", "price": "float64", "qty": "float64",
+                                  "quote_qty": "float64", "time": "int64"})
+    missing = set(FUTURES_TRADE_COLUMNS) - set(df.columns)
     if missing:
-        raise ValueError(f"bookTicker file missing columns: {sorted(missing)}")
+        raise ValueError(f"futures trades file missing columns: {sorted(missing)}")
     out = pd.DataFrame({
-        "update_id": df["update_id"],
-        "bid_price": df["best_bid_price"], "bid_amount": df["best_bid_qty"],
-        "ask_price": df["best_ask_price"], "ask_amount": df["best_ask_qty"],
-        "transaction_time_us": to_microseconds(df["transaction_time"].to_numpy()),
-        "event_time_us": to_microseconds(df["event_time"].to_numpy()),
+        "trade_id": df["id"], "price": df["price"], "qty": df["qty"], "quote_qty": df["quote_qty"],
+        "is_buyer_maker": df["is_buyer_maker"].astype(str).str.lower().map({"true": True, "false": False}),
+        "time_us": to_microseconds(df["time"].to_numpy()),
     })
     return out

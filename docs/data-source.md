@@ -72,7 +72,9 @@ Checked on 2026-12-13.
   each with a `.CHECKSUM` file containing its SHA-256. No API key.
   `qml.binance_archive.download` verifies every file against it.
 * Every calendar day is available for spot `trades`; USD-M futures `bookTicker`
-  exists for older dates only (found: 2023-11-01, 2024-03-01; 2025-11-01 → 404).
+  exists for older dates only. Every date we requested from 2023-06-01 to
+  2024-03-15 was present; 2024-04-01 and later (e.g. 2025-11-01) return 404.
+  Earlier dates were not probed systematically.
 
 ## Spot `trades` (no header row)
 
@@ -100,6 +102,32 @@ capture timestamp**: trades are placed on the decision clock at time + δ
 2023-11-01: 11,724,531 rows (1.1 GB unzipped), not conflated: median
 inter-arrival 1 ms; 13,068 exact duplicates removed in cleaning. No capture
 timestamp; `event_time` is used as the decision clock (proxy).
+
+Phase 3 panel (first day of each month, 2023-06 … 2024-03; counts per day in
+`reports/phase3/daily_summary.csv`):
+
+* 8.6–38.3 M rows/day; median `event_time − transaction_time` 5–6 ms (p99 9–19 ms).
+* **Off-tick prices**: up to 277 rows/day have prices that are not multiples of
+  the 0.1 tick (e.g. 34417.43 with size 0.001). Dropped by `qml.panel.load_day`.
+* Exact duplicate rows: 5.9 k–25 k/day, but 444 k (2024-02-01) and 704 k
+  (2024-03-01). Removed in cleaning.
+
+## USD-M futures `trades` (header row)
+
+| column | meaning |
+|---|---|
+| id | trade id (renamed `trade_id`) |
+| price, qty, quote_qty | price (USDT), base quantity (BTC), quote quantity |
+| time | exchange trade time, **ms** |
+| is_buyer_maker | True: the seller was the aggressor |
+
+Loaded by `qml.binance_archive.load_futures_trades`. In the Phase 3 panel:
+1.6–5.0 M trades/day, no duplicate ids, no time inversions, but **id gaps on
+every day** (7 to 9,267 missing ids/day, at most 0.4% of trades). On some days
+the first trade comes up to 5 s after midnight while the book starts
+immediately. No capture timestamp: trades become available at
+`time + δ_pub`, with δ_pub the day's median bookTicker publication delay
+(an approximation; see docs/phase3-plan.md).
 
 ## Terms
 

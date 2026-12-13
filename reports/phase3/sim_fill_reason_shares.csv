@@ -1,0 +1,7 @@
+queue_model,reason,share
+pessimistic,opposite touch at our price,0.108009
+pessimistic,queue depleted,0.606139
+pessimistic,trade through,0.285852
+proportional,opposite touch at our price,0.0456632
+proportional,queue depleted,0.832929
+proportional,trade through,0.121408

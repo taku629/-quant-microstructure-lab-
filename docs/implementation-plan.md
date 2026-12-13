@@ -53,5 +53,31 @@ Open items found during Phase 2
 23. **legal: review Binance public-data terms** — `legal`
 24. **eval: verify Binance spot fee schedule used in the cost analysis** — `costs`
 
-Phase 3+ (do **not** start without approval): queue-position-aware simulation,
-maker strategies, non-linear models, cross-venue analysis.
+Phase 3 (implemented; plan and issue list in [phase3-plan.md](phase3-plan.md),
+results in [results-phase3.md](results-phase3.md))
+
+25. Futures trades loader and 10-day panel builder with cache — **done** (`qml.panel`).
+26. Per-day stability of OBI/OFI/TFI — **done**.
+27. Walk-forward ridge vs gradient-boosted trees across days — **done**.
+28. Queue-position-aware passive-order simulator with unit tests — **done** (`qml.lobsim`).
+29. Passive-fill study: markouts, fill mechanism, queue position, OBI conditioning, latency — **done**.
+30. Break-even maker fee — **done** (reported as break-even, not P&L).
+
+Open items found during Phase 3
+
+31. **data: measure trade publication delay directly** (Tardis.dev `trades` with
+    capture timestamps once the anonymous quota resets) — the 100 ms TFI result
+    depends on it — `data`, `leakage`, `blocked`
+32. **costs: verify Binance USD-M maker/taker fees and rebate programmes** — `costs`
+33. **research: OBI vs queue length** — separate the two in a model (e.g.
+    regression of markout on OBI and log queue size) instead of terciles;
+    pre-register first — `research`
+34. **sim: depth beyond L1** — queue ahead at non-touch levels and multi-level
+    OFI need depth data (Tardis `book_snapshot_*` or `incremental_book_L2`) — `sim`, `data`
+35. **data: trade-id gaps** — check whether the missing ids are absent from the
+    exchange stream or only from the archive — `data`
+36. **research: why predictability rises in 2024** (price level, relative tick
+    size, activity) — `research`
+
+Phase 4+ (do **not** start without approval): inventory-aware market making,
+deep models, cross-venue analysis, multi-level depth.

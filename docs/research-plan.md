@@ -85,12 +85,17 @@ pipeline; it is **not** enough for general conclusions.
 
 ## 5. Phases
 
-* **Phase 1 (this release).** Data pipeline, features, labels, descriptive and
+* **Phase 1 (done).** Data pipeline, features, labels, descriptive and
   univariate predictive statistics on one day.
 * **Phase 2 (done, see [phase2-plan.md](phase2-plan.md), [results-phase2.md](results-phase2.md)).**
   Trades (Binance archive), trade-flow imbalance, Stoikov micro-price, ridge
   models, block-bootstrap inference, cost/break-even analysis, tick-by-tick vs
   conflated feed. The multi-day Tardis panel was blocked by the anonymous quota
   and is carried over, together with multi-level OFI from depth data.
-* **Phase 3 (not started).** Models (linear → tree → DeepLOB-style), latency-
-  and queue-aware simulation, transaction-cost analysis. No live trading, ever.
+* **Phase 3 (done, see [phase3-plan.md](phase3-plan.md), [results-phase3.md](results-phase3.md)).**
+  Ten-day tick-by-tick futures panel (data.binance.vision), walk-forward ridge
+  vs gradient-boosted trees across days, queue-position-aware passive-order
+  simulator, markouts and break-even maker fees, latency. The Tardis.dev panel
+  is still blocked by the anonymous quota.
+* **Later phases (not started; need approval).** Inventory-aware market making,
+  depth beyond L1, deep models, cross-venue analysis. No live trading, ever.

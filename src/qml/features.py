@@ -73,9 +73,11 @@ def trailing_sum_by_time(ts_us: np.ndarray, x: np.ndarray, window_us: int) -> np
     return cs[right] - cs[left]
 
 
-def build_event_features(df: pd.DataFrame, ofi_windows_ms=(100, 500, 1000, 5000)) -> pd.DataFrame:
-    """Add features to a cleaned quotes frame sorted by local_timestamp."""
-    out = df.copy()
+def build_event_features(df: pd.DataFrame, ofi_windows_ms=(100, 500, 1000, 5000),
+                         inplace: bool = False) -> pd.DataFrame:
+    """Add features to a cleaned quotes frame sorted by local_timestamp.
+    ``inplace=True`` adds the columns to ``df`` itself (saves a copy on large days)."""
+    out = df if inplace else df.copy()
     b, a = out["bid_price"].to_numpy(), out["ask_price"].to_numpy()
     qb, qa = out["bid_amount"].to_numpy(), out["ask_amount"].to_numpy()
     out["mid"] = mid_price(b, a)
