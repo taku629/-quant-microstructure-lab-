@@ -470,3 +470,114 @@ def plot_markout_curves_by_strategy(cells: pd.DataFrame, order: list[str], path:
         ax.set_ylabel("markout (bps)")
     _figure_legend(fig, axes[0, 0])
     _save(fig, path, note, top=0.965)
+
+
+# ----------------------------------------------------------------------------- Phase 6
+def _grid3(n: int, height: float = 2.6):
+    ncol = 3
+    nrow = int(np.ceil(n / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(11, height * nrow), squeeze=False)
+    for ax in axes.ravel()[n:]:
+        ax.set_visible(False)
+    return fig, axes
+
+
+def plot_ccf_small_multiples(ccf: pd.DataFrame, order: list[str], path: Path, note: str, xlim_ms: int = 300):
+    """Mean cross-correlation perpetual vs spot by lag; lag > 0: the perpetual moves first."""
+    fig, axes = _grid3(len(order))
+    colors = {"return": SERIES[0], "signed volume": SERIES[1]}
+    for ax, sym in zip(axes.ravel(), order):
+        for series, col in colors.items():
+            d = ccf[(ccf.symbol == sym) & (ccf.series == series)].sort_values("lag_ms")
+            ax.plot(d["lag_ms"], d["ccf"], color=col, lw=1.5, marker="o", ms=2.5, label=f"10 ms {series}s")
+        ax.axvline(0, color=TEXT2, lw=0.8)
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xlim(-xlim_ms, xlim_ms)
+        ax.set_title(_short(sym), fontsize=9.5)
+    for ax in axes[-1]:
+        ax.set_xlabel("lag ℓ (ms); ℓ > 0: perpetual first")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("corr(perp_k, spot_k+ℓ)")
+    _figure_legend(fig, axes[0, 0])
+    _save(fig, path, note, top=0.965)
+
+
+def plot_llr_dots(llr: pd.DataFrame, order: list[str], path: Path, note: str):
+    """Mean log lead-lag ratio per symbol ± 1.96 s.e.; > 0: the perpetual leads."""
+    specs = [("return", "log_llr_10ms_1s", "returns, lags 10 ms – 1 s (primary)"),
+             ("return", "log_llr_20ms_1s", "returns, lags 20 ms – 1 s"),
+             ("signed volume", "log_llr_10ms_1s", "signed volume, lags 10 ms – 1 s")]
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    xs = np.arange(len(order))
+    for k, (series, value, label) in enumerate(specs):
+        d = llr[(llr.series == series) & (llr.value == value)].set_index("symbol").reindex(order)
+        ax.errorbar(xs + (k - 1) * 0.22, d["mean"], yerr=[d["mean"] - d["lo"], d["hi"] - d["mean"]], fmt="o",
+                    ms=4.5, color=SERIES[k], elinewidth=1, capsize=0, label=label)
+    ax.axhline(0, color=TEXT2, lw=0.8)
+    ax.set_xticks(xs, [_short(s) for s in order])
+    ax.set_xlabel("symbol (ordered by the perpetual's relative tick size)")
+    ax.set_ylabel("log lead-lag ratio\n(> 0: perpetual leads spot)")
+    ax.legend(loc="lower left")
+    _save(fig, path, note)
+
+
+def plot_gain_vs_delta(gsum: pd.DataFrame, order: list[str], path: Path, note: str, horizons=(100, 1000)):
+    """Walk-forward OOS R² gain from spot features vs the assumed spot availability delay."""
+    fig, axes = _grid3(len(order))
+    deltas = sorted(gsum["delta_s_ms"].unique())
+    pos = np.arange(len(deltas))
+    for ax, sym in zip(axes.ravel(), order):
+        for k, h in enumerate(horizons):
+            d = gsum[(gsum.symbol == sym) & (gsum.horizon_ms == h)].set_index("delta_s_ms").reindex(deltas)
+            ax.errorbar(pos + (k - 0.5) * 0.15, d["mean"] * 1e3, yerr=1.96 * d["se"] * 1e3, marker="o", ms=3.5,
+                        color=SERIES[k], lw=1.5, elinewidth=1, capsize=0, label=f"horizon {h} ms")
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xticks(pos, [str(int(v)) for v in deltas])
+        ax.set_title(_short(sym), fontsize=9.5)
+    for ax in axes[-1]:
+        ax.set_xlabel("assumed spot delay δ_s (ms)")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("R² gain (× 10⁻³)")
+    _figure_legend(fig, axes[0, 0])
+    _save(fig, path, note, top=0.965)
+
+
+def plot_maker_groups(mks: pd.DataFrame, order: list[str], path: Path, note: str):
+    """1 s markout of simulated passive fills, split by the previous second's spot flow."""
+    models = list(dict.fromkeys(mks["queue_model"]))
+    fig, axes = plt.subplots(1, len(models), figsize=(6 * len(models), 3.8), sharey=True)
+    xs = np.arange(len(order))
+    groups = [("with", "with spot flow"), ("against", "against spot flow"), ("none", "no spot flow")]
+    for ax, qm in zip(np.atleast_1d(axes), models):
+        for k, (g, label) in enumerate(groups):
+            d = mks[(mks.queue_model == qm) & (mks.group == g) & (mks.value == "markout_1000ms")]
+            d = d.set_index("symbol").reindex(order)
+            ax.errorbar(xs + (k - 1) * 0.22, d["mean"], yerr=[d["mean"] - d["lo"], d["hi"] - d["mean"]], fmt="o",
+                        ms=4.5, color=SERIES[k], elinewidth=1, capsize=0, label=label)
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xticks(xs, [_short(s) for s in order])
+        ax.set_xlabel("symbol (ordered by relative tick size)")
+        ax.set_title(f"{qm} queue model")
+    np.atleast_1d(axes)[0].set_ylabel("Markout τ = 1 s of fills (bps)")
+    np.atleast_1d(axes)[0].legend(loc="best")
+    _save(fig, path, note)
+
+
+def plot_ccf_1ms_by_period(ccf: pd.DataFrame, order: list[str], path: Path, note: str,
+                           series: str = "signed volume"):
+    """1 ms cross-correlation perpetual vs spot, one line per period."""
+    fig, axes = _grid3(len(order))
+    periods = list(dict.fromkeys(ccf["period"]))
+    for ax, sym in zip(axes.ravel(), order):
+        for k, per in enumerate(periods):
+            d = ccf[(ccf.symbol == sym) & (ccf.series == series) & (ccf.period == per)].sort_values("lag_ms")
+            ax.plot(d["lag_ms"], d["ccf"], color=SERIES[k], lw=1.5, marker="o", ms=2.5, label=per)
+        ax.axvline(0, color=TEXT2, lw=0.8)
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_title(_short(sym), fontsize=9.5)
+    for ax in axes[-1]:
+        ax.set_xlabel("lag ℓ (ms); ℓ > 0: perpetual first")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("corr(perp_k, spot_k+ℓ)")
+    _figure_legend(fig, axes[0, 0])
+    _save(fig, path, note, top=0.965)

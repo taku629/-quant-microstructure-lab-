@@ -126,5 +126,34 @@ Open items found during Phase 5
     after ~6 ms on the exchange clock; whether these are real orders cannot be
     told from L1 — `research`, `data`
 
-Phase 6+ (do **not** start without approval): inventory-aware market making,
-deep models, cross-venue / spot–perpetual lead-lag, multi-level depth.
+Phase 6 (implemented; plan and issue list in [phase6-plan.md](phase6-plan.md),
+results in [results-phase6.md](results-phase6.md))
+
+52. Spot trades for the nine USDT pairs and BTCFDUSD: download, validation,
+    tick inference, per-day cache — **done** (P6-1).
+53. `qml.leadlag`: binned previous-tick returns, cross-correlation, lead-lag
+    ratio, and an exact sparse estimator for 1 ms bins, with unit tests —
+    **done** (P6-2).
+54. `qml.spot`: spot features with an availability delay, with no-look-ahead
+    tests — **done** (P6-3).
+55. Walk-forward `full` vs `full + spot` across six spot delays; `full`
+    reproduces Phase 4 — **done** (P6-4).
+56. Passive orders split by spot flow, with an exploratory markout regression —
+    **done** (P6-5).
+57. Results write-up and figures — **done** (P6-6).
+
+Open items found during Phase 6
+
+58. **research: date the speed-up** — cross-venue reaction peaks moved from
+    ±7–8 ms to +3–5 / −5–7 ms between the 2023-11-01 and 2023-12-01 panel days.
+    Daily data in between would date it — `research`
+59. **research: spot features hurt at 5 s** — out-of-sample R² gain is negative
+    on six of nine contracts at the 5 s horizon. Feature scaling across months
+    is a candidate cause — `research`, `features`
+60. **data: spot quotes** — the archive has no spot `bookTicker`. A free source of
+    historical spot quotes would allow quote-based lead-lag — `data`
+61. **research: other quote assets** — BTCFDUSD carried about half of BTC spot
+    volume from 2023-10. Only BTC was checked — `research`, `data`
+
+Phase 7+ (do **not** start without approval): inventory-aware market making,
+deep models, other venues, multi-level depth.

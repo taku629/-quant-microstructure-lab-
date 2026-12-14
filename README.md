@@ -9,11 +9,12 @@ predictability, latency, and transaction costs (simulated, never live).
 * Strict leakage control: capture-clock decisions, causal cleaning, point-in-time
   features, purged chronological splits, non-overlapping evaluation.
 * Every published number is produced by the code in this repo; see
-  [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md)
-  [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md) and [phase 5](docs/results-phase5.md),
+  [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md),
+  [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md), [phase 5](docs/results-phase5.md)
+  and [phase 6](docs/results-phase6.md),
   including the hypotheses that were **not** supported.
 
-**Status: Phase 5 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 6 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -25,6 +26,10 @@ quality, and the trade-id gaps of the Binance archives.
 Phase 5: queue priority from top-of-book data. Orders that react to new and
 revealed touch levels are compared with random-time orders, across latencies
 of 1–50 ms.
+Phase 6: spot vs perpetual. Which market's trades move first (exchange clocks,
+10 ms and 1 ms), whether spot trades help forecast the perpetual once their
+publication delay is accounted for, and whether spot flow tells a passive
+perpetual order which side to avoid.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -105,6 +110,19 @@ the cache exists. Peak RAM 8.3 GB, measured on the heaviest symbol-day (SOLUSDT
 2023-11-01, 4.1 M orders × 9 runs). Outputs go to `reports/phase5/`; re-running from the
 cache reproduces the CSV files byte for byte.
 
+### Phase 6
+
+```bash
+python scripts/run_phase6.py            # spot trades + Phase 4 cache; builds the Phase 4 cache if missing
+```
+
+Downloads spot `trades` for the nine USDT pairs on the same ten days, plus
+BTCFDUSD from 2023-09-01: 97 files, ≈ 640 MB, each checked against its
+SHA-256. It reuses the Phase 4 raw files and its 100 ms feature cache. Measured
+in our container: ≈ 48 min for the first run, ≈ 36 min when the per-day
+caches (≈ 530 MB in `data/processed/phase6/`) exist. Peak RAM 6.9 GB. Outputs
+go to `reports/phase6/`; re-running reproduces the CSV files byte for byte.
+
 ## Layout
 
 ```
@@ -129,11 +147,14 @@ src/qml/
   ticks.py      tick-size inference from quoted prices
   xsection.py   exact permutation Spearman, markout regressions (Phase 4)
   levels.py     new / revealed touch-level events (Phase 5)
+  leadlag.py    binned previous-tick returns, cross-correlation, lead-lag ratio (Phase 6)
+  spot.py       spot-trade features with an availability delay (Phase 6)
 scripts/run_phase1.py   Phase 1 pipeline
 scripts/run_phase2.py   Phase 2 pipeline
 scripts/run_phase3.py   Phase 3 pipeline (10-day panel, walk-forward, passive-fill study)
 scripts/run_phase4.py   Phase 4 pipeline (9-symbol cross-section, markout regressions, trade-id gaps)
 scripts/run_phase5.py   Phase 5 pipeline (new / revealed levels vs random orders, latency race)
+scripts/run_phase6.py   Phase 6 pipeline (spot vs perpetual: lead-lag, spot features, maker filter)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -229,6 +250,28 @@ Two of four pre-registered hypotheses held; one failed and one was reversed.
 * Revealed-level orders do **better** than random orders, not worse (reversed).
 
 Details: [docs/results-phase5.md](docs/results-phase5.md).
+
+## Phase 6 headline (spot vs perpetual, same panel)
+
+One of four pre-registered hypotheses held.
+
+* On exchange clocks the **perpetual moves first** on seven of nine contracts
+  (log lead-lag ratio +0.6 to +1.4). On BNB and ADA neither leads, and ADA's
+  spot *trades* come first. At 1 ms resolution, signed volume has a
+  perpetual-first peak at +6 to +8 ms. Seven contracts also have a spot-first
+  peak at −7 to −9 ms. From 2023-12 the peaks sat at +3 to +5 and −5 to −7 ms,
+  on all contracts at once (exploratory).
+* Spot trades help forecast the perpetual's 100 ms return only if they are seen
+  almost immediately. The R² gain is positive on all nine contracts with no
+  delay, on five of nine at 10 ms, and close to zero by 50 ms.
+* Spot flow says little that the perpetual has not already priced. Its
+  correlation with the perpetual's same-window move is 0.10–0.38, and with the
+  next window's 0.03–0.06.
+* Passive perpetual orders that lean against the recent spot flow lose more on
+  five contracts but **less** on BTC and ETH. That reversal goes away once queue
+  length and imbalance are held fixed (exploratory).
+
+Details: [docs/results-phase6.md](docs/results-phase6.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence

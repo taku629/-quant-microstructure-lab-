@@ -104,5 +104,9 @@ pipeline; it is **not** enough for general conclusions.
 * **Phase 5 (done, see [phase5-plan.md](phase5-plan.md), [results-phase5.md](results-phase5.md)).**
   Queue priority from top-of-book data: orders reacting to new and revealed
   touch levels vs random-time orders, latencies 1–50 ms, on the Phase 4 panel.
+* **Phase 6 (done, see [phase6-plan.md](phase6-plan.md), [results-phase6.md](results-phase6.md)).**
+  Spot vs perpetual on the same panel: lead-lag on exchange clocks (10 ms and
+  1 ms), spot features under an assumed publication delay in the walk-forward
+  forecast, and passive perpetual orders split by spot flow.
 * **Later phases (not started; need approval).** Inventory-aware market making,
-  depth beyond L1, deep models, cross-venue analysis. No live trading, ever.
+  depth beyond L1, deep models, other venues. No live trading, ever.

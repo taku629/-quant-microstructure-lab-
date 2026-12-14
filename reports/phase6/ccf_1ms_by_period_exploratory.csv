@@ -1,0 +1,2197 @@
+symbol,series,period,lag_ms,ccf
+BTCUSDT,return,before 2023-12,-30,0.00411772
+BTCUSDT,return,before 2023-12,-29,0.00142854
+BTCUSDT,return,before 2023-12,-28,0.000631761
+BTCUSDT,return,before 2023-12,-27,0.000358523
+BTCUSDT,return,before 2023-12,-26,1.32424e-05
+BTCUSDT,return,before 2023-12,-25,0.00403918
+BTCUSDT,return,before 2023-12,-24,0.00209316
+BTCUSDT,return,before 2023-12,-23,0.000668092
+BTCUSDT,return,before 2023-12,-22,0.00149371
+BTCUSDT,return,before 2023-12,-21,0.00420276
+BTCUSDT,return,before 2023-12,-20,0.00196333
+BTCUSDT,return,before 2023-12,-19,0.00100635
+BTCUSDT,return,before 2023-12,-18,0.0026828
+BTCUSDT,return,before 2023-12,-17,0.00429049
+BTCUSDT,return,before 2023-12,-16,0.00297112
+BTCUSDT,return,before 2023-12,-15,0.00381188
+BTCUSDT,return,before 2023-12,-14,0.00122746
+BTCUSDT,return,before 2023-12,-13,0.00411537
+BTCUSDT,return,before 2023-12,-12,0.00436417
+BTCUSDT,return,before 2023-12,-11,0.00265576
+BTCUSDT,return,before 2023-12,-10,0.00394461
+BTCUSDT,return,before 2023-12,-9,0.00279912
+BTCUSDT,return,before 2023-12,-8,0.00209306
+BTCUSDT,return,before 2023-12,-7,0.00410639
+BTCUSDT,return,before 2023-12,-6,0.00473105
+BTCUSDT,return,before 2023-12,-5,0.00203162
+BTCUSDT,return,before 2023-12,-4,0.00370905
+BTCUSDT,return,before 2023-12,-3,0.00306447
+BTCUSDT,return,before 2023-12,-2,0.00120328
+BTCUSDT,return,before 2023-12,-1,0.00219695
+BTCUSDT,return,before 2023-12,0,0.00148772
+BTCUSDT,return,before 2023-12,1,-0.00178656
+BTCUSDT,return,before 2023-12,2,0.00583351
+BTCUSDT,return,before 2023-12,3,0.00335865
+BTCUSDT,return,before 2023-12,4,0.0049849
+BTCUSDT,return,before 2023-12,5,0.00547859
+BTCUSDT,return,before 2023-12,6,0.00590931
+BTCUSDT,return,before 2023-12,7,0.0131226
+BTCUSDT,return,before 2023-12,8,0.0183732
+BTCUSDT,return,before 2023-12,9,0.0174344
+BTCUSDT,return,before 2023-12,10,0.0167671
+BTCUSDT,return,before 2023-12,11,0.011405
+BTCUSDT,return,before 2023-12,12,0.0106014
+BTCUSDT,return,before 2023-12,13,0.0119284
+BTCUSDT,return,before 2023-12,14,0.0126197
+BTCUSDT,return,before 2023-12,15,0.00867711
+BTCUSDT,return,before 2023-12,16,0.00843611
+BTCUSDT,return,before 2023-12,17,0.00572861
+BTCUSDT,return,before 2023-12,18,0.00819126
+BTCUSDT,return,before 2023-12,19,0.00584138
+BTCUSDT,return,before 2023-12,20,0.00410764
+BTCUSDT,return,before 2023-12,21,0.010097
+BTCUSDT,return,before 2023-12,22,0.00348297
+BTCUSDT,return,before 2023-12,23,0.00524134
+BTCUSDT,return,before 2023-12,24,0.002159
+BTCUSDT,return,before 2023-12,25,0.00334185
+BTCUSDT,return,before 2023-12,26,0.00560129
+BTCUSDT,return,before 2023-12,27,0.00289125
+BTCUSDT,return,before 2023-12,28,0.00162546
+BTCUSDT,return,before 2023-12,29,0.00555753
+BTCUSDT,return,before 2023-12,30,0.00270241
+BTCUSDT,signed volume,before 2023-12,-30,0.00292129
+BTCUSDT,signed volume,before 2023-12,-29,0.00320489
+BTCUSDT,signed volume,before 2023-12,-28,0.00329112
+BTCUSDT,signed volume,before 2023-12,-27,0.00302208
+BTCUSDT,signed volume,before 2023-12,-26,0.00273266
+BTCUSDT,signed volume,before 2023-12,-25,0.00391515
+BTCUSDT,signed volume,before 2023-12,-24,0.0050497
+BTCUSDT,signed volume,before 2023-12,-23,0.00486573
+BTCUSDT,signed volume,before 2023-12,-22,0.0051131
+BTCUSDT,signed volume,before 2023-12,-21,0.00544825
+BTCUSDT,signed volume,before 2023-12,-20,0.0067217
+BTCUSDT,signed volume,before 2023-12,-19,0.00610917
+BTCUSDT,signed volume,before 2023-12,-18,0.00640862
+BTCUSDT,signed volume,before 2023-12,-17,0.00786538
+BTCUSDT,signed volume,before 2023-12,-16,0.00652471
+BTCUSDT,signed volume,before 2023-12,-15,0.00665276
+BTCUSDT,signed volume,before 2023-12,-14,0.00720065
+BTCUSDT,signed volume,before 2023-12,-13,0.00826766
+BTCUSDT,signed volume,before 2023-12,-12,0.0090322
+BTCUSDT,signed volume,before 2023-12,-11,0.0109282
+BTCUSDT,signed volume,before 2023-12,-10,0.010592
+BTCUSDT,signed volume,before 2023-12,-9,0.0113095
+BTCUSDT,signed volume,before 2023-12,-8,0.0117932
+BTCUSDT,signed volume,before 2023-12,-7,0.0115102
+BTCUSDT,signed volume,before 2023-12,-6,0.0121754
+BTCUSDT,signed volume,before 2023-12,-5,0.0108156
+BTCUSDT,signed volume,before 2023-12,-4,0.0120718
+BTCUSDT,signed volume,before 2023-12,-3,0.013696
+BTCUSDT,signed volume,before 2023-12,-2,0.0139175
+BTCUSDT,signed volume,before 2023-12,-1,0.0130271
+BTCUSDT,signed volume,before 2023-12,0,0.0115616
+BTCUSDT,signed volume,before 2023-12,1,0.0122541
+BTCUSDT,signed volume,before 2023-12,2,0.0134713
+BTCUSDT,signed volume,before 2023-12,3,0.016782
+BTCUSDT,signed volume,before 2023-12,4,0.0206296
+BTCUSDT,signed volume,before 2023-12,5,0.0297736
+BTCUSDT,signed volume,before 2023-12,6,0.045965
+BTCUSDT,signed volume,before 2023-12,7,0.055506
+BTCUSDT,signed volume,before 2023-12,8,0.0618087
+BTCUSDT,signed volume,before 2023-12,9,0.0586377
+BTCUSDT,signed volume,before 2023-12,10,0.0558829
+BTCUSDT,signed volume,before 2023-12,11,0.0463011
+BTCUSDT,signed volume,before 2023-12,12,0.0417604
+BTCUSDT,signed volume,before 2023-12,13,0.0339115
+BTCUSDT,signed volume,before 2023-12,14,0.030483
+BTCUSDT,signed volume,before 2023-12,15,0.0245822
+BTCUSDT,signed volume,before 2023-12,16,0.0224626
+BTCUSDT,signed volume,before 2023-12,17,0.0206937
+BTCUSDT,signed volume,before 2023-12,18,0.0176426
+BTCUSDT,signed volume,before 2023-12,19,0.0149059
+BTCUSDT,signed volume,before 2023-12,20,0.0130197
+BTCUSDT,signed volume,before 2023-12,21,0.011854
+BTCUSDT,signed volume,before 2023-12,22,0.0107014
+BTCUSDT,signed volume,before 2023-12,23,0.00993615
+BTCUSDT,signed volume,before 2023-12,24,0.00942898
+BTCUSDT,signed volume,before 2023-12,25,0.00947602
+BTCUSDT,signed volume,before 2023-12,26,0.00921495
+BTCUSDT,signed volume,before 2023-12,27,0.00850292
+BTCUSDT,signed volume,before 2023-12,28,0.00748157
+BTCUSDT,signed volume,before 2023-12,29,0.00820923
+BTCUSDT,signed volume,before 2023-12,30,0.0070809
+BTCUSDT,return,from 2023-12,-30,0.002672
+BTCUSDT,return,from 2023-12,-29,0.0033015
+BTCUSDT,return,from 2023-12,-28,0.00251132
+BTCUSDT,return,from 2023-12,-27,0.00303618
+BTCUSDT,return,from 2023-12,-26,0.00390573
+BTCUSDT,return,from 2023-12,-25,0.00302285
+BTCUSDT,return,from 2023-12,-24,0.00321522
+BTCUSDT,return,from 2023-12,-23,0.00282027
+BTCUSDT,return,from 2023-12,-22,0.00320053
+BTCUSDT,return,from 2023-12,-21,0.00237837
+BTCUSDT,return,from 2023-12,-20,0.00398155
+BTCUSDT,return,from 2023-12,-19,0.00351352
+BTCUSDT,return,from 2023-12,-18,0.00575272
+BTCUSDT,return,from 2023-12,-17,0.00442339
+BTCUSDT,return,from 2023-12,-16,0.00313136
+BTCUSDT,return,from 2023-12,-15,0.00515968
+BTCUSDT,return,from 2023-12,-14,0.00505392
+BTCUSDT,return,from 2023-12,-13,0.00560077
+BTCUSDT,return,from 2023-12,-12,0.00500284
+BTCUSDT,return,from 2023-12,-11,0.00540343
+BTCUSDT,return,from 2023-12,-10,0.00596328
+BTCUSDT,return,from 2023-12,-9,0.00620975
+BTCUSDT,return,from 2023-12,-8,0.00689896
+BTCUSDT,return,from 2023-12,-7,0.00723773
+BTCUSDT,return,from 2023-12,-6,0.00760592
+BTCUSDT,return,from 2023-12,-5,0.00702654
+BTCUSDT,return,from 2023-12,-4,0.00731544
+BTCUSDT,return,from 2023-12,-3,0.00814863
+BTCUSDT,return,from 2023-12,-2,0.00795382
+BTCUSDT,return,from 2023-12,-1,0.0165919
+BTCUSDT,return,from 2023-12,0,0.0162725
+BTCUSDT,return,from 2023-12,1,0.0131991
+BTCUSDT,return,from 2023-12,2,0.0128481
+BTCUSDT,return,from 2023-12,3,0.0214575
+BTCUSDT,return,from 2023-12,4,0.0444759
+BTCUSDT,return,from 2023-12,5,0.0509334
+BTCUSDT,return,from 2023-12,6,0.0418645
+BTCUSDT,return,from 2023-12,7,0.0335503
+BTCUSDT,return,from 2023-12,8,0.0292187
+BTCUSDT,return,from 2023-12,9,0.0233993
+BTCUSDT,return,from 2023-12,10,0.0140998
+BTCUSDT,return,from 2023-12,11,0.0125221
+BTCUSDT,return,from 2023-12,12,0.0111402
+BTCUSDT,return,from 2023-12,13,0.00959258
+BTCUSDT,return,from 2023-12,14,0.00848199
+BTCUSDT,return,from 2023-12,15,0.0097206
+BTCUSDT,return,from 2023-12,16,0.00825446
+BTCUSDT,return,from 2023-12,17,0.00628662
+BTCUSDT,return,from 2023-12,18,0.00685601
+BTCUSDT,return,from 2023-12,19,0.00727691
+BTCUSDT,return,from 2023-12,20,0.00663057
+BTCUSDT,return,from 2023-12,21,0.00672916
+BTCUSDT,return,from 2023-12,22,0.00590403
+BTCUSDT,return,from 2023-12,23,0.00658876
+BTCUSDT,return,from 2023-12,24,0.00297774
+BTCUSDT,return,from 2023-12,25,0.00469193
+BTCUSDT,return,from 2023-12,26,0.00584115
+BTCUSDT,return,from 2023-12,27,0.00575755
+BTCUSDT,return,from 2023-12,28,0.00510656
+BTCUSDT,return,from 2023-12,29,0.00396047
+BTCUSDT,return,from 2023-12,30,0.0046614
+BTCUSDT,signed volume,from 2023-12,-30,0.00273927
+BTCUSDT,signed volume,from 2023-12,-29,0.00218979
+BTCUSDT,signed volume,from 2023-12,-28,0.00239741
+BTCUSDT,signed volume,from 2023-12,-27,0.00375665
+BTCUSDT,signed volume,from 2023-12,-26,0.00283361
+BTCUSDT,signed volume,from 2023-12,-25,0.00338384
+BTCUSDT,signed volume,from 2023-12,-24,0.00332831
+BTCUSDT,signed volume,from 2023-12,-23,0.00347841
+BTCUSDT,signed volume,from 2023-12,-22,0.00554228
+BTCUSDT,signed volume,from 2023-12,-21,0.00424497
+BTCUSDT,signed volume,from 2023-12,-20,0.005047
+BTCUSDT,signed volume,from 2023-12,-19,0.00566554
+BTCUSDT,signed volume,from 2023-12,-18,0.00560849
+BTCUSDT,signed volume,from 2023-12,-17,0.0050304
+BTCUSDT,signed volume,from 2023-12,-16,0.00552521
+BTCUSDT,signed volume,from 2023-12,-15,0.00787008
+BTCUSDT,signed volume,from 2023-12,-14,0.00659949
+BTCUSDT,signed volume,from 2023-12,-13,0.00744278
+BTCUSDT,signed volume,from 2023-12,-12,0.00775972
+BTCUSDT,signed volume,from 2023-12,-11,0.00792032
+BTCUSDT,signed volume,from 2023-12,-10,0.00853295
+BTCUSDT,signed volume,from 2023-12,-9,0.0101188
+BTCUSDT,signed volume,from 2023-12,-8,0.0129172
+BTCUSDT,signed volume,from 2023-12,-7,0.0139838
+BTCUSDT,signed volume,from 2023-12,-6,0.0134368
+BTCUSDT,signed volume,from 2023-12,-5,0.0144074
+BTCUSDT,signed volume,from 2023-12,-4,0.014802
+BTCUSDT,signed volume,from 2023-12,-3,0.015699
+BTCUSDT,signed volume,from 2023-12,-2,0.0188655
+BTCUSDT,signed volume,from 2023-12,-1,0.0251017
+BTCUSDT,signed volume,from 2023-12,0,0.0253046
+BTCUSDT,signed volume,from 2023-12,1,0.0252403
+BTCUSDT,signed volume,from 2023-12,2,0.0291251
+BTCUSDT,signed volume,from 2023-12,3,0.0547881
+BTCUSDT,signed volume,from 2023-12,4,0.0931594
+BTCUSDT,signed volume,from 2023-12,5,0.0936714
+BTCUSDT,signed volume,from 2023-12,6,0.0681151
+BTCUSDT,signed volume,from 2023-12,7,0.0536726
+BTCUSDT,signed volume,from 2023-12,8,0.0400903
+BTCUSDT,signed volume,from 2023-12,9,0.0314837
+BTCUSDT,signed volume,from 2023-12,10,0.0234586
+BTCUSDT,signed volume,from 2023-12,11,0.0181829
+BTCUSDT,signed volume,from 2023-12,12,0.0148551
+BTCUSDT,signed volume,from 2023-12,13,0.0115466
+BTCUSDT,signed volume,from 2023-12,14,0.0100968
+BTCUSDT,signed volume,from 2023-12,15,0.00993857
+BTCUSDT,signed volume,from 2023-12,16,0.00819751
+BTCUSDT,signed volume,from 2023-12,17,0.00736832
+BTCUSDT,signed volume,from 2023-12,18,0.00640253
+BTCUSDT,signed volume,from 2023-12,19,0.00580749
+BTCUSDT,signed volume,from 2023-12,20,0.00555726
+BTCUSDT,signed volume,from 2023-12,21,0.00553124
+BTCUSDT,signed volume,from 2023-12,22,0.00498052
+BTCUSDT,signed volume,from 2023-12,23,0.00493681
+BTCUSDT,signed volume,from 2023-12,24,0.00479663
+BTCUSDT,signed volume,from 2023-12,25,0.00437719
+BTCUSDT,signed volume,from 2023-12,26,0.00388393
+BTCUSDT,signed volume,from 2023-12,27,0.00341258
+BTCUSDT,signed volume,from 2023-12,28,0.00357083
+BTCUSDT,signed volume,from 2023-12,29,0.0036387
+BTCUSDT,signed volume,from 2023-12,30,0.00343009
+ETHUSDT,return,before 2023-12,-30,0.00186732
+ETHUSDT,return,before 2023-12,-29,0.0015034
+ETHUSDT,return,before 2023-12,-28,0.00246821
+ETHUSDT,return,before 2023-12,-27,0.00457433
+ETHUSDT,return,before 2023-12,-26,-0.000607626
+ETHUSDT,return,before 2023-12,-25,0.00251561
+ETHUSDT,return,before 2023-12,-24,0.00474799
+ETHUSDT,return,before 2023-12,-23,0.00275692
+ETHUSDT,return,before 2023-12,-22,0.000405775
+ETHUSDT,return,before 2023-12,-21,0.00325804
+ETHUSDT,return,before 2023-12,-20,0.00127903
+ETHUSDT,return,before 2023-12,-19,0.00329256
+ETHUSDT,return,before 2023-12,-18,-0.000737198
+ETHUSDT,return,before 2023-12,-17,0.00455295
+ETHUSDT,return,before 2023-12,-16,0.00308921
+ETHUSDT,return,before 2023-12,-15,-6.3654e-05
+ETHUSDT,return,before 2023-12,-14,0.00306511
+ETHUSDT,return,before 2023-12,-13,0.00653505
+ETHUSDT,return,before 2023-12,-12,-0.000234708
+ETHUSDT,return,before 2023-12,-11,0.00635617
+ETHUSDT,return,before 2023-12,-10,0.00660107
+ETHUSDT,return,before 2023-12,-9,-0.000442986
+ETHUSDT,return,before 2023-12,-8,0.00398736
+ETHUSDT,return,before 2023-12,-7,0.0103444
+ETHUSDT,return,before 2023-12,-6,-0.00188452
+ETHUSDT,return,before 2023-12,-5,0.00302575
+ETHUSDT,return,before 2023-12,-4,0.0038221
+ETHUSDT,return,before 2023-12,-3,0.00510912
+ETHUSDT,return,before 2023-12,-2,0.00221044
+ETHUSDT,return,before 2023-12,-1,0.00366236
+ETHUSDT,return,before 2023-12,0,0.00426462
+ETHUSDT,return,before 2023-12,1,0.00104325
+ETHUSDT,return,before 2023-12,2,0.00195347
+ETHUSDT,return,before 2023-12,3,0.00439176
+ETHUSDT,return,before 2023-12,4,0.00513432
+ETHUSDT,return,before 2023-12,5,0.00476827
+ETHUSDT,return,before 2023-12,6,0.0128516
+ETHUSDT,return,before 2023-12,7,0.0123245
+ETHUSDT,return,before 2023-12,8,0.0189192
+ETHUSDT,return,before 2023-12,9,0.0177236
+ETHUSDT,return,before 2023-12,10,0.0119482
+ETHUSDT,return,before 2023-12,11,0.0100952
+ETHUSDT,return,before 2023-12,12,0.014786
+ETHUSDT,return,before 2023-12,13,0.0117361
+ETHUSDT,return,before 2023-12,14,0.00562457
+ETHUSDT,return,before 2023-12,15,0.00685479
+ETHUSDT,return,before 2023-12,16,0.0019015
+ETHUSDT,return,before 2023-12,17,0.00687839
+ETHUSDT,return,before 2023-12,18,0.00986994
+ETHUSDT,return,before 2023-12,19,0.00347245
+ETHUSDT,return,before 2023-12,20,0.00709246
+ETHUSDT,return,before 2023-12,21,0.00766405
+ETHUSDT,return,before 2023-12,22,0.00486359
+ETHUSDT,return,before 2023-12,23,0.000340411
+ETHUSDT,return,before 2023-12,24,0.00282498
+ETHUSDT,return,before 2023-12,25,0.0064067
+ETHUSDT,return,before 2023-12,26,0.00304185
+ETHUSDT,return,before 2023-12,27,0.00216082
+ETHUSDT,return,before 2023-12,28,0.00102881
+ETHUSDT,return,before 2023-12,29,0.00400179
+ETHUSDT,return,before 2023-12,30,0.00444174
+ETHUSDT,signed volume,before 2023-12,-30,0.0044444
+ETHUSDT,signed volume,before 2023-12,-29,0.00447877
+ETHUSDT,signed volume,before 2023-12,-28,0.00447871
+ETHUSDT,signed volume,before 2023-12,-27,0.0045454
+ETHUSDT,signed volume,before 2023-12,-26,0.0052398
+ETHUSDT,signed volume,before 2023-12,-25,0.0044121
+ETHUSDT,signed volume,before 2023-12,-24,0.00540241
+ETHUSDT,signed volume,before 2023-12,-23,0.00512634
+ETHUSDT,signed volume,before 2023-12,-22,0.00523887
+ETHUSDT,signed volume,before 2023-12,-21,0.00581459
+ETHUSDT,signed volume,before 2023-12,-20,0.00604238
+ETHUSDT,signed volume,before 2023-12,-19,0.00601856
+ETHUSDT,signed volume,before 2023-12,-18,0.00698087
+ETHUSDT,signed volume,before 2023-12,-17,0.00682946
+ETHUSDT,signed volume,before 2023-12,-16,0.00657508
+ETHUSDT,signed volume,before 2023-12,-15,0.00794329
+ETHUSDT,signed volume,before 2023-12,-14,0.00822383
+ETHUSDT,signed volume,before 2023-12,-13,0.00831065
+ETHUSDT,signed volume,before 2023-12,-12,0.00952803
+ETHUSDT,signed volume,before 2023-12,-11,0.0109628
+ETHUSDT,signed volume,before 2023-12,-10,0.0124425
+ETHUSDT,signed volume,before 2023-12,-9,0.0116447
+ETHUSDT,signed volume,before 2023-12,-8,0.0119549
+ETHUSDT,signed volume,before 2023-12,-7,0.0127585
+ETHUSDT,signed volume,before 2023-12,-6,0.0119403
+ETHUSDT,signed volume,before 2023-12,-5,0.0103374
+ETHUSDT,signed volume,before 2023-12,-4,0.0117234
+ETHUSDT,signed volume,before 2023-12,-3,0.0136033
+ETHUSDT,signed volume,before 2023-12,-2,0.0134514
+ETHUSDT,signed volume,before 2023-12,-1,0.0121331
+ETHUSDT,signed volume,before 2023-12,0,0.0110275
+ETHUSDT,signed volume,before 2023-12,1,0.0111106
+ETHUSDT,signed volume,before 2023-12,2,0.0120319
+ETHUSDT,signed volume,before 2023-12,3,0.0143682
+ETHUSDT,signed volume,before 2023-12,4,0.0187213
+ETHUSDT,signed volume,before 2023-12,5,0.0287371
+ETHUSDT,signed volume,before 2023-12,6,0.0430051
+ETHUSDT,signed volume,before 2023-12,7,0.0550778
+ETHUSDT,signed volume,before 2023-12,8,0.0583608
+ETHUSDT,signed volume,before 2023-12,9,0.0557233
+ETHUSDT,signed volume,before 2023-12,10,0.0475656
+ETHUSDT,signed volume,before 2023-12,11,0.041312
+ETHUSDT,signed volume,before 2023-12,12,0.0350129
+ETHUSDT,signed volume,before 2023-12,13,0.0305853
+ETHUSDT,signed volume,before 2023-12,14,0.0253896
+ETHUSDT,signed volume,before 2023-12,15,0.0222867
+ETHUSDT,signed volume,before 2023-12,16,0.0189042
+ETHUSDT,signed volume,before 2023-12,17,0.0170569
+ETHUSDT,signed volume,before 2023-12,18,0.016501
+ETHUSDT,signed volume,before 2023-12,19,0.0141211
+ETHUSDT,signed volume,before 2023-12,20,0.013642
+ETHUSDT,signed volume,before 2023-12,21,0.0124935
+ETHUSDT,signed volume,before 2023-12,22,0.0116492
+ETHUSDT,signed volume,before 2023-12,23,0.00903267
+ETHUSDT,signed volume,before 2023-12,24,0.00849129
+ETHUSDT,signed volume,before 2023-12,25,0.00796903
+ETHUSDT,signed volume,before 2023-12,26,0.00668526
+ETHUSDT,signed volume,before 2023-12,27,0.00630815
+ETHUSDT,signed volume,before 2023-12,28,0.00571927
+ETHUSDT,signed volume,before 2023-12,29,0.00520948
+ETHUSDT,signed volume,before 2023-12,30,0.00482374
+ETHUSDT,return,from 2023-12,-30,0.000600047
+ETHUSDT,return,from 2023-12,-29,0.00262085
+ETHUSDT,return,from 2023-12,-28,0.00467395
+ETHUSDT,return,from 2023-12,-27,0.00160961
+ETHUSDT,return,from 2023-12,-26,0.00405751
+ETHUSDT,return,from 2023-12,-25,0.00302844
+ETHUSDT,return,from 2023-12,-24,0.00131458
+ETHUSDT,return,from 2023-12,-23,0.0056444
+ETHUSDT,return,from 2023-12,-22,0.00205867
+ETHUSDT,return,from 2023-12,-21,0.00374457
+ETHUSDT,return,from 2023-12,-20,0.00425839
+ETHUSDT,return,from 2023-12,-19,0.00143461
+ETHUSDT,return,from 2023-12,-18,0.00393499
+ETHUSDT,return,from 2023-12,-17,0.00199231
+ETHUSDT,return,from 2023-12,-16,0.00515086
+ETHUSDT,return,from 2023-12,-15,0.0032845
+ETHUSDT,return,from 2023-12,-14,0.00612061
+ETHUSDT,return,from 2023-12,-13,0.00443612
+ETHUSDT,return,from 2023-12,-12,0.00574709
+ETHUSDT,return,from 2023-12,-11,0.00593971
+ETHUSDT,return,from 2023-12,-10,0.00465986
+ETHUSDT,return,from 2023-12,-9,0.00706288
+ETHUSDT,return,from 2023-12,-8,0.00840422
+ETHUSDT,return,from 2023-12,-7,0.0051682
+ETHUSDT,return,from 2023-12,-6,0.00884206
+ETHUSDT,return,from 2023-12,-5,0.00823211
+ETHUSDT,return,from 2023-12,-4,0.0077626
+ETHUSDT,return,from 2023-12,-3,0.00725355
+ETHUSDT,return,from 2023-12,-2,0.0109875
+ETHUSDT,return,from 2023-12,-1,0.0164181
+ETHUSDT,return,from 2023-12,0,0.0178693
+ETHUSDT,return,from 2023-12,1,0.0132569
+ETHUSDT,return,from 2023-12,2,0.0133336
+ETHUSDT,return,from 2023-12,3,0.0242368
+ETHUSDT,return,from 2023-12,4,0.0478183
+ETHUSDT,return,from 2023-12,5,0.0515162
+ETHUSDT,return,from 2023-12,6,0.0420606
+ETHUSDT,return,from 2023-12,7,0.0380428
+ETHUSDT,return,from 2023-12,8,0.0233684
+ETHUSDT,return,from 2023-12,9,0.0192943
+ETHUSDT,return,from 2023-12,10,0.0112504
+ETHUSDT,return,from 2023-12,11,0.0127868
+ETHUSDT,return,from 2023-12,12,0.0140554
+ETHUSDT,return,from 2023-12,13,0.011459
+ETHUSDT,return,from 2023-12,14,0.00882058
+ETHUSDT,return,from 2023-12,15,0.0062386
+ETHUSDT,return,from 2023-12,16,0.00710702
+ETHUSDT,return,from 2023-12,17,0.00300475
+ETHUSDT,return,from 2023-12,18,0.00634478
+ETHUSDT,return,from 2023-12,19,0.00719832
+ETHUSDT,return,from 2023-12,20,0.00101808
+ETHUSDT,return,from 2023-12,21,0.00769446
+ETHUSDT,return,from 2023-12,22,0.00410075
+ETHUSDT,return,from 2023-12,23,0.0040022
+ETHUSDT,return,from 2023-12,24,0.00717882
+ETHUSDT,return,from 2023-12,25,0.00185287
+ETHUSDT,return,from 2023-12,26,0.00712197
+ETHUSDT,return,from 2023-12,27,0.0033037
+ETHUSDT,return,from 2023-12,28,0.00279667
+ETHUSDT,return,from 2023-12,29,0.00338053
+ETHUSDT,return,from 2023-12,30,0.00802166
+ETHUSDT,signed volume,from 2023-12,-30,0.00171222
+ETHUSDT,signed volume,from 2023-12,-29,0.00195905
+ETHUSDT,signed volume,from 2023-12,-28,0.00242932
+ETHUSDT,signed volume,from 2023-12,-27,0.00196352
+ETHUSDT,signed volume,from 2023-12,-26,0.00215393
+ETHUSDT,signed volume,from 2023-12,-25,0.00307884
+ETHUSDT,signed volume,from 2023-12,-24,0.00274927
+ETHUSDT,signed volume,from 2023-12,-23,0.00292399
+ETHUSDT,signed volume,from 2023-12,-22,0.00220599
+ETHUSDT,signed volume,from 2023-12,-21,0.00238835
+ETHUSDT,signed volume,from 2023-12,-20,0.00297668
+ETHUSDT,signed volume,from 2023-12,-19,0.00447099
+ETHUSDT,signed volume,from 2023-12,-18,0.00574103
+ETHUSDT,signed volume,from 2023-12,-17,0.00374639
+ETHUSDT,signed volume,from 2023-12,-16,0.00511637
+ETHUSDT,signed volume,from 2023-12,-15,0.00651317
+ETHUSDT,signed volume,from 2023-12,-14,0.00843044
+ETHUSDT,signed volume,from 2023-12,-13,0.00692381
+ETHUSDT,signed volume,from 2023-12,-12,0.00763359
+ETHUSDT,signed volume,from 2023-12,-11,0.00773748
+ETHUSDT,signed volume,from 2023-12,-10,0.00878807
+ETHUSDT,signed volume,from 2023-12,-9,0.00848913
+ETHUSDT,signed volume,from 2023-12,-8,0.0112843
+ETHUSDT,signed volume,from 2023-12,-7,0.0114154
+ETHUSDT,signed volume,from 2023-12,-6,0.011387
+ETHUSDT,signed volume,from 2023-12,-5,0.0154995
+ETHUSDT,signed volume,from 2023-12,-4,0.0133623
+ETHUSDT,signed volume,from 2023-12,-3,0.014939
+ETHUSDT,signed volume,from 2023-12,-2,0.0193369
+ETHUSDT,signed volume,from 2023-12,-1,0.0251577
+ETHUSDT,signed volume,from 2023-12,0,0.0231344
+ETHUSDT,signed volume,from 2023-12,1,0.020641
+ETHUSDT,signed volume,from 2023-12,2,0.0255269
+ETHUSDT,signed volume,from 2023-12,3,0.0541842
+ETHUSDT,signed volume,from 2023-12,4,0.0934882
+ETHUSDT,signed volume,from 2023-12,5,0.0829718
+ETHUSDT,signed volume,from 2023-12,6,0.0587452
+ETHUSDT,signed volume,from 2023-12,7,0.0453498
+ETHUSDT,signed volume,from 2023-12,8,0.0334516
+ETHUSDT,signed volume,from 2023-12,9,0.0253255
+ETHUSDT,signed volume,from 2023-12,10,0.0201691
+ETHUSDT,signed volume,from 2023-12,11,0.0142472
+ETHUSDT,signed volume,from 2023-12,12,0.0140083
+ETHUSDT,signed volume,from 2023-12,13,0.0124127
+ETHUSDT,signed volume,from 2023-12,14,0.00942458
+ETHUSDT,signed volume,from 2023-12,15,0.00714774
+ETHUSDT,signed volume,from 2023-12,16,0.00578132
+ETHUSDT,signed volume,from 2023-12,17,0.00503292
+ETHUSDT,signed volume,from 2023-12,18,0.00421667
+ETHUSDT,signed volume,from 2023-12,19,0.00433223
+ETHUSDT,signed volume,from 2023-12,20,0.00350241
+ETHUSDT,signed volume,from 2023-12,21,0.00454073
+ETHUSDT,signed volume,from 2023-12,22,0.00468249
+ETHUSDT,signed volume,from 2023-12,23,0.00413928
+ETHUSDT,signed volume,from 2023-12,24,0.00420896
+ETHUSDT,signed volume,from 2023-12,25,0.00306045
+ETHUSDT,signed volume,from 2023-12,26,0.00222897
+ETHUSDT,signed volume,from 2023-12,27,0.00246615
+ETHUSDT,signed volume,from 2023-12,28,0.00209332
+ETHUSDT,signed volume,from 2023-12,29,0.00255116
+ETHUSDT,signed volume,from 2023-12,30,0.00269062
+BNBUSDT,return,before 2023-12,-30,0.0019384
+BNBUSDT,return,before 2023-12,-29,-0.00048639
+BNBUSDT,return,before 2023-12,-28,0.000476089
+BNBUSDT,return,before 2023-12,-27,0.000662454
+BNBUSDT,return,before 2023-12,-26,0.00103216
+BNBUSDT,return,before 2023-12,-25,-0.000185543
+BNBUSDT,return,before 2023-12,-24,-0.000306536
+BNBUSDT,return,before 2023-12,-23,0.000194808
+BNBUSDT,return,before 2023-12,-22,0.00187263
+BNBUSDT,return,before 2023-12,-21,0.00079914
+BNBUSDT,return,before 2023-12,-20,0.00147437
+BNBUSDT,return,before 2023-12,-19,-0.00148364
+BNBUSDT,return,before 2023-12,-18,8.01165e-05
+BNBUSDT,return,before 2023-12,-17,0.00013954
+BNBUSDT,return,before 2023-12,-16,0.00211167
+BNBUSDT,return,before 2023-12,-15,-0.000159101
+BNBUSDT,return,before 2023-12,-14,0.00193452
+BNBUSDT,return,before 2023-12,-13,0.000424325
+BNBUSDT,return,before 2023-12,-12,0.00121323
+BNBUSDT,return,before 2023-12,-11,0.00171435
+BNBUSDT,return,before 2023-12,-10,0.00110995
+BNBUSDT,return,before 2023-12,-9,0.00256347
+BNBUSDT,return,before 2023-12,-8,0.00164806
+BNBUSDT,return,before 2023-12,-7,0.00306823
+BNBUSDT,return,before 2023-12,-6,0.00327295
+BNBUSDT,return,before 2023-12,-5,0.00114171
+BNBUSDT,return,before 2023-12,-4,0.000888816
+BNBUSDT,return,before 2023-12,-3,0.0006603
+BNBUSDT,return,before 2023-12,-2,-0.00197022
+BNBUSDT,return,before 2023-12,-1,0.00118088
+BNBUSDT,return,before 2023-12,0,0.000649983
+BNBUSDT,return,before 2023-12,1,0.00207738
+BNBUSDT,return,before 2023-12,2,0.000420469
+BNBUSDT,return,before 2023-12,3,0.000177052
+BNBUSDT,return,before 2023-12,4,0.000246062
+BNBUSDT,return,before 2023-12,5,0.00238526
+BNBUSDT,return,before 2023-12,6,0.00303592
+BNBUSDT,return,before 2023-12,7,0.00593719
+BNBUSDT,return,before 2023-12,8,0.00449506
+BNBUSDT,return,before 2023-12,9,0.00340041
+BNBUSDT,return,before 2023-12,10,0.00262846
+BNBUSDT,return,before 2023-12,11,0.000109214
+BNBUSDT,return,before 2023-12,12,0.00143744
+BNBUSDT,return,before 2023-12,13,0.00128452
+BNBUSDT,return,before 2023-12,14,0.000207737
+BNBUSDT,return,before 2023-12,15,0.00147775
+BNBUSDT,return,before 2023-12,16,0.000473346
+BNBUSDT,return,before 2023-12,17,0.001116
+BNBUSDT,return,before 2023-12,18,0.00138914
+BNBUSDT,return,before 2023-12,19,-0.000358571
+BNBUSDT,return,before 2023-12,20,0.000728325
+BNBUSDT,return,before 2023-12,21,0.00181899
+BNBUSDT,return,before 2023-12,22,0.000535976
+BNBUSDT,return,before 2023-12,23,0.000100435
+BNBUSDT,return,before 2023-12,24,-0.000646842
+BNBUSDT,return,before 2023-12,25,0.000359666
+BNBUSDT,return,before 2023-12,26,0.000678508
+BNBUSDT,return,before 2023-12,27,0.0016867
+BNBUSDT,return,before 2023-12,28,0.000977257
+BNBUSDT,return,before 2023-12,29,-0.0011818
+BNBUSDT,return,before 2023-12,30,-0.000299884
+BNBUSDT,signed volume,before 2023-12,-30,0.00280678
+BNBUSDT,signed volume,before 2023-12,-29,0.00274207
+BNBUSDT,signed volume,before 2023-12,-28,0.0045051
+BNBUSDT,signed volume,before 2023-12,-27,0.00632765
+BNBUSDT,signed volume,before 2023-12,-26,0.00567486
+BNBUSDT,signed volume,before 2023-12,-25,0.00330447
+BNBUSDT,signed volume,before 2023-12,-24,0.00328653
+BNBUSDT,signed volume,before 2023-12,-23,0.00346616
+BNBUSDT,signed volume,before 2023-12,-22,0.00329985
+BNBUSDT,signed volume,before 2023-12,-21,0.00582341
+BNBUSDT,signed volume,before 2023-12,-20,0.00575455
+BNBUSDT,signed volume,before 2023-12,-19,0.00773242
+BNBUSDT,signed volume,before 2023-12,-18,0.00679361
+BNBUSDT,signed volume,before 2023-12,-17,0.00739094
+BNBUSDT,signed volume,before 2023-12,-16,0.00854217
+BNBUSDT,signed volume,before 2023-12,-15,0.00879676
+BNBUSDT,signed volume,before 2023-12,-14,0.0125825
+BNBUSDT,signed volume,before 2023-12,-13,0.015074
+BNBUSDT,signed volume,before 2023-12,-12,0.0170411
+BNBUSDT,signed volume,before 2023-12,-11,0.0218942
+BNBUSDT,signed volume,before 2023-12,-10,0.0272513
+BNBUSDT,signed volume,before 2023-12,-9,0.0363042
+BNBUSDT,signed volume,before 2023-12,-8,0.041822
+BNBUSDT,signed volume,before 2023-12,-7,0.0497808
+BNBUSDT,signed volume,before 2023-12,-6,0.039648
+BNBUSDT,signed volume,before 2023-12,-5,0.0225804
+BNBUSDT,signed volume,before 2023-12,-4,0.0167889
+BNBUSDT,signed volume,before 2023-12,-3,0.0165894
+BNBUSDT,signed volume,before 2023-12,-2,0.00987986
+BNBUSDT,signed volume,before 2023-12,-1,0.00592172
+BNBUSDT,signed volume,before 2023-12,0,0.00432888
+BNBUSDT,signed volume,before 2023-12,1,0.00482094
+BNBUSDT,signed volume,before 2023-12,2,0.00462695
+BNBUSDT,signed volume,before 2023-12,3,0.00661271
+BNBUSDT,signed volume,before 2023-12,4,0.0103227
+BNBUSDT,signed volume,before 2023-12,5,0.0223573
+BNBUSDT,signed volume,before 2023-12,6,0.0403649
+BNBUSDT,signed volume,before 2023-12,7,0.043703
+BNBUSDT,signed volume,before 2023-12,8,0.0391252
+BNBUSDT,signed volume,before 2023-12,9,0.0288666
+BNBUSDT,signed volume,before 2023-12,10,0.0215074
+BNBUSDT,signed volume,before 2023-12,11,0.0129308
+BNBUSDT,signed volume,before 2023-12,12,0.0103761
+BNBUSDT,signed volume,before 2023-12,13,0.0073839
+BNBUSDT,signed volume,before 2023-12,14,0.00753166
+BNBUSDT,signed volume,before 2023-12,15,0.00692299
+BNBUSDT,signed volume,before 2023-12,16,0.00495474
+BNBUSDT,signed volume,before 2023-12,17,0.00386558
+BNBUSDT,signed volume,before 2023-12,18,0.00365633
+BNBUSDT,signed volume,before 2023-12,19,0.0032973
+BNBUSDT,signed volume,before 2023-12,20,0.00297526
+BNBUSDT,signed volume,before 2023-12,21,0.00221498
+BNBUSDT,signed volume,before 2023-12,22,0.00208313
+BNBUSDT,signed volume,before 2023-12,23,0.0012481
+BNBUSDT,signed volume,before 2023-12,24,0.00153065
+BNBUSDT,signed volume,before 2023-12,25,0.00162634
+BNBUSDT,signed volume,before 2023-12,26,0.00116808
+BNBUSDT,signed volume,before 2023-12,27,0.000673193
+BNBUSDT,signed volume,before 2023-12,28,0.0003902
+BNBUSDT,signed volume,before 2023-12,29,0.00032217
+BNBUSDT,signed volume,before 2023-12,30,1.94303e-05
+BNBUSDT,return,from 2023-12,-30,0.000566888
+BNBUSDT,return,from 2023-12,-29,0.00032453
+BNBUSDT,return,from 2023-12,-28,0.000866546
+BNBUSDT,return,from 2023-12,-27,-0.000121526
+BNBUSDT,return,from 2023-12,-26,0.0025956
+BNBUSDT,return,from 2023-12,-25,-0.000462612
+BNBUSDT,return,from 2023-12,-24,0.00121376
+BNBUSDT,return,from 2023-12,-23,0.00073734
+BNBUSDT,return,from 2023-12,-22,0.000401909
+BNBUSDT,return,from 2023-12,-21,0.000753998
+BNBUSDT,return,from 2023-12,-20,5.77865e-05
+BNBUSDT,return,from 2023-12,-19,0.00050258
+BNBUSDT,return,from 2023-12,-18,0.000367048
+BNBUSDT,return,from 2023-12,-17,0.00171633
+BNBUSDT,return,from 2023-12,-16,0.00127151
+BNBUSDT,return,from 2023-12,-15,0.00126027
+BNBUSDT,return,from 2023-12,-14,0.00236544
+BNBUSDT,return,from 2023-12,-13,0.00141418
+BNBUSDT,return,from 2023-12,-12,0.00179448
+BNBUSDT,return,from 2023-12,-11,0.00183257
+BNBUSDT,return,from 2023-12,-10,0.00188306
+BNBUSDT,return,from 2023-12,-9,0.000903662
+BNBUSDT,return,from 2023-12,-8,0.00355872
+BNBUSDT,return,from 2023-12,-7,0.00425408
+BNBUSDT,return,from 2023-12,-6,0.00600191
+BNBUSDT,return,from 2023-12,-5,0.00762808
+BNBUSDT,return,from 2023-12,-4,0.00604801
+BNBUSDT,return,from 2023-12,-3,0.00299377
+BNBUSDT,return,from 2023-12,-2,0.00152005
+BNBUSDT,return,from 2023-12,-1,0.00213747
+BNBUSDT,return,from 2023-12,0,0.00204516
+BNBUSDT,return,from 2023-12,1,0.0016598
+BNBUSDT,return,from 2023-12,2,0.00278287
+BNBUSDT,return,from 2023-12,3,0.00828508
+BNBUSDT,return,from 2023-12,4,0.00802868
+BNBUSDT,return,from 2023-12,5,0.00380991
+BNBUSDT,return,from 2023-12,6,0.00337516
+BNBUSDT,return,from 2023-12,7,0.00266935
+BNBUSDT,return,from 2023-12,8,0.00125735
+BNBUSDT,return,from 2023-12,9,0.00144162
+BNBUSDT,return,from 2023-12,10,0.00134091
+BNBUSDT,return,from 2023-12,11,0.00169864
+BNBUSDT,return,from 2023-12,12,0.00125701
+BNBUSDT,return,from 2023-12,13,0.000704909
+BNBUSDT,return,from 2023-12,14,0.00077405
+BNBUSDT,return,from 2023-12,15,-0.000166976
+BNBUSDT,return,from 2023-12,16,0.00139005
+BNBUSDT,return,from 2023-12,17,0.000397192
+BNBUSDT,return,from 2023-12,18,0.00061371
+BNBUSDT,return,from 2023-12,19,0.000326865
+BNBUSDT,return,from 2023-12,20,-5.18565e-05
+BNBUSDT,return,from 2023-12,21,0.000485993
+BNBUSDT,return,from 2023-12,22,0.000496283
+BNBUSDT,return,from 2023-12,23,0.000956501
+BNBUSDT,return,from 2023-12,24,2.24201e-05
+BNBUSDT,return,from 2023-12,25,0.000229283
+BNBUSDT,return,from 2023-12,26,0.000815876
+BNBUSDT,return,from 2023-12,27,8.7515e-05
+BNBUSDT,return,from 2023-12,28,0.000299342
+BNBUSDT,return,from 2023-12,29,0.000406054
+BNBUSDT,return,from 2023-12,30,0.000439805
+BNBUSDT,signed volume,from 2023-12,-30,0.000953376
+BNBUSDT,signed volume,from 2023-12,-29,0.00336352
+BNBUSDT,signed volume,from 2023-12,-28,0.0036123
+BNBUSDT,signed volume,from 2023-12,-27,0.00152122
+BNBUSDT,signed volume,from 2023-12,-26,0.00117662
+BNBUSDT,signed volume,from 2023-12,-25,0.00379342
+BNBUSDT,signed volume,from 2023-12,-24,0.00205033
+BNBUSDT,signed volume,from 2023-12,-23,0.00351028
+BNBUSDT,signed volume,from 2023-12,-22,0.00251466
+BNBUSDT,signed volume,from 2023-12,-21,0.00170939
+BNBUSDT,signed volume,from 2023-12,-20,0.001391
+BNBUSDT,signed volume,from 2023-12,-19,0.00221233
+BNBUSDT,signed volume,from 2023-12,-18,0.00608609
+BNBUSDT,signed volume,from 2023-12,-17,0.00636478
+BNBUSDT,signed volume,from 2023-12,-16,0.0046913
+BNBUSDT,signed volume,from 2023-12,-15,0.0153488
+BNBUSDT,signed volume,from 2023-12,-14,0.0125346
+BNBUSDT,signed volume,from 2023-12,-13,0.0110283
+BNBUSDT,signed volume,from 2023-12,-12,0.0174396
+BNBUSDT,signed volume,from 2023-12,-11,0.017415
+BNBUSDT,signed volume,from 2023-12,-10,0.0145624
+BNBUSDT,signed volume,from 2023-12,-9,0.0220814
+BNBUSDT,signed volume,from 2023-12,-8,0.036552
+BNBUSDT,signed volume,from 2023-12,-7,0.0443679
+BNBUSDT,signed volume,from 2023-12,-6,0.0509728
+BNBUSDT,signed volume,from 2023-12,-5,0.0489207
+BNBUSDT,signed volume,from 2023-12,-4,0.0425106
+BNBUSDT,signed volume,from 2023-12,-3,0.0241816
+BNBUSDT,signed volume,from 2023-12,-2,0.0114816
+BNBUSDT,signed volume,from 2023-12,-1,0.0192426
+BNBUSDT,signed volume,from 2023-12,0,0.0185059
+BNBUSDT,signed volume,from 2023-12,1,0.0158091
+BNBUSDT,signed volume,from 2023-12,2,0.0216868
+BNBUSDT,signed volume,from 2023-12,3,0.0628867
+BNBUSDT,signed volume,from 2023-12,4,0.0599468
+BNBUSDT,signed volume,from 2023-12,5,0.0300656
+BNBUSDT,signed volume,from 2023-12,6,0.0311412
+BNBUSDT,signed volume,from 2023-12,7,0.0245102
+BNBUSDT,signed volume,from 2023-12,8,0.0136088
+BNBUSDT,signed volume,from 2023-12,9,0.0120652
+BNBUSDT,signed volume,from 2023-12,10,0.00580239
+BNBUSDT,signed volume,from 2023-12,11,0.0054843
+BNBUSDT,signed volume,from 2023-12,12,0.00303192
+BNBUSDT,signed volume,from 2023-12,13,0.0015338
+BNBUSDT,signed volume,from 2023-12,14,0.00208122
+BNBUSDT,signed volume,from 2023-12,15,0.00523956
+BNBUSDT,signed volume,from 2023-12,16,0.00756206
+BNBUSDT,signed volume,from 2023-12,17,0.000586182
+BNBUSDT,signed volume,from 2023-12,18,-0.000169698
+BNBUSDT,signed volume,from 2023-12,19,0.00134587
+BNBUSDT,signed volume,from 2023-12,20,0.00052192
+BNBUSDT,signed volume,from 2023-12,21,0.000364525
+BNBUSDT,signed volume,from 2023-12,22,0.000325517
+BNBUSDT,signed volume,from 2023-12,23,0.00010598
+BNBUSDT,signed volume,from 2023-12,24,0.00225315
+BNBUSDT,signed volume,from 2023-12,25,0.00011408
+BNBUSDT,signed volume,from 2023-12,26,-0.000370458
+BNBUSDT,signed volume,from 2023-12,27,-0.000458765
+BNBUSDT,signed volume,from 2023-12,28,-0.000370049
+BNBUSDT,signed volume,from 2023-12,29,-0.000660857
+BNBUSDT,signed volume,from 2023-12,30,6.41149e-05
+SOLUSDT,return,before 2023-12,-30,0.00144255
+SOLUSDT,return,before 2023-12,-29,0.000174932
+SOLUSDT,return,before 2023-12,-28,-0.000749045
+SOLUSDT,return,before 2023-12,-27,-0.000907746
+SOLUSDT,return,before 2023-12,-26,0.00216973
+SOLUSDT,return,before 2023-12,-25,0.000306419
+SOLUSDT,return,before 2023-12,-24,0.0011416
+SOLUSDT,return,before 2023-12,-23,0.00246532
+SOLUSDT,return,before 2023-12,-22,-0.0013506
+SOLUSDT,return,before 2023-12,-21,0.00111072
+SOLUSDT,return,before 2023-12,-20,0.00147295
+SOLUSDT,return,before 2023-12,-19,0.000534897
+SOLUSDT,return,before 2023-12,-18,0.000848609
+SOLUSDT,return,before 2023-12,-17,0.00272963
+SOLUSDT,return,before 2023-12,-16,0.00191848
+SOLUSDT,return,before 2023-12,-15,0.000233662
+SOLUSDT,return,before 2023-12,-14,0.00154293
+SOLUSDT,return,before 2023-12,-13,0.00174384
+SOLUSDT,return,before 2023-12,-12,0.00251755
+SOLUSDT,return,before 2023-12,-11,0.0026277
+SOLUSDT,return,before 2023-12,-10,0.000886512
+SOLUSDT,return,before 2023-12,-9,0.00465652
+SOLUSDT,return,before 2023-12,-8,0.00536337
+SOLUSDT,return,before 2023-12,-7,0.00616597
+SOLUSDT,return,before 2023-12,-6,0.00518319
+SOLUSDT,return,before 2023-12,-5,0.00346786
+SOLUSDT,return,before 2023-12,-4,0.00248748
+SOLUSDT,return,before 2023-12,-3,0.00232202
+SOLUSDT,return,before 2023-12,-2,0.00161043
+SOLUSDT,return,before 2023-12,-1,0.000782627
+SOLUSDT,return,before 2023-12,0,0.00171695
+SOLUSDT,return,before 2023-12,1,-3.83455e-05
+SOLUSDT,return,before 2023-12,2,-0.000324134
+SOLUSDT,return,before 2023-12,3,-0.000509948
+SOLUSDT,return,before 2023-12,4,-0.000377402
+SOLUSDT,return,before 2023-12,5,0.0042165
+SOLUSDT,return,before 2023-12,6,0.00687986
+SOLUSDT,return,before 2023-12,7,0.0105637
+SOLUSDT,return,before 2023-12,8,0.00827004
+SOLUSDT,return,before 2023-12,9,0.00470626
+SOLUSDT,return,before 2023-12,10,0.00479901
+SOLUSDT,return,before 2023-12,11,0.0060208
+SOLUSDT,return,before 2023-12,12,0.00246161
+SOLUSDT,return,before 2023-12,13,0.00299396
+SOLUSDT,return,before 2023-12,14,0.00301969
+SOLUSDT,return,before 2023-12,15,0.00309181
+SOLUSDT,return,before 2023-12,16,0.00360039
+SOLUSDT,return,before 2023-12,17,0.00128384
+SOLUSDT,return,before 2023-12,18,0.00140103
+SOLUSDT,return,before 2023-12,19,0.00162912
+SOLUSDT,return,before 2023-12,20,0.0016471
+SOLUSDT,return,before 2023-12,21,-0.000459228
+SOLUSDT,return,before 2023-12,22,-7.02119e-05
+SOLUSDT,return,before 2023-12,23,0.000350971
+SOLUSDT,return,before 2023-12,24,0.00337112
+SOLUSDT,return,before 2023-12,25,-0.000361509
+SOLUSDT,return,before 2023-12,26,0.00134861
+SOLUSDT,return,before 2023-12,27,0.00149584
+SOLUSDT,return,before 2023-12,28,0.00081986
+SOLUSDT,return,before 2023-12,29,0.00155743
+SOLUSDT,return,before 2023-12,30,-0.000339004
+SOLUSDT,signed volume,before 2023-12,-30,0.00220473
+SOLUSDT,signed volume,before 2023-12,-29,0.00262969
+SOLUSDT,signed volume,before 2023-12,-28,0.00221877
+SOLUSDT,signed volume,before 2023-12,-27,0.0036333
+SOLUSDT,signed volume,before 2023-12,-26,0.00183913
+SOLUSDT,signed volume,before 2023-12,-25,0.0038622
+SOLUSDT,signed volume,before 2023-12,-24,0.00401316
+SOLUSDT,signed volume,before 2023-12,-23,0.00445224
+SOLUSDT,signed volume,before 2023-12,-22,0.00414592
+SOLUSDT,signed volume,before 2023-12,-21,0.00547523
+SOLUSDT,signed volume,before 2023-12,-20,0.00544975
+SOLUSDT,signed volume,before 2023-12,-19,0.00688593
+SOLUSDT,signed volume,before 2023-12,-18,0.00782688
+SOLUSDT,signed volume,before 2023-12,-17,0.00896973
+SOLUSDT,signed volume,before 2023-12,-16,0.0102199
+SOLUSDT,signed volume,before 2023-12,-15,0.00861505
+SOLUSDT,signed volume,before 2023-12,-14,0.0102231
+SOLUSDT,signed volume,before 2023-12,-13,0.0162548
+SOLUSDT,signed volume,before 2023-12,-12,0.0165586
+SOLUSDT,signed volume,before 2023-12,-11,0.0201619
+SOLUSDT,signed volume,before 2023-12,-10,0.0309855
+SOLUSDT,signed volume,before 2023-12,-9,0.0514797
+SOLUSDT,signed volume,before 2023-12,-8,0.0536919
+SOLUSDT,signed volume,before 2023-12,-7,0.0534918
+SOLUSDT,signed volume,before 2023-12,-6,0.0304877
+SOLUSDT,signed volume,before 2023-12,-5,0.0168355
+SOLUSDT,signed volume,before 2023-12,-4,0.0119135
+SOLUSDT,signed volume,before 2023-12,-3,0.0140727
+SOLUSDT,signed volume,before 2023-12,-2,0.0161431
+SOLUSDT,signed volume,before 2023-12,-1,0.0106953
+SOLUSDT,signed volume,before 2023-12,0,0.0095762
+SOLUSDT,signed volume,before 2023-12,1,0.00775574
+SOLUSDT,signed volume,before 2023-12,2,0.00734951
+SOLUSDT,signed volume,before 2023-12,3,0.00816173
+SOLUSDT,signed volume,before 2023-12,4,0.0132395
+SOLUSDT,signed volume,before 2023-12,5,0.0275343
+SOLUSDT,signed volume,before 2023-12,6,0.0396293
+SOLUSDT,signed volume,before 2023-12,7,0.0424846
+SOLUSDT,signed volume,before 2023-12,8,0.0435531
+SOLUSDT,signed volume,before 2023-12,9,0.0379441
+SOLUSDT,signed volume,before 2023-12,10,0.0290473
+SOLUSDT,signed volume,before 2023-12,11,0.0252283
+SOLUSDT,signed volume,before 2023-12,12,0.0205343
+SOLUSDT,signed volume,before 2023-12,13,0.0180323
+SOLUSDT,signed volume,before 2023-12,14,0.016652
+SOLUSDT,signed volume,before 2023-12,15,0.0140303
+SOLUSDT,signed volume,before 2023-12,16,0.010896
+SOLUSDT,signed volume,before 2023-12,17,0.00850859
+SOLUSDT,signed volume,before 2023-12,18,0.00742689
+SOLUSDT,signed volume,before 2023-12,19,0.00586312
+SOLUSDT,signed volume,before 2023-12,20,0.00516976
+SOLUSDT,signed volume,before 2023-12,21,0.00412901
+SOLUSDT,signed volume,before 2023-12,22,0.00402
+SOLUSDT,signed volume,before 2023-12,23,0.00376888
+SOLUSDT,signed volume,before 2023-12,24,0.00310824
+SOLUSDT,signed volume,before 2023-12,25,0.00311286
+SOLUSDT,signed volume,before 2023-12,26,0.00267228
+SOLUSDT,signed volume,before 2023-12,27,0.00235767
+SOLUSDT,signed volume,before 2023-12,28,0.00244823
+SOLUSDT,signed volume,before 2023-12,29,0.00282955
+SOLUSDT,signed volume,before 2023-12,30,0.00194789
+SOLUSDT,return,from 2023-12,-30,2.94336e-05
+SOLUSDT,return,from 2023-12,-29,0.00208852
+SOLUSDT,return,from 2023-12,-28,-0.00045769
+SOLUSDT,return,from 2023-12,-27,0.0022096
+SOLUSDT,return,from 2023-12,-26,0.000933516
+SOLUSDT,return,from 2023-12,-25,0.000740688
+SOLUSDT,return,from 2023-12,-24,0.00142783
+SOLUSDT,return,from 2023-12,-23,0.000956883
+SOLUSDT,return,from 2023-12,-22,0.000662584
+SOLUSDT,return,from 2023-12,-21,0.00167738
+SOLUSDT,return,from 2023-12,-20,0.0018711
+SOLUSDT,return,from 2023-12,-19,0.00201075
+SOLUSDT,return,from 2023-12,-18,0.00128882
+SOLUSDT,return,from 2023-12,-17,0.00320025
+SOLUSDT,return,from 2023-12,-16,0.00268565
+SOLUSDT,return,from 2023-12,-15,0.00308451
+SOLUSDT,return,from 2023-12,-14,0.0046974
+SOLUSDT,return,from 2023-12,-13,0.00478532
+SOLUSDT,return,from 2023-12,-12,0.00300366
+SOLUSDT,return,from 2023-12,-11,0.00321545
+SOLUSDT,return,from 2023-12,-10,0.00595078
+SOLUSDT,return,from 2023-12,-9,0.00734757
+SOLUSDT,return,from 2023-12,-8,0.00646977
+SOLUSDT,return,from 2023-12,-7,0.00890196
+SOLUSDT,return,from 2023-12,-6,0.010651
+SOLUSDT,return,from 2023-12,-5,0.0112701
+SOLUSDT,return,from 2023-12,-4,0.00625896
+SOLUSDT,return,from 2023-12,-3,0.00467108
+SOLUSDT,return,from 2023-12,-2,0.0045771
+SOLUSDT,return,from 2023-12,-1,0.0118812
+SOLUSDT,return,from 2023-12,0,0.0188001
+SOLUSDT,return,from 2023-12,1,0.00917206
+SOLUSDT,return,from 2023-12,2,0.0144806
+SOLUSDT,return,from 2023-12,3,0.0491919
+SOLUSDT,return,from 2023-12,4,0.050489
+SOLUSDT,return,from 2023-12,5,0.0303965
+SOLUSDT,return,from 2023-12,6,0.0180786
+SOLUSDT,return,from 2023-12,7,0.0144577
+SOLUSDT,return,from 2023-12,8,0.0104031
+SOLUSDT,return,from 2023-12,9,0.00727254
+SOLUSDT,return,from 2023-12,10,0.00498925
+SOLUSDT,return,from 2023-12,11,0.00374802
+SOLUSDT,return,from 2023-12,12,0.00307501
+SOLUSDT,return,from 2023-12,13,0.00356308
+SOLUSDT,return,from 2023-12,14,0.00130233
+SOLUSDT,return,from 2023-12,15,0.00316653
+SOLUSDT,return,from 2023-12,16,0.00215555
+SOLUSDT,return,from 2023-12,17,0.00252021
+SOLUSDT,return,from 2023-12,18,0.000316163
+SOLUSDT,return,from 2023-12,19,0.00163149
+SOLUSDT,return,from 2023-12,20,0.00305155
+SOLUSDT,return,from 2023-12,21,0.00335026
+SOLUSDT,return,from 2023-12,22,0.00142967
+SOLUSDT,return,from 2023-12,23,0.00187383
+SOLUSDT,return,from 2023-12,24,0.0020604
+SOLUSDT,return,from 2023-12,25,0.000127898
+SOLUSDT,return,from 2023-12,26,0.00224175
+SOLUSDT,return,from 2023-12,27,-0.000174805
+SOLUSDT,return,from 2023-12,28,0.00240305
+SOLUSDT,return,from 2023-12,29,0.00011378
+SOLUSDT,return,from 2023-12,30,0.000201566
+SOLUSDT,signed volume,from 2023-12,-30,0.000930709
+SOLUSDT,signed volume,from 2023-12,-29,0.00227179
+SOLUSDT,signed volume,from 2023-12,-28,0.00129799
+SOLUSDT,signed volume,from 2023-12,-27,0.00321323
+SOLUSDT,signed volume,from 2023-12,-26,0.0054017
+SOLUSDT,signed volume,from 2023-12,-25,0.00223117
+SOLUSDT,signed volume,from 2023-12,-24,0.00259787
+SOLUSDT,signed volume,from 2023-12,-23,0.00222041
+SOLUSDT,signed volume,from 2023-12,-22,0.00232994
+SOLUSDT,signed volume,from 2023-12,-21,0.00461462
+SOLUSDT,signed volume,from 2023-12,-20,0.00437552
+SOLUSDT,signed volume,from 2023-12,-19,0.00609302
+SOLUSDT,signed volume,from 2023-12,-18,0.00458675
+SOLUSDT,signed volume,from 2023-12,-17,0.00498474
+SOLUSDT,signed volume,from 2023-12,-16,0.00681259
+SOLUSDT,signed volume,from 2023-12,-15,0.0102301
+SOLUSDT,signed volume,from 2023-12,-14,0.0114704
+SOLUSDT,signed volume,from 2023-12,-13,0.0116474
+SOLUSDT,signed volume,from 2023-12,-12,0.011309
+SOLUSDT,signed volume,from 2023-12,-11,0.0156356
+SOLUSDT,signed volume,from 2023-12,-10,0.019533
+SOLUSDT,signed volume,from 2023-12,-9,0.0172018
+SOLUSDT,signed volume,from 2023-12,-8,0.0158856
+SOLUSDT,signed volume,from 2023-12,-7,0.0214102
+SOLUSDT,signed volume,from 2023-12,-6,0.024887
+SOLUSDT,signed volume,from 2023-12,-5,0.0235366
+SOLUSDT,signed volume,from 2023-12,-4,0.0178002
+SOLUSDT,signed volume,from 2023-12,-3,0.0133238
+SOLUSDT,signed volume,from 2023-12,-2,0.0133762
+SOLUSDT,signed volume,from 2023-12,-1,0.0279136
+SOLUSDT,signed volume,from 2023-12,0,0.0353581
+SOLUSDT,signed volume,from 2023-12,1,0.0202114
+SOLUSDT,signed volume,from 2023-12,2,0.0277545
+SOLUSDT,signed volume,from 2023-12,3,0.083473
+SOLUSDT,signed volume,from 2023-12,4,0.0917879
+SOLUSDT,signed volume,from 2023-12,5,0.051986
+SOLUSDT,signed volume,from 2023-12,6,0.0405244
+SOLUSDT,signed volume,from 2023-12,7,0.0336252
+SOLUSDT,signed volume,from 2023-12,8,0.0220486
+SOLUSDT,signed volume,from 2023-12,9,0.013288
+SOLUSDT,signed volume,from 2023-12,10,0.0107618
+SOLUSDT,signed volume,from 2023-12,11,0.00807389
+SOLUSDT,signed volume,from 2023-12,12,0.00796301
+SOLUSDT,signed volume,from 2023-12,13,0.00576546
+SOLUSDT,signed volume,from 2023-12,14,0.00469135
+SOLUSDT,signed volume,from 2023-12,15,0.00409602
+SOLUSDT,signed volume,from 2023-12,16,0.00327195
+SOLUSDT,signed volume,from 2023-12,17,0.0031236
+SOLUSDT,signed volume,from 2023-12,18,0.00319335
+SOLUSDT,signed volume,from 2023-12,19,0.00241554
+SOLUSDT,signed volume,from 2023-12,20,0.00194362
+SOLUSDT,signed volume,from 2023-12,21,0.00187142
+SOLUSDT,signed volume,from 2023-12,22,0.00166861
+SOLUSDT,signed volume,from 2023-12,23,0.00128626
+SOLUSDT,signed volume,from 2023-12,24,0.000949471
+SOLUSDT,signed volume,from 2023-12,25,0.000869829
+SOLUSDT,signed volume,from 2023-12,26,0.000949076
+SOLUSDT,signed volume,from 2023-12,27,0.0007873
+SOLUSDT,signed volume,from 2023-12,28,0.00105805
+SOLUSDT,signed volume,from 2023-12,29,0.00104877
+SOLUSDT,signed volume,from 2023-12,30,0.000703663
+XRPUSDT,return,before 2023-12,-30,-0.000265749
+XRPUSDT,return,before 2023-12,-29,0.00157492
+XRPUSDT,return,before 2023-12,-28,0.000493092
+XRPUSDT,return,before 2023-12,-27,0.0018296
+XRPUSDT,return,before 2023-12,-26,0.000967175
+XRPUSDT,return,before 2023-12,-25,-0.000266207
+XRPUSDT,return,before 2023-12,-24,0.000248471
+XRPUSDT,return,before 2023-12,-23,0.000594687
+XRPUSDT,return,before 2023-12,-22,0.000871493
+XRPUSDT,return,before 2023-12,-21,0.00155821
+XRPUSDT,return,before 2023-12,-20,0.00105633
+XRPUSDT,return,before 2023-12,-19,-2.57458e-06
+XRPUSDT,return,before 2023-12,-18,0.000730983
+XRPUSDT,return,before 2023-12,-17,-0.00025664
+XRPUSDT,return,before 2023-12,-16,0.00018284
+XRPUSDT,return,before 2023-12,-15,0.00123411
+XRPUSDT,return,before 2023-12,-14,6.68367e-06
+XRPUSDT,return,before 2023-12,-13,0.00146764
+XRPUSDT,return,before 2023-12,-12,0.00165223
+XRPUSDT,return,before 2023-12,-11,0.0018086
+XRPUSDT,return,before 2023-12,-10,0.00227436
+XRPUSDT,return,before 2023-12,-9,0.000564352
+XRPUSDT,return,before 2023-12,-8,0.00418481
+XRPUSDT,return,before 2023-12,-7,0.00490955
+XRPUSDT,return,before 2023-12,-6,0.00314132
+XRPUSDT,return,before 2023-12,-5,0.00125163
+XRPUSDT,return,before 2023-12,-4,0.0016336
+XRPUSDT,return,before 2023-12,-3,0.0022535
+XRPUSDT,return,before 2023-12,-2,0.000833506
+XRPUSDT,return,before 2023-12,-1,0.0012979
+XRPUSDT,return,before 2023-12,0,-0.000823992
+XRPUSDT,return,before 2023-12,1,0.000896777
+XRPUSDT,return,before 2023-12,2,0.00120871
+XRPUSDT,return,before 2023-12,3,0.000941951
+XRPUSDT,return,before 2023-12,4,0.00128272
+XRPUSDT,return,before 2023-12,5,0.00526192
+XRPUSDT,return,before 2023-12,6,0.00639849
+XRPUSDT,return,before 2023-12,7,0.00617115
+XRPUSDT,return,before 2023-12,8,0.00810966
+XRPUSDT,return,before 2023-12,9,0.00655954
+XRPUSDT,return,before 2023-12,10,0.00590095
+XRPUSDT,return,before 2023-12,11,0.00383108
+XRPUSDT,return,before 2023-12,12,0.00429912
+XRPUSDT,return,before 2023-12,13,0.00259419
+XRPUSDT,return,before 2023-12,14,0.00266711
+XRPUSDT,return,before 2023-12,15,0.00164559
+XRPUSDT,return,before 2023-12,16,0.00302886
+XRPUSDT,return,before 2023-12,17,0.00134022
+XRPUSDT,return,before 2023-12,18,0.00139041
+XRPUSDT,return,before 2023-12,19,0.00281425
+XRPUSDT,return,before 2023-12,20,0.000973914
+XRPUSDT,return,before 2023-12,21,0.00275268
+XRPUSDT,return,before 2023-12,22,0.00154487
+XRPUSDT,return,before 2023-12,23,0.00101295
+XRPUSDT,return,before 2023-12,24,-0.00123712
+XRPUSDT,return,before 2023-12,25,0.00172054
+XRPUSDT,return,before 2023-12,26,0.00119864
+XRPUSDT,return,before 2023-12,27,0.000185229
+XRPUSDT,return,before 2023-12,28,0.000318051
+XRPUSDT,return,before 2023-12,29,0.0013165
+XRPUSDT,return,before 2023-12,30,0.00115601
+XRPUSDT,signed volume,before 2023-12,-30,0.00378365
+XRPUSDT,signed volume,before 2023-12,-29,0.004252
+XRPUSDT,signed volume,before 2023-12,-28,0.00324761
+XRPUSDT,signed volume,before 2023-12,-27,0.00437223
+XRPUSDT,signed volume,before 2023-12,-26,0.00325922
+XRPUSDT,signed volume,before 2023-12,-25,0.0045119
+XRPUSDT,signed volume,before 2023-12,-24,0.00664474
+XRPUSDT,signed volume,before 2023-12,-23,0.00489482
+XRPUSDT,signed volume,before 2023-12,-22,0.00511331
+XRPUSDT,signed volume,before 2023-12,-21,0.0110299
+XRPUSDT,signed volume,before 2023-12,-20,0.00923101
+XRPUSDT,signed volume,before 2023-12,-19,0.00846131
+XRPUSDT,signed volume,before 2023-12,-18,0.00756635
+XRPUSDT,signed volume,before 2023-12,-17,0.012191
+XRPUSDT,signed volume,before 2023-12,-16,0.00876733
+XRPUSDT,signed volume,before 2023-12,-15,0.00979206
+XRPUSDT,signed volume,before 2023-12,-14,0.012968
+XRPUSDT,signed volume,before 2023-12,-13,0.0133257
+XRPUSDT,signed volume,before 2023-12,-12,0.0154436
+XRPUSDT,signed volume,before 2023-12,-11,0.0163777
+XRPUSDT,signed volume,before 2023-12,-10,0.0219235
+XRPUSDT,signed volume,before 2023-12,-9,0.0276366
+XRPUSDT,signed volume,before 2023-12,-8,0.0360298
+XRPUSDT,signed volume,before 2023-12,-7,0.0382316
+XRPUSDT,signed volume,before 2023-12,-6,0.0278919
+XRPUSDT,signed volume,before 2023-12,-5,0.018318
+XRPUSDT,signed volume,before 2023-12,-4,0.0115234
+XRPUSDT,signed volume,before 2023-12,-3,0.0145806
+XRPUSDT,signed volume,before 2023-12,-2,0.0155529
+XRPUSDT,signed volume,before 2023-12,-1,0.013877
+XRPUSDT,signed volume,before 2023-12,0,0.0139768
+XRPUSDT,signed volume,before 2023-12,1,0.0122345
+XRPUSDT,signed volume,before 2023-12,2,0.0107403
+XRPUSDT,signed volume,before 2023-12,3,0.0099406
+XRPUSDT,signed volume,before 2023-12,4,0.0145659
+XRPUSDT,signed volume,before 2023-12,5,0.0303896
+XRPUSDT,signed volume,before 2023-12,6,0.0516788
+XRPUSDT,signed volume,before 2023-12,7,0.0592725
+XRPUSDT,signed volume,before 2023-12,8,0.0570074
+XRPUSDT,signed volume,before 2023-12,9,0.0433254
+XRPUSDT,signed volume,before 2023-12,10,0.0294152
+XRPUSDT,signed volume,before 2023-12,11,0.022366
+XRPUSDT,signed volume,before 2023-12,12,0.0188626
+XRPUSDT,signed volume,before 2023-12,13,0.0153626
+XRPUSDT,signed volume,before 2023-12,14,0.0117467
+XRPUSDT,signed volume,before 2023-12,15,0.0106458
+XRPUSDT,signed volume,before 2023-12,16,0.00899451
+XRPUSDT,signed volume,before 2023-12,17,0.00823991
+XRPUSDT,signed volume,before 2023-12,18,0.00714012
+XRPUSDT,signed volume,before 2023-12,19,0.00593948
+XRPUSDT,signed volume,before 2023-12,20,0.00519896
+XRPUSDT,signed volume,before 2023-12,21,0.00518526
+XRPUSDT,signed volume,before 2023-12,22,0.00406178
+XRPUSDT,signed volume,before 2023-12,23,0.00347933
+XRPUSDT,signed volume,before 2023-12,24,0.00375398
+XRPUSDT,signed volume,before 2023-12,25,0.0037477
+XRPUSDT,signed volume,before 2023-12,26,0.00261948
+XRPUSDT,signed volume,before 2023-12,27,0.00245793
+XRPUSDT,signed volume,before 2023-12,28,0.00178857
+XRPUSDT,signed volume,before 2023-12,29,0.00184967
+XRPUSDT,signed volume,before 2023-12,30,0.00204381
+XRPUSDT,return,from 2023-12,-30,-0.000207133
+XRPUSDT,return,from 2023-12,-29,-8.68065e-05
+XRPUSDT,return,from 2023-12,-28,0.000797996
+XRPUSDT,return,from 2023-12,-27,0.000272711
+XRPUSDT,return,from 2023-12,-26,0.00123873
+XRPUSDT,return,from 2023-12,-25,0.000688493
+XRPUSDT,return,from 2023-12,-24,-4.21672e-05
+XRPUSDT,return,from 2023-12,-23,-0.000103917
+XRPUSDT,return,from 2023-12,-22,0.00213206
+XRPUSDT,return,from 2023-12,-21,-0.000163265
+XRPUSDT,return,from 2023-12,-20,0.000150333
+XRPUSDT,return,from 2023-12,-19,0.00179222
+XRPUSDT,return,from 2023-12,-18,-0.00016231
+XRPUSDT,return,from 2023-12,-17,0.00123423
+XRPUSDT,return,from 2023-12,-16,0.00097499
+XRPUSDT,return,from 2023-12,-15,0.000518436
+XRPUSDT,return,from 2023-12,-14,0.000558343
+XRPUSDT,return,from 2023-12,-13,0.00105468
+XRPUSDT,return,from 2023-12,-12,0.00136489
+XRPUSDT,return,from 2023-12,-11,0.00152566
+XRPUSDT,return,from 2023-12,-10,0.00185839
+XRPUSDT,return,from 2023-12,-9,0.00211708
+XRPUSDT,return,from 2023-12,-8,0.000946573
+XRPUSDT,return,from 2023-12,-7,0.00170649
+XRPUSDT,return,from 2023-12,-6,0.00436892
+XRPUSDT,return,from 2023-12,-5,0.00389448
+XRPUSDT,return,from 2023-12,-4,0.00388659
+XRPUSDT,return,from 2023-12,-3,0.00309488
+XRPUSDT,return,from 2023-12,-2,0.00157285
+XRPUSDT,return,from 2023-12,-1,0.00116924
+XRPUSDT,return,from 2023-12,0,0.00321606
+XRPUSDT,return,from 2023-12,1,0.00172074
+XRPUSDT,return,from 2023-12,2,0.00326658
+XRPUSDT,return,from 2023-12,3,0.00701924
+XRPUSDT,return,from 2023-12,4,0.0057747
+XRPUSDT,return,from 2023-12,5,0.0042565
+XRPUSDT,return,from 2023-12,6,0.00310977
+XRPUSDT,return,from 2023-12,7,0.00273381
+XRPUSDT,return,from 2023-12,8,0.00317089
+XRPUSDT,return,from 2023-12,9,0.0019783
+XRPUSDT,return,from 2023-12,10,0.00189404
+XRPUSDT,return,from 2023-12,11,0.000607876
+XRPUSDT,return,from 2023-12,12,0.00209511
+XRPUSDT,return,from 2023-12,13,0.000553815
+XRPUSDT,return,from 2023-12,14,0.000803522
+XRPUSDT,return,from 2023-12,15,0.00104678
+XRPUSDT,return,from 2023-12,16,0.00112055
+XRPUSDT,return,from 2023-12,17,0.000376671
+XRPUSDT,return,from 2023-12,18,-7.68486e-05
+XRPUSDT,return,from 2023-12,19,0.000697085
+XRPUSDT,return,from 2023-12,20,0.000673283
+XRPUSDT,return,from 2023-12,21,0.000756511
+XRPUSDT,return,from 2023-12,22,0.000373186
+XRPUSDT,return,from 2023-12,23,0.000533996
+XRPUSDT,return,from 2023-12,24,-2.96979e-06
+XRPUSDT,return,from 2023-12,25,0.000494731
+XRPUSDT,return,from 2023-12,26,0.000178052
+XRPUSDT,return,from 2023-12,27,0.00112517
+XRPUSDT,return,from 2023-12,28,-9.00011e-05
+XRPUSDT,return,from 2023-12,29,0.000784918
+XRPUSDT,return,from 2023-12,30,0.00036614
+XRPUSDT,signed volume,from 2023-12,-30,0.007925
+XRPUSDT,signed volume,from 2023-12,-29,0.00727699
+XRPUSDT,signed volume,from 2023-12,-28,0.0127392
+XRPUSDT,signed volume,from 2023-12,-27,0.00371457
+XRPUSDT,signed volume,from 2023-12,-26,0.0111949
+XRPUSDT,signed volume,from 2023-12,-25,0.00696091
+XRPUSDT,signed volume,from 2023-12,-24,0.00535398
+XRPUSDT,signed volume,from 2023-12,-23,0.00363865
+XRPUSDT,signed volume,from 2023-12,-22,0.0113277
+XRPUSDT,signed volume,from 2023-12,-21,0.00589127
+XRPUSDT,signed volume,from 2023-12,-20,0.0119352
+XRPUSDT,signed volume,from 2023-12,-19,0.00582909
+XRPUSDT,signed volume,from 2023-12,-18,0.00646206
+XRPUSDT,signed volume,from 2023-12,-17,0.0113714
+XRPUSDT,signed volume,from 2023-12,-16,0.00572402
+XRPUSDT,signed volume,from 2023-12,-15,0.00594457
+XRPUSDT,signed volume,from 2023-12,-14,0.00873337
+XRPUSDT,signed volume,from 2023-12,-13,0.0094155
+XRPUSDT,signed volume,from 2023-12,-12,0.0128144
+XRPUSDT,signed volume,from 2023-12,-11,0.0141755
+XRPUSDT,signed volume,from 2023-12,-10,0.0104218
+XRPUSDT,signed volume,from 2023-12,-9,0.0188898
+XRPUSDT,signed volume,from 2023-12,-8,0.0188133
+XRPUSDT,signed volume,from 2023-12,-7,0.0245672
+XRPUSDT,signed volume,from 2023-12,-6,0.031266
+XRPUSDT,signed volume,from 2023-12,-5,0.0382931
+XRPUSDT,signed volume,from 2023-12,-4,0.0334131
+XRPUSDT,signed volume,from 2023-12,-3,0.0212996
+XRPUSDT,signed volume,from 2023-12,-2,0.0207004
+XRPUSDT,signed volume,from 2023-12,-1,0.0301743
+XRPUSDT,signed volume,from 2023-12,0,0.0461397
+XRPUSDT,signed volume,from 2023-12,1,0.0333308
+XRPUSDT,signed volume,from 2023-12,2,0.0380248
+XRPUSDT,signed volume,from 2023-12,3,0.0690347
+XRPUSDT,signed volume,from 2023-12,4,0.0554795
+XRPUSDT,signed volume,from 2023-12,5,0.0309705
+XRPUSDT,signed volume,from 2023-12,6,0.0221668
+XRPUSDT,signed volume,from 2023-12,7,0.0184872
+XRPUSDT,signed volume,from 2023-12,8,0.0163925
+XRPUSDT,signed volume,from 2023-12,9,0.012732
+XRPUSDT,signed volume,from 2023-12,10,0.00895371
+XRPUSDT,signed volume,from 2023-12,11,0.00715949
+XRPUSDT,signed volume,from 2023-12,12,0.00584382
+XRPUSDT,signed volume,from 2023-12,13,0.00255653
+XRPUSDT,signed volume,from 2023-12,14,0.0019394
+XRPUSDT,signed volume,from 2023-12,15,0.00293663
+XRPUSDT,signed volume,from 2023-12,16,0.00277132
+XRPUSDT,signed volume,from 2023-12,17,0.00262007
+XRPUSDT,signed volume,from 2023-12,18,0.00202866
+XRPUSDT,signed volume,from 2023-12,19,0.002084
+XRPUSDT,signed volume,from 2023-12,20,0.00129978
+XRPUSDT,signed volume,from 2023-12,21,0.000434684
+XRPUSDT,signed volume,from 2023-12,22,0.000577136
+XRPUSDT,signed volume,from 2023-12,23,-0.000452959
+XRPUSDT,signed volume,from 2023-12,24,0.00143811
+XRPUSDT,signed volume,from 2023-12,25,0.000755267
+XRPUSDT,signed volume,from 2023-12,26,0.000582128
+XRPUSDT,signed volume,from 2023-12,27,5.00566e-05
+XRPUSDT,signed volume,from 2023-12,28,0.000759646
+XRPUSDT,signed volume,from 2023-12,29,0.00041054
+XRPUSDT,signed volume,from 2023-12,30,0.000217253
+DOGEUSDT,return,before 2023-12,-30,0.00315376
+DOGEUSDT,return,before 2023-12,-29,-0.00026842
+DOGEUSDT,return,before 2023-12,-28,0.00210413
+DOGEUSDT,return,before 2023-12,-27,-0.00485182
+DOGEUSDT,return,before 2023-12,-26,-0.000624843
+DOGEUSDT,return,before 2023-12,-25,0.000959939
+DOGEUSDT,return,before 2023-12,-24,0.000785152
+DOGEUSDT,return,before 2023-12,-23,0.00719097
+DOGEUSDT,return,before 2023-12,-22,-0.00246909
+DOGEUSDT,return,before 2023-12,-21,0.00124503
+DOGEUSDT,return,before 2023-12,-20,0.0018921
+DOGEUSDT,return,before 2023-12,-19,0.000820106
+DOGEUSDT,return,before 2023-12,-18,-0.00192536
+DOGEUSDT,return,before 2023-12,-17,0.00132318
+DOGEUSDT,return,before 2023-12,-16,0.000136847
+DOGEUSDT,return,before 2023-12,-15,0.00132222
+DOGEUSDT,return,before 2023-12,-14,0.00202332
+DOGEUSDT,return,before 2023-12,-13,0.000562614
+DOGEUSDT,return,before 2023-12,-12,0.00274405
+DOGEUSDT,return,before 2023-12,-11,-0.00134096
+DOGEUSDT,return,before 2023-12,-10,0.00241961
+DOGEUSDT,return,before 2023-12,-9,0.00344536
+DOGEUSDT,return,before 2023-12,-8,0.00159914
+DOGEUSDT,return,before 2023-12,-7,0.0037275
+DOGEUSDT,return,before 2023-12,-6,0.00760243
+DOGEUSDT,return,before 2023-12,-5,7.03804e-05
+DOGEUSDT,return,before 2023-12,-4,0.00276261
+DOGEUSDT,return,before 2023-12,-3,-0.00230871
+DOGEUSDT,return,before 2023-12,-2,0.00260803
+DOGEUSDT,return,before 2023-12,-1,-0.000239764
+DOGEUSDT,return,before 2023-12,0,0.00536026
+DOGEUSDT,return,before 2023-12,1,-0.00143644
+DOGEUSDT,return,before 2023-12,2,-0.0010815
+DOGEUSDT,return,before 2023-12,3,0.00322704
+DOGEUSDT,return,before 2023-12,4,0.000182092
+DOGEUSDT,return,before 2023-12,5,0.0112016
+DOGEUSDT,return,before 2023-12,6,0.00868674
+DOGEUSDT,return,before 2023-12,7,0.0157053
+DOGEUSDT,return,before 2023-12,8,0.0168365
+DOGEUSDT,return,before 2023-12,9,0.0071612
+DOGEUSDT,return,before 2023-12,10,0.0126749
+DOGEUSDT,return,before 2023-12,11,0.00498912
+DOGEUSDT,return,before 2023-12,12,0.00450319
+DOGEUSDT,return,before 2023-12,13,0.000145172
+DOGEUSDT,return,before 2023-12,14,0.00779511
+DOGEUSDT,return,before 2023-12,15,0.00478276
+DOGEUSDT,return,before 2023-12,16,-0.000130201
+DOGEUSDT,return,before 2023-12,17,0.00431091
+DOGEUSDT,return,before 2023-12,18,-0.00164947
+DOGEUSDT,return,before 2023-12,19,0.00601276
+DOGEUSDT,return,before 2023-12,20,-0.0015573
+DOGEUSDT,return,before 2023-12,21,0.00484237
+DOGEUSDT,return,before 2023-12,22,-0.00133392
+DOGEUSDT,return,before 2023-12,23,0.00238275
+DOGEUSDT,return,before 2023-12,24,-0.000103798
+DOGEUSDT,return,before 2023-12,25,-0.00266778
+DOGEUSDT,return,before 2023-12,26,0.00123755
+DOGEUSDT,return,before 2023-12,27,-7.66557e-05
+DOGEUSDT,return,before 2023-12,28,0.0049437
+DOGEUSDT,return,before 2023-12,29,0.000156945
+DOGEUSDT,return,before 2023-12,30,0.00140085
+DOGEUSDT,signed volume,before 2023-12,-30,0.00176811
+DOGEUSDT,signed volume,before 2023-12,-29,0.0018259
+DOGEUSDT,signed volume,before 2023-12,-28,0.00283003
+DOGEUSDT,signed volume,before 2023-12,-27,0.00173953
+DOGEUSDT,signed volume,before 2023-12,-26,0.00279987
+DOGEUSDT,signed volume,before 2023-12,-25,0.00495375
+DOGEUSDT,signed volume,before 2023-12,-24,0.00194871
+DOGEUSDT,signed volume,before 2023-12,-23,0.00261152
+DOGEUSDT,signed volume,before 2023-12,-22,0.00279833
+DOGEUSDT,signed volume,before 2023-12,-21,0.00551355
+DOGEUSDT,signed volume,before 2023-12,-20,0.00863673
+DOGEUSDT,signed volume,before 2023-12,-19,0.00543632
+DOGEUSDT,signed volume,before 2023-12,-18,0.00563159
+DOGEUSDT,signed volume,before 2023-12,-17,0.00654849
+DOGEUSDT,signed volume,before 2023-12,-16,0.00986885
+DOGEUSDT,signed volume,before 2023-12,-15,0.00822972
+DOGEUSDT,signed volume,before 2023-12,-14,0.00683691
+DOGEUSDT,signed volume,before 2023-12,-13,0.0110072
+DOGEUSDT,signed volume,before 2023-12,-12,0.020102
+DOGEUSDT,signed volume,before 2023-12,-11,0.0135021
+DOGEUSDT,signed volume,before 2023-12,-10,0.0219352
+DOGEUSDT,signed volume,before 2023-12,-9,0.0382984
+DOGEUSDT,signed volume,before 2023-12,-8,0.0370184
+DOGEUSDT,signed volume,before 2023-12,-7,0.0317289
+DOGEUSDT,signed volume,before 2023-12,-6,0.0116132
+DOGEUSDT,signed volume,before 2023-12,-5,0.011895
+DOGEUSDT,signed volume,before 2023-12,-4,0.00818612
+DOGEUSDT,signed volume,before 2023-12,-3,0.0104984
+DOGEUSDT,signed volume,before 2023-12,-2,0.00760872
+DOGEUSDT,signed volume,before 2023-12,-1,0.00590942
+DOGEUSDT,signed volume,before 2023-12,0,0.00711748
+DOGEUSDT,signed volume,before 2023-12,1,0.00929354
+DOGEUSDT,signed volume,before 2023-12,2,0.0122481
+DOGEUSDT,signed volume,before 2023-12,3,0.0145689
+DOGEUSDT,signed volume,before 2023-12,4,0.0246349
+DOGEUSDT,signed volume,before 2023-12,5,0.0434353
+DOGEUSDT,signed volume,before 2023-12,6,0.0640197
+DOGEUSDT,signed volume,before 2023-12,7,0.0731444
+DOGEUSDT,signed volume,before 2023-12,8,0.0695137
+DOGEUSDT,signed volume,before 2023-12,9,0.0509123
+DOGEUSDT,signed volume,before 2023-12,10,0.0361109
+DOGEUSDT,signed volume,before 2023-12,11,0.0284105
+DOGEUSDT,signed volume,before 2023-12,12,0.0226934
+DOGEUSDT,signed volume,before 2023-12,13,0.0246549
+DOGEUSDT,signed volume,before 2023-12,14,0.0166737
+DOGEUSDT,signed volume,before 2023-12,15,0.0153942
+DOGEUSDT,signed volume,before 2023-12,16,0.0112324
+DOGEUSDT,signed volume,before 2023-12,17,0.00843594
+DOGEUSDT,signed volume,before 2023-12,18,0.00856771
+DOGEUSDT,signed volume,before 2023-12,19,0.00639304
+DOGEUSDT,signed volume,before 2023-12,20,0.00462068
+DOGEUSDT,signed volume,before 2023-12,21,0.00375147
+DOGEUSDT,signed volume,before 2023-12,22,0.00287964
+DOGEUSDT,signed volume,before 2023-12,23,0.00240395
+DOGEUSDT,signed volume,before 2023-12,24,0.00279965
+DOGEUSDT,signed volume,before 2023-12,25,0.0035337
+DOGEUSDT,signed volume,before 2023-12,26,0.0033114
+DOGEUSDT,signed volume,before 2023-12,27,0.00372681
+DOGEUSDT,signed volume,before 2023-12,28,0.00358441
+DOGEUSDT,signed volume,before 2023-12,29,0.00234938
+DOGEUSDT,signed volume,before 2023-12,30,0.00228036
+DOGEUSDT,return,from 2023-12,-30,0.00137928
+DOGEUSDT,return,from 2023-12,-29,0.000629774
+DOGEUSDT,return,from 2023-12,-28,-7.13969e-05
+DOGEUSDT,return,from 2023-12,-27,0.00111939
+DOGEUSDT,return,from 2023-12,-26,0.00104261
+DOGEUSDT,return,from 2023-12,-25,0.00108751
+DOGEUSDT,return,from 2023-12,-24,0.000504411
+DOGEUSDT,return,from 2023-12,-23,0.00201131
+DOGEUSDT,return,from 2023-12,-22,0.000348838
+DOGEUSDT,return,from 2023-12,-21,0.00169637
+DOGEUSDT,return,from 2023-12,-20,0.000640425
+DOGEUSDT,return,from 2023-12,-19,0.00116717
+DOGEUSDT,return,from 2023-12,-18,0.000741628
+DOGEUSDT,return,from 2023-12,-17,0.000294147
+DOGEUSDT,return,from 2023-12,-16,0.00191252
+DOGEUSDT,return,from 2023-12,-15,0.00265194
+DOGEUSDT,return,from 2023-12,-14,0.00253651
+DOGEUSDT,return,from 2023-12,-13,0.00140233
+DOGEUSDT,return,from 2023-12,-12,0.00402027
+DOGEUSDT,return,from 2023-12,-11,0.00190075
+DOGEUSDT,return,from 2023-12,-10,0.00311694
+DOGEUSDT,return,from 2023-12,-9,0.00527212
+DOGEUSDT,return,from 2023-12,-8,0.00766798
+DOGEUSDT,return,from 2023-12,-7,0.00929017
+DOGEUSDT,return,from 2023-12,-6,0.0101078
+DOGEUSDT,return,from 2023-12,-5,0.0130792
+DOGEUSDT,return,from 2023-12,-4,0.0107557
+DOGEUSDT,return,from 2023-12,-3,0.00661602
+DOGEUSDT,return,from 2023-12,-2,0.00352364
+DOGEUSDT,return,from 2023-12,-1,0.00647735
+DOGEUSDT,return,from 2023-12,0,0.00833751
+DOGEUSDT,return,from 2023-12,1,0.00852277
+DOGEUSDT,return,from 2023-12,2,0.00957626
+DOGEUSDT,return,from 2023-12,3,0.033203
+DOGEUSDT,return,from 2023-12,4,0.0319426
+DOGEUSDT,return,from 2023-12,5,0.0186411
+DOGEUSDT,return,from 2023-12,6,0.011633
+DOGEUSDT,return,from 2023-12,7,0.00789248
+DOGEUSDT,return,from 2023-12,8,0.00848224
+DOGEUSDT,return,from 2023-12,9,0.00565452
+DOGEUSDT,return,from 2023-12,10,0.0027526
+DOGEUSDT,return,from 2023-12,11,0.00399885
+DOGEUSDT,return,from 2023-12,12,0.00215026
+DOGEUSDT,return,from 2023-12,13,0.00312396
+DOGEUSDT,return,from 2023-12,14,0.00383993
+DOGEUSDT,return,from 2023-12,15,0.00141757
+DOGEUSDT,return,from 2023-12,16,0.00165734
+DOGEUSDT,return,from 2023-12,17,0.00186431
+DOGEUSDT,return,from 2023-12,18,0.00179452
+DOGEUSDT,return,from 2023-12,19,0.00166546
+DOGEUSDT,return,from 2023-12,20,0.00295613
+DOGEUSDT,return,from 2023-12,21,0.00181248
+DOGEUSDT,return,from 2023-12,22,0.00108605
+DOGEUSDT,return,from 2023-12,23,0.00135117
+DOGEUSDT,return,from 2023-12,24,0.000125893
+DOGEUSDT,return,from 2023-12,25,0.00028669
+DOGEUSDT,return,from 2023-12,26,0.00187509
+DOGEUSDT,return,from 2023-12,27,0.00140694
+DOGEUSDT,return,from 2023-12,28,0.000618818
+DOGEUSDT,return,from 2023-12,29,0.00194286
+DOGEUSDT,return,from 2023-12,30,0.00113063
+DOGEUSDT,signed volume,from 2023-12,-30,0.00238608
+DOGEUSDT,signed volume,from 2023-12,-29,0.00231457
+DOGEUSDT,signed volume,from 2023-12,-28,0.00110992
+DOGEUSDT,signed volume,from 2023-12,-27,0.00108584
+DOGEUSDT,signed volume,from 2023-12,-26,0.00285996
+DOGEUSDT,signed volume,from 2023-12,-25,0.00232254
+DOGEUSDT,signed volume,from 2023-12,-24,0.00154754
+DOGEUSDT,signed volume,from 2023-12,-23,0.00203719
+DOGEUSDT,signed volume,from 2023-12,-22,0.00613404
+DOGEUSDT,signed volume,from 2023-12,-21,0.00323076
+DOGEUSDT,signed volume,from 2023-12,-20,0.00313383
+DOGEUSDT,signed volume,from 2023-12,-19,0.00434617
+DOGEUSDT,signed volume,from 2023-12,-18,0.00393338
+DOGEUSDT,signed volume,from 2023-12,-17,0.00552492
+DOGEUSDT,signed volume,from 2023-12,-16,0.00865962
+DOGEUSDT,signed volume,from 2023-12,-15,0.0129878
+DOGEUSDT,signed volume,from 2023-12,-14,0.00846411
+DOGEUSDT,signed volume,from 2023-12,-13,0.00854362
+DOGEUSDT,signed volume,from 2023-12,-12,0.0107899
+DOGEUSDT,signed volume,from 2023-12,-11,0.00936046
+DOGEUSDT,signed volume,from 2023-12,-10,0.0149124
+DOGEUSDT,signed volume,from 2023-12,-9,0.0220996
+DOGEUSDT,signed volume,from 2023-12,-8,0.0404707
+DOGEUSDT,signed volume,from 2023-12,-7,0.0406568
+DOGEUSDT,signed volume,from 2023-12,-6,0.0351524
+DOGEUSDT,signed volume,from 2023-12,-5,0.0313641
+DOGEUSDT,signed volume,from 2023-12,-4,0.0224402
+DOGEUSDT,signed volume,from 2023-12,-3,0.0137897
+DOGEUSDT,signed volume,from 2023-12,-2,0.00936509
+DOGEUSDT,signed volume,from 2023-12,-1,0.00787375
+DOGEUSDT,signed volume,from 2023-12,0,0.0165805
+DOGEUSDT,signed volume,from 2023-12,1,0.0139405
+DOGEUSDT,signed volume,from 2023-12,2,0.0328027
+DOGEUSDT,signed volume,from 2023-12,3,0.0811491
+DOGEUSDT,signed volume,from 2023-12,4,0.086599
+DOGEUSDT,signed volume,from 2023-12,5,0.0400811
+DOGEUSDT,signed volume,from 2023-12,6,0.0332971
+DOGEUSDT,signed volume,from 2023-12,7,0.0295654
+DOGEUSDT,signed volume,from 2023-12,8,0.0199919
+DOGEUSDT,signed volume,from 2023-12,9,0.0142054
+DOGEUSDT,signed volume,from 2023-12,10,0.00914229
+DOGEUSDT,signed volume,from 2023-12,11,0.00922217
+DOGEUSDT,signed volume,from 2023-12,12,0.0062381
+DOGEUSDT,signed volume,from 2023-12,13,0.00478811
+DOGEUSDT,signed volume,from 2023-12,14,0.00399359
+DOGEUSDT,signed volume,from 2023-12,15,0.00290091
+DOGEUSDT,signed volume,from 2023-12,16,0.0030693
+DOGEUSDT,signed volume,from 2023-12,17,0.00289858
+DOGEUSDT,signed volume,from 2023-12,18,0.00290533
+DOGEUSDT,signed volume,from 2023-12,19,0.00241603
+DOGEUSDT,signed volume,from 2023-12,20,0.00235259
+DOGEUSDT,signed volume,from 2023-12,21,0.00148785
+DOGEUSDT,signed volume,from 2023-12,22,0.00124573
+DOGEUSDT,signed volume,from 2023-12,23,0.000730695
+DOGEUSDT,signed volume,from 2023-12,24,0.000890795
+DOGEUSDT,signed volume,from 2023-12,25,0.000852012
+DOGEUSDT,signed volume,from 2023-12,26,0.00114311
+DOGEUSDT,signed volume,from 2023-12,27,0.0012363
+DOGEUSDT,signed volume,from 2023-12,28,0.000991713
+DOGEUSDT,signed volume,from 2023-12,29,0.000652189
+DOGEUSDT,signed volume,from 2023-12,30,0.000601414
+ADAUSDT,return,before 2023-12,-30,0.000214893
+ADAUSDT,return,before 2023-12,-29,0.000332302
+ADAUSDT,return,before 2023-12,-28,0.00113781
+ADAUSDT,return,before 2023-12,-27,0.000160931
+ADAUSDT,return,before 2023-12,-26,0.000542861
+ADAUSDT,return,before 2023-12,-25,0.000216061
+ADAUSDT,return,before 2023-12,-24,0.000286415
+ADAUSDT,return,before 2023-12,-23,0.000176239
+ADAUSDT,return,before 2023-12,-22,-0.000135813
+ADAUSDT,return,before 2023-12,-21,0.000365665
+ADAUSDT,return,before 2023-12,-20,0.000499327
+ADAUSDT,return,before 2023-12,-19,0.000271572
+ADAUSDT,return,before 2023-12,-18,0.000670486
+ADAUSDT,return,before 2023-12,-17,1.98106e-05
+ADAUSDT,return,before 2023-12,-16,0.000927059
+ADAUSDT,return,before 2023-12,-15,0.000723893
+ADAUSDT,return,before 2023-12,-14,0.000442208
+ADAUSDT,return,before 2023-12,-13,0.00104036
+ADAUSDT,return,before 2023-12,-12,0.000819365
+ADAUSDT,return,before 2023-12,-11,0.000303999
+ADAUSDT,return,before 2023-12,-10,0.00234446
+ADAUSDT,return,before 2023-12,-9,0.00227047
+ADAUSDT,return,before 2023-12,-8,0.00306058
+ADAUSDT,return,before 2023-12,-7,0.00545747
+ADAUSDT,return,before 2023-12,-6,0.00404315
+ADAUSDT,return,before 2023-12,-5,0.00266836
+ADAUSDT,return,before 2023-12,-4,0.00125035
+ADAUSDT,return,before 2023-12,-3,0.000886634
+ADAUSDT,return,before 2023-12,-2,0.000815017
+ADAUSDT,return,before 2023-12,-1,0.000505812
+ADAUSDT,return,before 2023-12,0,-0.000507905
+ADAUSDT,return,before 2023-12,1,0.000177754
+ADAUSDT,return,before 2023-12,2,-2.45084e-05
+ADAUSDT,return,before 2023-12,3,-0.000128002
+ADAUSDT,return,before 2023-12,4,0.000680426
+ADAUSDT,return,before 2023-12,5,0.0020548
+ADAUSDT,return,before 2023-12,6,0.00301787
+ADAUSDT,return,before 2023-12,7,0.00496039
+ADAUSDT,return,before 2023-12,8,0.00339817
+ADAUSDT,return,before 2023-12,9,0.00335736
+ADAUSDT,return,before 2023-12,10,0.00199199
+ADAUSDT,return,before 2023-12,11,0.00275277
+ADAUSDT,return,before 2023-12,12,0.00137611
+ADAUSDT,return,before 2023-12,13,0.00202144
+ADAUSDT,return,before 2023-12,14,0.00155311
+ADAUSDT,return,before 2023-12,15,0.000653886
+ADAUSDT,return,before 2023-12,16,0.000489857
+ADAUSDT,return,before 2023-12,17,0.00111383
+ADAUSDT,return,before 2023-12,18,0.000335753
+ADAUSDT,return,before 2023-12,19,6.19001e-05
+ADAUSDT,return,before 2023-12,20,0.000710121
+ADAUSDT,return,before 2023-12,21,0.000947495
+ADAUSDT,return,before 2023-12,22,0.000998159
+ADAUSDT,return,before 2023-12,23,-0.000276298
+ADAUSDT,return,before 2023-12,24,-2.73552e-05
+ADAUSDT,return,before 2023-12,25,0.000455735
+ADAUSDT,return,before 2023-12,26,0.000914481
+ADAUSDT,return,before 2023-12,27,0.000493913
+ADAUSDT,return,before 2023-12,28,0.000473615
+ADAUSDT,return,before 2023-12,29,0.000465227
+ADAUSDT,return,before 2023-12,30,0.000772943
+ADAUSDT,signed volume,before 2023-12,-30,0.00133239
+ADAUSDT,signed volume,before 2023-12,-29,0.001508
+ADAUSDT,signed volume,before 2023-12,-28,0.00182648
+ADAUSDT,signed volume,before 2023-12,-27,0.00167645
+ADAUSDT,signed volume,before 2023-12,-26,0.000912295
+ADAUSDT,signed volume,before 2023-12,-25,0.00106619
+ADAUSDT,signed volume,before 2023-12,-24,0.0019451
+ADAUSDT,signed volume,before 2023-12,-23,0.00236648
+ADAUSDT,signed volume,before 2023-12,-22,0.00243554
+ADAUSDT,signed volume,before 2023-12,-21,0.00297716
+ADAUSDT,signed volume,before 2023-12,-20,0.00371173
+ADAUSDT,signed volume,before 2023-12,-19,0.00520278
+ADAUSDT,signed volume,before 2023-12,-18,0.00744175
+ADAUSDT,signed volume,before 2023-12,-17,0.00417924
+ADAUSDT,signed volume,before 2023-12,-16,0.00391447
+ADAUSDT,signed volume,before 2023-12,-15,0.0044754
+ADAUSDT,signed volume,before 2023-12,-14,0.00557677
+ADAUSDT,signed volume,before 2023-12,-13,0.00745309
+ADAUSDT,signed volume,before 2023-12,-12,0.00983796
+ADAUSDT,signed volume,before 2023-12,-11,0.0142362
+ADAUSDT,signed volume,before 2023-12,-10,0.020489
+ADAUSDT,signed volume,before 2023-12,-9,0.0305035
+ADAUSDT,signed volume,before 2023-12,-8,0.0424356
+ADAUSDT,signed volume,before 2023-12,-7,0.0842119
+ADAUSDT,signed volume,before 2023-12,-6,0.0612782
+ADAUSDT,signed volume,before 2023-12,-5,0.018633
+ADAUSDT,signed volume,before 2023-12,-4,0.00774603
+ADAUSDT,signed volume,before 2023-12,-3,0.00415297
+ADAUSDT,signed volume,before 2023-12,-2,0.0105809
+ADAUSDT,signed volume,before 2023-12,-1,0.00554783
+ADAUSDT,signed volume,before 2023-12,0,0.00360443
+ADAUSDT,signed volume,before 2023-12,1,0.00193886
+ADAUSDT,signed volume,before 2023-12,2,0.00142339
+ADAUSDT,signed volume,before 2023-12,3,0.00261918
+ADAUSDT,signed volume,before 2023-12,4,0.00553634
+ADAUSDT,signed volume,before 2023-12,5,0.0151063
+ADAUSDT,signed volume,before 2023-12,6,0.0244983
+ADAUSDT,signed volume,before 2023-12,7,0.0297258
+ADAUSDT,signed volume,before 2023-12,8,0.0278044
+ADAUSDT,signed volume,before 2023-12,9,0.0216035
+ADAUSDT,signed volume,before 2023-12,10,0.0166519
+ADAUSDT,signed volume,before 2023-12,11,0.0132136
+ADAUSDT,signed volume,before 2023-12,12,0.00993866
+ADAUSDT,signed volume,before 2023-12,13,0.00826307
+ADAUSDT,signed volume,before 2023-12,14,0.00635707
+ADAUSDT,signed volume,before 2023-12,15,0.00619528
+ADAUSDT,signed volume,before 2023-12,16,0.00479781
+ADAUSDT,signed volume,before 2023-12,17,0.00408818
+ADAUSDT,signed volume,before 2023-12,18,0.00325886
+ADAUSDT,signed volume,before 2023-12,19,0.00311102
+ADAUSDT,signed volume,before 2023-12,20,0.00325267
+ADAUSDT,signed volume,before 2023-12,21,0.00353317
+ADAUSDT,signed volume,before 2023-12,22,0.00345787
+ADAUSDT,signed volume,before 2023-12,23,0.00248446
+ADAUSDT,signed volume,before 2023-12,24,0.00234401
+ADAUSDT,signed volume,before 2023-12,25,0.00113597
+ADAUSDT,signed volume,before 2023-12,26,0.00187846
+ADAUSDT,signed volume,before 2023-12,27,-6.28952e-05
+ADAUSDT,signed volume,before 2023-12,28,0.00105934
+ADAUSDT,signed volume,before 2023-12,29,0.000907407
+ADAUSDT,signed volume,before 2023-12,30,0.00129128
+ADAUSDT,return,from 2023-12,-30,0.000884334
+ADAUSDT,return,from 2023-12,-29,0.0010887
+ADAUSDT,return,from 2023-12,-28,-0.00140917
+ADAUSDT,return,from 2023-12,-27,0.00108259
+ADAUSDT,return,from 2023-12,-26,0.000338315
+ADAUSDT,return,from 2023-12,-25,0.00190066
+ADAUSDT,return,from 2023-12,-24,0.000189222
+ADAUSDT,return,from 2023-12,-23,0.000160217
+ADAUSDT,return,from 2023-12,-22,0.000595358
+ADAUSDT,return,from 2023-12,-21,0.000925746
+ADAUSDT,return,from 2023-12,-20,0.000415644
+ADAUSDT,return,from 2023-12,-19,0.00139903
+ADAUSDT,return,from 2023-12,-18,0.000620135
+ADAUSDT,return,from 2023-12,-17,0.000367612
+ADAUSDT,return,from 2023-12,-16,0.00161454
+ADAUSDT,return,from 2023-12,-15,0.00230945
+ADAUSDT,return,from 2023-12,-14,0.00235436
+ADAUSDT,return,from 2023-12,-13,0.00180761
+ADAUSDT,return,from 2023-12,-12,0.00399858
+ADAUSDT,return,from 2023-12,-11,0.00104481
+ADAUSDT,return,from 2023-12,-10,0.00318309
+ADAUSDT,return,from 2023-12,-9,0.00157753
+ADAUSDT,return,from 2023-12,-8,0.00408471
+ADAUSDT,return,from 2023-12,-7,0.0038878
+ADAUSDT,return,from 2023-12,-6,0.00572772
+ADAUSDT,return,from 2023-12,-5,0.00887528
+ADAUSDT,return,from 2023-12,-4,0.0109157
+ADAUSDT,return,from 2023-12,-3,0.00669112
+ADAUSDT,return,from 2023-12,-2,0.00333485
+ADAUSDT,return,from 2023-12,-1,0.00229304
+ADAUSDT,return,from 2023-12,0,0.00454541
+ADAUSDT,return,from 2023-12,1,0.00379869
+ADAUSDT,return,from 2023-12,2,0.00665355
+ADAUSDT,return,from 2023-12,3,0.0138623
+ADAUSDT,return,from 2023-12,4,0.01037
+ADAUSDT,return,from 2023-12,5,0.00625205
+ADAUSDT,return,from 2023-12,6,0.00509782
+ADAUSDT,return,from 2023-12,7,0.00322183
+ADAUSDT,return,from 2023-12,8,0.00460326
+ADAUSDT,return,from 2023-12,9,0.00321631
+ADAUSDT,return,from 2023-12,10,0.00329346
+ADAUSDT,return,from 2023-12,11,0.0033641
+ADAUSDT,return,from 2023-12,12,0.00142741
+ADAUSDT,return,from 2023-12,13,0.00281819
+ADAUSDT,return,from 2023-12,14,0.00110832
+ADAUSDT,return,from 2023-12,15,0.00265448
+ADAUSDT,return,from 2023-12,16,0.000708527
+ADAUSDT,return,from 2023-12,17,0.00135714
+ADAUSDT,return,from 2023-12,18,0.000730643
+ADAUSDT,return,from 2023-12,19,0.0017612
+ADAUSDT,return,from 2023-12,20,0.00106587
+ADAUSDT,return,from 2023-12,21,0.00103702
+ADAUSDT,return,from 2023-12,22,0.00134049
+ADAUSDT,return,from 2023-12,23,0.00114432
+ADAUSDT,return,from 2023-12,24,0.00115726
+ADAUSDT,return,from 2023-12,25,0.00114132
+ADAUSDT,return,from 2023-12,26,0.000483103
+ADAUSDT,return,from 2023-12,27,0.00095727
+ADAUSDT,return,from 2023-12,28,0.000281951
+ADAUSDT,return,from 2023-12,29,0.00119157
+ADAUSDT,return,from 2023-12,30,-4.76589e-05
+ADAUSDT,signed volume,from 2023-12,-30,0.00130121
+ADAUSDT,signed volume,from 2023-12,-29,0.000952524
+ADAUSDT,signed volume,from 2023-12,-28,0.00137021
+ADAUSDT,signed volume,from 2023-12,-27,0.00358024
+ADAUSDT,signed volume,from 2023-12,-26,0.00294275
+ADAUSDT,signed volume,from 2023-12,-25,0.00328051
+ADAUSDT,signed volume,from 2023-12,-24,0.003502
+ADAUSDT,signed volume,from 2023-12,-23,0.00293669
+ADAUSDT,signed volume,from 2023-12,-22,0.00199901
+ADAUSDT,signed volume,from 2023-12,-21,0.00540416
+ADAUSDT,signed volume,from 2023-12,-20,0.00659627
+ADAUSDT,signed volume,from 2023-12,-19,0.0143592
+ADAUSDT,signed volume,from 2023-12,-18,0.013058
+ADAUSDT,signed volume,from 2023-12,-17,0.00608055
+ADAUSDT,signed volume,from 2023-12,-16,0.00871467
+ADAUSDT,signed volume,from 2023-12,-15,0.0132547
+ADAUSDT,signed volume,from 2023-12,-14,0.00762325
+ADAUSDT,signed volume,from 2023-12,-13,0.0168142
+ADAUSDT,signed volume,from 2023-12,-12,0.0220297
+ADAUSDT,signed volume,from 2023-12,-11,0.0179756
+ADAUSDT,signed volume,from 2023-12,-10,0.0117363
+ADAUSDT,signed volume,from 2023-12,-9,0.0166761
+ADAUSDT,signed volume,from 2023-12,-8,0.0172228
+ADAUSDT,signed volume,from 2023-12,-7,0.0354487
+ADAUSDT,signed volume,from 2023-12,-6,0.047064
+ADAUSDT,signed volume,from 2023-12,-5,0.0523029
+ADAUSDT,signed volume,from 2023-12,-4,0.0398912
+ADAUSDT,signed volume,from 2023-12,-3,0.0205983
+ADAUSDT,signed volume,from 2023-12,-2,0.0105901
+ADAUSDT,signed volume,from 2023-12,-1,0.0138543
+ADAUSDT,signed volume,from 2023-12,0,0.0187288
+ADAUSDT,signed volume,from 2023-12,1,0.0113604
+ADAUSDT,signed volume,from 2023-12,2,0.0163432
+ADAUSDT,signed volume,from 2023-12,3,0.0449154
+ADAUSDT,signed volume,from 2023-12,4,0.0342793
+ADAUSDT,signed volume,from 2023-12,5,0.0182574
+ADAUSDT,signed volume,from 2023-12,6,0.0148892
+ADAUSDT,signed volume,from 2023-12,7,0.0114899
+ADAUSDT,signed volume,from 2023-12,8,0.00783798
+ADAUSDT,signed volume,from 2023-12,9,0.00636012
+ADAUSDT,signed volume,from 2023-12,10,0.00557761
+ADAUSDT,signed volume,from 2023-12,11,0.00425475
+ADAUSDT,signed volume,from 2023-12,12,0.00469698
+ADAUSDT,signed volume,from 2023-12,13,0.00472915
+ADAUSDT,signed volume,from 2023-12,14,0.00318425
+ADAUSDT,signed volume,from 2023-12,15,0.0021948
+ADAUSDT,signed volume,from 2023-12,16,0.000930206
+ADAUSDT,signed volume,from 2023-12,17,0.00167586
+ADAUSDT,signed volume,from 2023-12,18,0.00146088
+ADAUSDT,signed volume,from 2023-12,19,0.00203013
+ADAUSDT,signed volume,from 2023-12,20,0.00150078
+ADAUSDT,signed volume,from 2023-12,21,0.00122265
+ADAUSDT,signed volume,from 2023-12,22,0.0016085
+ADAUSDT,signed volume,from 2023-12,23,0.00144702
+ADAUSDT,signed volume,from 2023-12,24,0.00203498
+ADAUSDT,signed volume,from 2023-12,25,0.00178015
+ADAUSDT,signed volume,from 2023-12,26,0.00096332
+ADAUSDT,signed volume,from 2023-12,27,0.00103493
+ADAUSDT,signed volume,from 2023-12,28,0.000918923
+ADAUSDT,signed volume,from 2023-12,29,0.000553282
+ADAUSDT,signed volume,from 2023-12,30,0.000550579
+LTCUSDT,return,before 2023-12,-30,8.96995e-05
+LTCUSDT,return,before 2023-12,-29,-1.09224e-05
+LTCUSDT,return,before 2023-12,-28,0.000750147
+LTCUSDT,return,before 2023-12,-27,0.0015888
+LTCUSDT,return,before 2023-12,-26,0.00046274
+LTCUSDT,return,before 2023-12,-25,0.000764046
+LTCUSDT,return,before 2023-12,-24,0.00123488
+LTCUSDT,return,before 2023-12,-23,-0.000796289
+LTCUSDT,return,before 2023-12,-22,0.000707034
+LTCUSDT,return,before 2023-12,-21,0.000610756
+LTCUSDT,return,before 2023-12,-20,0.00155044
+LTCUSDT,return,before 2023-12,-19,0.00189143
+LTCUSDT,return,before 2023-12,-18,0.00142775
+LTCUSDT,return,before 2023-12,-17,-8.62292e-05
+LTCUSDT,return,before 2023-12,-16,0.000452624
+LTCUSDT,return,before 2023-12,-15,0.0023792
+LTCUSDT,return,before 2023-12,-14,0.000857263
+LTCUSDT,return,before 2023-12,-13,0.00185337
+LTCUSDT,return,before 2023-12,-12,0.00249391
+LTCUSDT,return,before 2023-12,-11,0.00126923
+LTCUSDT,return,before 2023-12,-10,0.00449827
+LTCUSDT,return,before 2023-12,-9,0.00338086
+LTCUSDT,return,before 2023-12,-8,0.00574335
+LTCUSDT,return,before 2023-12,-7,0.00630255
+LTCUSDT,return,before 2023-12,-6,0.00639839
+LTCUSDT,return,before 2023-12,-5,0.00385612
+LTCUSDT,return,before 2023-12,-4,0.00130129
+LTCUSDT,return,before 2023-12,-3,0.00118258
+LTCUSDT,return,before 2023-12,-2,0.00321751
+LTCUSDT,return,before 2023-12,-1,0.00383745
+LTCUSDT,return,before 2023-12,0,0.00133351
+LTCUSDT,return,before 2023-12,1,-0.000677282
+LTCUSDT,return,before 2023-12,2,0.00228551
+LTCUSDT,return,before 2023-12,3,6.74125e-05
+LTCUSDT,return,before 2023-12,4,0.000899648
+LTCUSDT,return,before 2023-12,5,0.00454647
+LTCUSDT,return,before 2023-12,6,0.0103055
+LTCUSDT,return,before 2023-12,7,0.0122354
+LTCUSDT,return,before 2023-12,8,0.0166981
+LTCUSDT,return,before 2023-12,9,0.0109422
+LTCUSDT,return,before 2023-12,10,0.00868225
+LTCUSDT,return,before 2023-12,11,0.00526891
+LTCUSDT,return,before 2023-12,12,0.00569044
+LTCUSDT,return,before 2023-12,13,0.00378077
+LTCUSDT,return,before 2023-12,14,0.00599203
+LTCUSDT,return,before 2023-12,15,0.00287905
+LTCUSDT,return,before 2023-12,16,0.00443046
+LTCUSDT,return,before 2023-12,17,0.00195152
+LTCUSDT,return,before 2023-12,18,7.07838e-05
+LTCUSDT,return,before 2023-12,19,0.00141291
+LTCUSDT,return,before 2023-12,20,0.00266883
+LTCUSDT,return,before 2023-12,21,0.00083259
+LTCUSDT,return,before 2023-12,22,0.00316373
+LTCUSDT,return,before 2023-12,23,0.000764428
+LTCUSDT,return,before 2023-12,24,-5.48431e-05
+LTCUSDT,return,before 2023-12,25,0.00197101
+LTCUSDT,return,before 2023-12,26,-1.08651e-05
+LTCUSDT,return,before 2023-12,27,0.0013502
+LTCUSDT,return,before 2023-12,28,0.000764488
+LTCUSDT,return,before 2023-12,29,-0.000931405
+LTCUSDT,return,before 2023-12,30,0.000163286
+LTCUSDT,signed volume,before 2023-12,-30,0.00302452
+LTCUSDT,signed volume,before 2023-12,-29,0.00245106
+LTCUSDT,signed volume,before 2023-12,-28,0.00448145
+LTCUSDT,signed volume,before 2023-12,-27,0.00434061
+LTCUSDT,signed volume,before 2023-12,-26,0.00319306
+LTCUSDT,signed volume,before 2023-12,-25,0.00363576
+LTCUSDT,signed volume,before 2023-12,-24,0.00341057
+LTCUSDT,signed volume,before 2023-12,-23,0.00722744
+LTCUSDT,signed volume,before 2023-12,-22,0.00349391
+LTCUSDT,signed volume,before 2023-12,-21,0.00472575
+LTCUSDT,signed volume,before 2023-12,-20,0.00429764
+LTCUSDT,signed volume,before 2023-12,-19,0.00679858
+LTCUSDT,signed volume,before 2023-12,-18,0.00892751
+LTCUSDT,signed volume,before 2023-12,-17,0.00896528
+LTCUSDT,signed volume,before 2023-12,-16,0.00915745
+LTCUSDT,signed volume,before 2023-12,-15,0.0141682
+LTCUSDT,signed volume,before 2023-12,-14,0.0106693
+LTCUSDT,signed volume,before 2023-12,-13,0.0135752
+LTCUSDT,signed volume,before 2023-12,-12,0.0128143
+LTCUSDT,signed volume,before 2023-12,-11,0.019967
+LTCUSDT,signed volume,before 2023-12,-10,0.0272868
+LTCUSDT,signed volume,before 2023-12,-9,0.0535536
+LTCUSDT,signed volume,before 2023-12,-8,0.0360916
+LTCUSDT,signed volume,before 2023-12,-7,0.0451322
+LTCUSDT,signed volume,before 2023-12,-6,0.0295942
+LTCUSDT,signed volume,before 2023-12,-5,0.0166837
+LTCUSDT,signed volume,before 2023-12,-4,0.012607
+LTCUSDT,signed volume,before 2023-12,-3,0.016822
+LTCUSDT,signed volume,before 2023-12,-2,0.0197547
+LTCUSDT,signed volume,before 2023-12,-1,0.0154933
+LTCUSDT,signed volume,before 2023-12,0,0.00924993
+LTCUSDT,signed volume,before 2023-12,1,0.00784863
+LTCUSDT,signed volume,before 2023-12,2,0.00839106
+LTCUSDT,signed volume,before 2023-12,3,0.00846373
+LTCUSDT,signed volume,before 2023-12,4,0.0113517
+LTCUSDT,signed volume,before 2023-12,5,0.026524
+LTCUSDT,signed volume,before 2023-12,6,0.0453836
+LTCUSDT,signed volume,before 2023-12,7,0.0525023
+LTCUSDT,signed volume,before 2023-12,8,0.0520357
+LTCUSDT,signed volume,before 2023-12,9,0.0403409
+LTCUSDT,signed volume,before 2023-12,10,0.0280103
+LTCUSDT,signed volume,before 2023-12,11,0.0197831
+LTCUSDT,signed volume,before 2023-12,12,0.0169286
+LTCUSDT,signed volume,before 2023-12,13,0.0157049
+LTCUSDT,signed volume,before 2023-12,14,0.0134471
+LTCUSDT,signed volume,before 2023-12,15,0.0121403
+LTCUSDT,signed volume,before 2023-12,16,0.0101385
+LTCUSDT,signed volume,before 2023-12,17,0.00866826
+LTCUSDT,signed volume,before 2023-12,18,0.00684845
+LTCUSDT,signed volume,before 2023-12,19,0.00735693
+LTCUSDT,signed volume,before 2023-12,20,0.00655954
+LTCUSDT,signed volume,before 2023-12,21,0.00654272
+LTCUSDT,signed volume,before 2023-12,22,0.00552589
+LTCUSDT,signed volume,before 2023-12,23,0.005312
+LTCUSDT,signed volume,before 2023-12,24,0.00434748
+LTCUSDT,signed volume,before 2023-12,25,0.00404656
+LTCUSDT,signed volume,before 2023-12,26,0.00360684
+LTCUSDT,signed volume,before 2023-12,27,0.00479387
+LTCUSDT,signed volume,before 2023-12,28,0.00375917
+LTCUSDT,signed volume,before 2023-12,29,0.00339844
+LTCUSDT,signed volume,before 2023-12,30,0.00361948
+LTCUSDT,return,from 2023-12,-30,0.000116883
+LTCUSDT,return,from 2023-12,-29,0.000374193
+LTCUSDT,return,from 2023-12,-28,0.000634264
+LTCUSDT,return,from 2023-12,-27,0.000526686
+LTCUSDT,return,from 2023-12,-26,0.000262878
+LTCUSDT,return,from 2023-12,-25,0.000537252
+LTCUSDT,return,from 2023-12,-24,0.000895845
+LTCUSDT,return,from 2023-12,-23,0.00053063
+LTCUSDT,return,from 2023-12,-22,0.00094552
+LTCUSDT,return,from 2023-12,-21,0.000760392
+LTCUSDT,return,from 2023-12,-20,0.000614178
+LTCUSDT,return,from 2023-12,-19,0.000617956
+LTCUSDT,return,from 2023-12,-18,0.000436645
+LTCUSDT,return,from 2023-12,-17,0.000934982
+LTCUSDT,return,from 2023-12,-16,0.00087533
+LTCUSDT,return,from 2023-12,-15,0.00137114
+LTCUSDT,return,from 2023-12,-14,0.00201454
+LTCUSDT,return,from 2023-12,-13,0.00139215
+LTCUSDT,return,from 2023-12,-12,0.0015806
+LTCUSDT,return,from 2023-12,-11,0.00134862
+LTCUSDT,return,from 2023-12,-10,0.00228599
+LTCUSDT,return,from 2023-12,-9,0.00176315
+LTCUSDT,return,from 2023-12,-8,0.00368196
+LTCUSDT,return,from 2023-12,-7,0.00444292
+LTCUSDT,return,from 2023-12,-6,0.00639201
+LTCUSDT,return,from 2023-12,-5,0.0109738
+LTCUSDT,return,from 2023-12,-4,0.0119588
+LTCUSDT,return,from 2023-12,-3,0.0100223
+LTCUSDT,return,from 2023-12,-2,0.00478444
+LTCUSDT,return,from 2023-12,-1,0.00658741
+LTCUSDT,return,from 2023-12,0,0.0112236
+LTCUSDT,return,from 2023-12,1,0.00477698
+LTCUSDT,return,from 2023-12,2,0.00907737
+LTCUSDT,return,from 2023-12,3,0.0210646
+LTCUSDT,return,from 2023-12,4,0.0151152
+LTCUSDT,return,from 2023-12,5,0.00755233
+LTCUSDT,return,from 2023-12,6,0.0072143
+LTCUSDT,return,from 2023-12,7,0.00546928
+LTCUSDT,return,from 2023-12,8,0.00474069
+LTCUSDT,return,from 2023-12,9,0.00404637
+LTCUSDT,return,from 2023-12,10,0.00239835
+LTCUSDT,return,from 2023-12,11,0.00345904
+LTCUSDT,return,from 2023-12,12,0.0035093
+LTCUSDT,return,from 2023-12,13,0.0022212
+LTCUSDT,return,from 2023-12,14,0.00224027
+LTCUSDT,return,from 2023-12,15,0.00146593
+LTCUSDT,return,from 2023-12,16,0.00219812
+LTCUSDT,return,from 2023-12,17,0.00189025
+LTCUSDT,return,from 2023-12,18,0.00176569
+LTCUSDT,return,from 2023-12,19,0.00161881
+LTCUSDT,return,from 2023-12,20,0.00138818
+LTCUSDT,return,from 2023-12,21,0.00139035
+LTCUSDT,return,from 2023-12,22,0.0020346
+LTCUSDT,return,from 2023-12,23,0.000758963
+LTCUSDT,return,from 2023-12,24,0.000588438
+LTCUSDT,return,from 2023-12,25,0.000997381
+LTCUSDT,return,from 2023-12,26,0.000857847
+LTCUSDT,return,from 2023-12,27,0.000474948
+LTCUSDT,return,from 2023-12,28,0.00104435
+LTCUSDT,return,from 2023-12,29,0.000830467
+LTCUSDT,return,from 2023-12,30,0.000913199
+LTCUSDT,signed volume,from 2023-12,-30,0.00121347
+LTCUSDT,signed volume,from 2023-12,-29,0.000795774
+LTCUSDT,signed volume,from 2023-12,-28,0.00230389
+LTCUSDT,signed volume,from 2023-12,-27,0.00145596
+LTCUSDT,signed volume,from 2023-12,-26,0.000673434
+LTCUSDT,signed volume,from 2023-12,-25,0.00133987
+LTCUSDT,signed volume,from 2023-12,-24,0.00119823
+LTCUSDT,signed volume,from 2023-12,-23,0.00134097
+LTCUSDT,signed volume,from 2023-12,-22,0.00152134
+LTCUSDT,signed volume,from 2023-12,-21,0.00173552
+LTCUSDT,signed volume,from 2023-12,-20,0.00185733
+LTCUSDT,signed volume,from 2023-12,-19,0.00214392
+LTCUSDT,signed volume,from 2023-12,-18,0.00236655
+LTCUSDT,signed volume,from 2023-12,-17,0.00490139
+LTCUSDT,signed volume,from 2023-12,-16,0.00368933
+LTCUSDT,signed volume,from 2023-12,-15,0.0042959
+LTCUSDT,signed volume,from 2023-12,-14,0.00458802
+LTCUSDT,signed volume,from 2023-12,-13,0.00741644
+LTCUSDT,signed volume,from 2023-12,-12,0.0109329
+LTCUSDT,signed volume,from 2023-12,-11,0.0105932
+LTCUSDT,signed volume,from 2023-12,-10,0.0106514
+LTCUSDT,signed volume,from 2023-12,-9,0.0107192
+LTCUSDT,signed volume,from 2023-12,-8,0.0184683
+LTCUSDT,signed volume,from 2023-12,-7,0.0346147
+LTCUSDT,signed volume,from 2023-12,-6,0.0444294
+LTCUSDT,signed volume,from 2023-12,-5,0.057717
+LTCUSDT,signed volume,from 2023-12,-4,0.0468191
+LTCUSDT,signed volume,from 2023-12,-3,0.0284353
+LTCUSDT,signed volume,from 2023-12,-2,0.018627
+LTCUSDT,signed volume,from 2023-12,-1,0.0321822
+LTCUSDT,signed volume,from 2023-12,0,0.0528304
+LTCUSDT,signed volume,from 2023-12,1,0.0280773
+LTCUSDT,signed volume,from 2023-12,2,0.0337833
+LTCUSDT,signed volume,from 2023-12,3,0.062511
+LTCUSDT,signed volume,from 2023-12,4,0.0431462
+LTCUSDT,signed volume,from 2023-12,5,0.0176065
+LTCUSDT,signed volume,from 2023-12,6,0.0186451
+LTCUSDT,signed volume,from 2023-12,7,0.0174689
+LTCUSDT,signed volume,from 2023-12,8,0.0112904
+LTCUSDT,signed volume,from 2023-12,9,0.00942065
+LTCUSDT,signed volume,from 2023-12,10,0.00715417
+LTCUSDT,signed volume,from 2023-12,11,0.00399556
+LTCUSDT,signed volume,from 2023-12,12,0.00508241
+LTCUSDT,signed volume,from 2023-12,13,0.00459273
+LTCUSDT,signed volume,from 2023-12,14,0.00546442
+LTCUSDT,signed volume,from 2023-12,15,0.0046124
+LTCUSDT,signed volume,from 2023-12,16,0.0038212
+LTCUSDT,signed volume,from 2023-12,17,0.00280254
+LTCUSDT,signed volume,from 2023-12,18,0.00223137
+LTCUSDT,signed volume,from 2023-12,19,0.00226302
+LTCUSDT,signed volume,from 2023-12,20,0.0036724
+LTCUSDT,signed volume,from 2023-12,21,0.00263476
+LTCUSDT,signed volume,from 2023-12,22,0.00236642
+LTCUSDT,signed volume,from 2023-12,23,0.00159867
+LTCUSDT,signed volume,from 2023-12,24,0.00153962
+LTCUSDT,signed volume,from 2023-12,25,0.00129114
+LTCUSDT,signed volume,from 2023-12,26,0.00139473
+LTCUSDT,signed volume,from 2023-12,27,0.00178257
+LTCUSDT,signed volume,from 2023-12,28,0.000730529
+LTCUSDT,signed volume,from 2023-12,29,0.00102808
+LTCUSDT,signed volume,from 2023-12,30,0.00116235
+LINKUSDT,return,before 2023-12,-30,-0.00229108
+LINKUSDT,return,before 2023-12,-29,0.00105823
+LINKUSDT,return,before 2023-12,-28,0.00105339
+LINKUSDT,return,before 2023-12,-27,-0.00069528
+LINKUSDT,return,before 2023-12,-26,0.000679681
+LINKUSDT,return,before 2023-12,-25,0.000831093
+LINKUSDT,return,before 2023-12,-24,0.0023411
+LINKUSDT,return,before 2023-12,-23,0.00113626
+LINKUSDT,return,before 2023-12,-22,0.00156853
+LINKUSDT,return,before 2023-12,-21,-0.000868533
+LINKUSDT,return,before 2023-12,-20,0.00385578
+LINKUSDT,return,before 2023-12,-19,-0.000134856
+LINKUSDT,return,before 2023-12,-18,0.00090743
+LINKUSDT,return,before 2023-12,-17,0.00259233
+LINKUSDT,return,before 2023-12,-16,0.00130033
+LINKUSDT,return,before 2023-12,-15,0.000578122
+LINKUSDT,return,before 2023-12,-14,0.00225473
+LINKUSDT,return,before 2023-12,-13,0.00268004
+LINKUSDT,return,before 2023-12,-12,0.00266729
+LINKUSDT,return,before 2023-12,-11,0.0023138
+LINKUSDT,return,before 2023-12,-10,0.0033944
+LINKUSDT,return,before 2023-12,-9,0.00390009
+LINKUSDT,return,before 2023-12,-8,0.00506883
+LINKUSDT,return,before 2023-12,-7,0.0077054
+LINKUSDT,return,before 2023-12,-6,0.00777501
+LINKUSDT,return,before 2023-12,-5,0.00418793
+LINKUSDT,return,before 2023-12,-4,0.00159783
+LINKUSDT,return,before 2023-12,-3,0.00430748
+LINKUSDT,return,before 2023-12,-2,0.00181454
+LINKUSDT,return,before 2023-12,-1,0.00454351
+LINKUSDT,return,before 2023-12,0,0.000541441
+LINKUSDT,return,before 2023-12,1,0.00203456
+LINKUSDT,return,before 2023-12,2,-0.000504908
+LINKUSDT,return,before 2023-12,3,0.000375699
+LINKUSDT,return,before 2023-12,4,0.00295613
+LINKUSDT,return,before 2023-12,5,0.00531729
+LINKUSDT,return,before 2023-12,6,0.018342
+LINKUSDT,return,before 2023-12,7,0.0159477
+LINKUSDT,return,before 2023-12,8,0.00849184
+LINKUSDT,return,before 2023-12,9,0.00225858
+LINKUSDT,return,before 2023-12,10,0.00682829
+LINKUSDT,return,before 2023-12,11,0.0105622
+LINKUSDT,return,before 2023-12,12,0.00731054
+LINKUSDT,return,before 2023-12,13,0.00775486
+LINKUSDT,return,before 2023-12,14,0.00194865
+LINKUSDT,return,before 2023-12,15,0.003825
+LINKUSDT,return,before 2023-12,16,0.00557682
+LINKUSDT,return,before 2023-12,17,0.0012598
+LINKUSDT,return,before 2023-12,18,0.00432117
+LINKUSDT,return,before 2023-12,19,0.00122107
+LINKUSDT,return,before 2023-12,20,0.00221253
+LINKUSDT,return,before 2023-12,21,0.00093988
+LINKUSDT,return,before 2023-12,22,0.00162912
+LINKUSDT,return,before 2023-12,23,0.00113761
+LINKUSDT,return,before 2023-12,24,0.00162213
+LINKUSDT,return,before 2023-12,25,0.00144344
+LINKUSDT,return,before 2023-12,26,0.000509755
+LINKUSDT,return,before 2023-12,27,0.00330406
+LINKUSDT,return,before 2023-12,28,0.00196143
+LINKUSDT,return,before 2023-12,29,0.000923152
+LINKUSDT,return,before 2023-12,30,0.000228698
+LINKUSDT,signed volume,before 2023-12,-30,0.0022182
+LINKUSDT,signed volume,before 2023-12,-29,0.00236082
+LINKUSDT,signed volume,before 2023-12,-28,0.00316149
+LINKUSDT,signed volume,before 2023-12,-27,0.00285056
+LINKUSDT,signed volume,before 2023-12,-26,0.00200359
+LINKUSDT,signed volume,before 2023-12,-25,0.00361212
+LINKUSDT,signed volume,before 2023-12,-24,0.00256756
+LINKUSDT,signed volume,before 2023-12,-23,0.00292527
+LINKUSDT,signed volume,before 2023-12,-22,0.0026464
+LINKUSDT,signed volume,before 2023-12,-21,0.00288879
+LINKUSDT,signed volume,before 2023-12,-20,0.0039754
+LINKUSDT,signed volume,before 2023-12,-19,0.0062069
+LINKUSDT,signed volume,before 2023-12,-18,0.00500245
+LINKUSDT,signed volume,before 2023-12,-17,0.00652454
+LINKUSDT,signed volume,before 2023-12,-16,0.00716687
+LINKUSDT,signed volume,before 2023-12,-15,0.0069715
+LINKUSDT,signed volume,before 2023-12,-14,0.00981288
+LINKUSDT,signed volume,before 2023-12,-13,0.0100672
+LINKUSDT,signed volume,before 2023-12,-12,0.0113621
+LINKUSDT,signed volume,before 2023-12,-11,0.0145168
+LINKUSDT,signed volume,before 2023-12,-10,0.0220256
+LINKUSDT,signed volume,before 2023-12,-9,0.024966
+LINKUSDT,signed volume,before 2023-12,-8,0.0427359
+LINKUSDT,signed volume,before 2023-12,-7,0.0499908
+LINKUSDT,signed volume,before 2023-12,-6,0.0347481
+LINKUSDT,signed volume,before 2023-12,-5,0.0185593
+LINKUSDT,signed volume,before 2023-12,-4,0.0146122
+LINKUSDT,signed volume,before 2023-12,-3,0.0169513
+LINKUSDT,signed volume,before 2023-12,-2,0.0185273
+LINKUSDT,signed volume,before 2023-12,-1,0.0117926
+LINKUSDT,signed volume,before 2023-12,0,0.012225
+LINKUSDT,signed volume,before 2023-12,1,0.0106347
+LINKUSDT,signed volume,before 2023-12,2,0.00865941
+LINKUSDT,signed volume,before 2023-12,3,0.00955575
+LINKUSDT,signed volume,before 2023-12,4,0.0157332
+LINKUSDT,signed volume,before 2023-12,5,0.0312892
+LINKUSDT,signed volume,before 2023-12,6,0.0459106
+LINKUSDT,signed volume,before 2023-12,7,0.0433417
+LINKUSDT,signed volume,before 2023-12,8,0.0303093
+LINKUSDT,signed volume,before 2023-12,9,0.0226581
+LINKUSDT,signed volume,before 2023-12,10,0.0183542
+LINKUSDT,signed volume,before 2023-12,11,0.0167834
+LINKUSDT,signed volume,before 2023-12,12,0.0142614
+LINKUSDT,signed volume,before 2023-12,13,0.0131917
+LINKUSDT,signed volume,before 2023-12,14,0.0100033
+LINKUSDT,signed volume,before 2023-12,15,0.00902478
+LINKUSDT,signed volume,before 2023-12,16,0.00881271
+LINKUSDT,signed volume,before 2023-12,17,0.00728316
+LINKUSDT,signed volume,before 2023-12,18,0.00743413
+LINKUSDT,signed volume,before 2023-12,19,0.00636726
+LINKUSDT,signed volume,before 2023-12,20,0.00538997
+LINKUSDT,signed volume,before 2023-12,21,0.0068876
+LINKUSDT,signed volume,before 2023-12,22,0.00579071
+LINKUSDT,signed volume,before 2023-12,23,0.00399578
+LINKUSDT,signed volume,before 2023-12,24,0.00353214
+LINKUSDT,signed volume,before 2023-12,25,0.00415274
+LINKUSDT,signed volume,before 2023-12,26,0.00342453
+LINKUSDT,signed volume,before 2023-12,27,0.00319129
+LINKUSDT,signed volume,before 2023-12,28,0.00361973
+LINKUSDT,signed volume,before 2023-12,29,0.00308934
+LINKUSDT,signed volume,before 2023-12,30,0.00268403
+LINKUSDT,return,from 2023-12,-30,0.0026975
+LINKUSDT,return,from 2023-12,-29,0.00210438
+LINKUSDT,return,from 2023-12,-28,0.00059561
+LINKUSDT,return,from 2023-12,-27,0.000877526
+LINKUSDT,return,from 2023-12,-26,-0.000320117
+LINKUSDT,return,from 2023-12,-25,0.000634477
+LINKUSDT,return,from 2023-12,-24,0.000565081
+LINKUSDT,return,from 2023-12,-23,0.000488804
+LINKUSDT,return,from 2023-12,-22,0.0017873
+LINKUSDT,return,from 2023-12,-21,0.00102783
+LINKUSDT,return,from 2023-12,-20,0.0012806
+LINKUSDT,return,from 2023-12,-19,0.00184527
+LINKUSDT,return,from 2023-12,-18,0.00166636
+LINKUSDT,return,from 2023-12,-17,0.00108052
+LINKUSDT,return,from 2023-12,-16,0.00228379
+LINKUSDT,return,from 2023-12,-15,0.00387816
+LINKUSDT,return,from 2023-12,-14,0.00195857
+LINKUSDT,return,from 2023-12,-13,0.00232969
+LINKUSDT,return,from 2023-12,-12,0.0020866
+LINKUSDT,return,from 2023-12,-11,0.00420475
+LINKUSDT,return,from 2023-12,-10,0.00358912
+LINKUSDT,return,from 2023-12,-9,0.00587736
+LINKUSDT,return,from 2023-12,-8,0.00920061
+LINKUSDT,return,from 2023-12,-7,0.0123324
+LINKUSDT,return,from 2023-12,-6,0.0177704
+LINKUSDT,return,from 2023-12,-5,0.0171023
+LINKUSDT,return,from 2023-12,-4,0.0176169
+LINKUSDT,return,from 2023-12,-3,0.0114823
+LINKUSDT,return,from 2023-12,-2,0.0108765
+LINKUSDT,return,from 2023-12,-1,0.017781
+LINKUSDT,return,from 2023-12,0,0.0223892
+LINKUSDT,return,from 2023-12,1,0.0135096
+LINKUSDT,return,from 2023-12,2,0.0151797
+LINKUSDT,return,from 2023-12,3,0.0481897
+LINKUSDT,return,from 2023-12,4,0.0397352
+LINKUSDT,return,from 2023-12,5,0.0206067
+LINKUSDT,return,from 2023-12,6,0.0156461
+LINKUSDT,return,from 2023-12,7,0.0131508
+LINKUSDT,return,from 2023-12,8,0.00853011
+LINKUSDT,return,from 2023-12,9,0.00642887
+LINKUSDT,return,from 2023-12,10,0.00613475
+LINKUSDT,return,from 2023-12,11,0.00395525
+LINKUSDT,return,from 2023-12,12,0.00414207
+LINKUSDT,return,from 2023-12,13,0.00327179
+LINKUSDT,return,from 2023-12,14,0.00306689
+LINKUSDT,return,from 2023-12,15,0.00242526
+LINKUSDT,return,from 2023-12,16,0.00329648
+LINKUSDT,return,from 2023-12,17,0.00260887
+LINKUSDT,return,from 2023-12,18,0.00135705
+LINKUSDT,return,from 2023-12,19,0.00279353
+LINKUSDT,return,from 2023-12,20,0.002628
+LINKUSDT,return,from 2023-12,21,0.00325251
+LINKUSDT,return,from 2023-12,22,0.00168893
+LINKUSDT,return,from 2023-12,23,0.00146156
+LINKUSDT,return,from 2023-12,24,-0.000265288
+LINKUSDT,return,from 2023-12,25,0.00132983
+LINKUSDT,return,from 2023-12,26,0.00280399
+LINKUSDT,return,from 2023-12,27,0.00182282
+LINKUSDT,return,from 2023-12,28,0.00101298
+LINKUSDT,return,from 2023-12,29,0.000344552
+LINKUSDT,return,from 2023-12,30,0.00122241
+LINKUSDT,signed volume,from 2023-12,-30,0.00637939
+LINKUSDT,signed volume,from 2023-12,-29,0.011355
+LINKUSDT,signed volume,from 2023-12,-28,0.00105942
+LINKUSDT,signed volume,from 2023-12,-27,0.00166566
+LINKUSDT,signed volume,from 2023-12,-26,0.00115813
+LINKUSDT,signed volume,from 2023-12,-25,0.00197455
+LINKUSDT,signed volume,from 2023-12,-24,0.0040891
+LINKUSDT,signed volume,from 2023-12,-23,0.00384022
+LINKUSDT,signed volume,from 2023-12,-22,0.00267226
+LINKUSDT,signed volume,from 2023-12,-21,0.00458209
+LINKUSDT,signed volume,from 2023-12,-20,0.00657715
+LINKUSDT,signed volume,from 2023-12,-19,0.00499101
+LINKUSDT,signed volume,from 2023-12,-18,0.0044566
+LINKUSDT,signed volume,from 2023-12,-17,0.00426813
+LINKUSDT,signed volume,from 2023-12,-16,0.0126865
+LINKUSDT,signed volume,from 2023-12,-15,0.015578
+LINKUSDT,signed volume,from 2023-12,-14,0.00455528
+LINKUSDT,signed volume,from 2023-12,-13,0.00697877
+LINKUSDT,signed volume,from 2023-12,-12,0.00527147
+LINKUSDT,signed volume,from 2023-12,-11,0.00717404
+LINKUSDT,signed volume,from 2023-12,-10,0.0115684
+LINKUSDT,signed volume,from 2023-12,-9,0.0132043
+LINKUSDT,signed volume,from 2023-12,-8,0.031122
+LINKUSDT,signed volume,from 2023-12,-7,0.0303019
+LINKUSDT,signed volume,from 2023-12,-6,0.0455149
+LINKUSDT,signed volume,from 2023-12,-5,0.0400642
+LINKUSDT,signed volume,from 2023-12,-4,0.0364186
+LINKUSDT,signed volume,from 2023-12,-3,0.0186616
+LINKUSDT,signed volume,from 2023-12,-2,0.016092
+LINKUSDT,signed volume,from 2023-12,-1,0.032384
+LINKUSDT,signed volume,from 2023-12,0,0.0379614
+LINKUSDT,signed volume,from 2023-12,1,0.0270572
+LINKUSDT,signed volume,from 2023-12,2,0.0278576
+LINKUSDT,signed volume,from 2023-12,3,0.0729064
+LINKUSDT,signed volume,from 2023-12,4,0.0616126
+LINKUSDT,signed volume,from 2023-12,5,0.0309487
+LINKUSDT,signed volume,from 2023-12,6,0.0296184
+LINKUSDT,signed volume,from 2023-12,7,0.0238197
+LINKUSDT,signed volume,from 2023-12,8,0.0140945
+LINKUSDT,signed volume,from 2023-12,9,0.00886458
+LINKUSDT,signed volume,from 2023-12,10,0.00752061
+LINKUSDT,signed volume,from 2023-12,11,0.00536243
+LINKUSDT,signed volume,from 2023-12,12,0.00546174
+LINKUSDT,signed volume,from 2023-12,13,0.00363578
+LINKUSDT,signed volume,from 2023-12,14,0.00309658
+LINKUSDT,signed volume,from 2023-12,15,0.00284585
+LINKUSDT,signed volume,from 2023-12,16,0.00321661
+LINKUSDT,signed volume,from 2023-12,17,0.0030274
+LINKUSDT,signed volume,from 2023-12,18,0.00213651
+LINKUSDT,signed volume,from 2023-12,19,0.00203634
+LINKUSDT,signed volume,from 2023-12,20,0.0020379
+LINKUSDT,signed volume,from 2023-12,21,0.00138719
+LINKUSDT,signed volume,from 2023-12,22,0.00154279
+LINKUSDT,signed volume,from 2023-12,23,0.00119002
+LINKUSDT,signed volume,from 2023-12,24,0.0012582
+LINKUSDT,signed volume,from 2023-12,25,0.00118645
+LINKUSDT,signed volume,from 2023-12,26,0.00106992
+LINKUSDT,signed volume,from 2023-12,27,0.00070348
+LINKUSDT,signed volume,from 2023-12,28,0.00049758
+LINKUSDT,signed volume,from 2023-12,29,0.000362599
+LINKUSDT,signed volume,from 2023-12,30,0.000272456

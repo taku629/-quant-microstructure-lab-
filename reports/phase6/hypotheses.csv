@@ -1,0 +1,5 @@
+hypothesis,criterion,n_symbols_meeting,n_required,supported
+H26,"gain at 100 ms, δ_s = 10 ms, CI > 0 on every symbol",5,9,False
+H27,"gain(δ_s = 100) − gain(δ_s = 0) at 100 ms, CI < 0 on >= 7 symbols",8,7,True
+H28,"mean log LLR (returns, 10 ms–1 s) CI > 0 on every symbol",7,9,False
+H29,"against − with 1 s markout CI < 0 on every symbol, both models",10,18,False

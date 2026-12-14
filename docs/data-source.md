@@ -153,6 +153,19 @@ XRPUSDT, DOGEUSDT, ADAUSDT, LTCUSDT and LINKUSDT on all ten Phase 3 days. The
 archive has no instrument metadata, so tick sizes are inferred from prices
 (`qml.ticks`). The inferred tick never changed within a symbol over the ten days.
 
+## Spot pairs (Phase 6)
+
+Spot `trades` for the nine USDT pairs of the same name, on the same ten days
+(timestamps in **milliseconds** in 2023–2024), plus BTCFDUSD from 2023-09-01,
+its first day in the archive. Loaded by `qml.binance_archive.load_spot_trades`.
+Over the 90 symbol-days there are 33,441,759 trades, with no missing values,
+duplicate ids, id gaps or time inversions. Every price lies on the inferred
+tick grid (`reports/phase6/symbol_day_inputs.csv`).
+
+There is **no spot `bookTicker`** in the archive (HTTP 404 on the dates we
+requested), so spot quotes are not available. Spot is observed only through its
+trades.
+
 ## Terms
 
 Binance publishes these files for public download. We have not found a statement

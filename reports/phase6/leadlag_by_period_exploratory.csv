@@ -1,0 +1,73 @@
+symbol,series,period,value,mean,se,lo,hi,n
+BTCUSDT,return,before 2023-12,log_llr_10ms_1s,1.21248,0.344138,0.537973,1.88699,6
+BTCUSDT,signed volume,before 2023-12,log_llr_10ms_1s,2.26047,0.161647,1.94365,2.5773,6
+BTCUSDT,return,from 2023-12,log_llr_10ms_1s,1.71707,0.176468,1.3712,2.06295,4
+BTCUSDT,signed volume,from 2023-12,log_llr_10ms_1s,1.94738,0.238578,1.47976,2.41499,4
+ETHUSDT,return,before 2023-12,log_llr_10ms_1s,1.03618,0.269401,0.508159,1.56421,6
+ETHUSDT,signed volume,before 2023-12,log_llr_10ms_1s,2.00941,0.208949,1.59987,2.41895,6
+ETHUSDT,return,from 2023-12,log_llr_10ms_1s,1.64425,0.256893,1.14074,2.14776,4
+ETHUSDT,signed volume,from 2023-12,log_llr_10ms_1s,2.03961,0.452607,1.1525,2.92672,4
+BNBUSDT,return,before 2023-12,log_llr_10ms_1s,0.315502,0.270256,-0.2142,0.845204,6
+BNBUSDT,signed volume,before 2023-12,log_llr_10ms_1s,-0.605015,0.614659,-1.80975,0.599717,6
+BNBUSDT,return,from 2023-12,log_llr_10ms_1s,-0.55119,0.318108,-1.17468,0.0723021,4
+BNBUSDT,signed volume,from 2023-12,log_llr_10ms_1s,-0.945682,0.511633,-1.94848,0.0571196,4
+SOLUSDT,return,before 2023-12,log_llr_10ms_1s,0.315698,0.125787,0.0691557,0.562241,6
+SOLUSDT,signed volume,before 2023-12,log_llr_10ms_1s,-0.0746135,0.615483,-1.28096,1.13173,6
+SOLUSDT,return,from 2023-12,log_llr_10ms_1s,1.14388,0.178907,0.793223,1.49454,4
+SOLUSDT,signed volume,from 2023-12,log_llr_10ms_1s,0.260928,0.253565,-0.236059,0.757915,4
+XRPUSDT,return,before 2023-12,log_llr_10ms_1s,1.10253,0.237557,0.636919,1.56814,6
+XRPUSDT,signed volume,before 2023-12,log_llr_10ms_1s,0.425421,0.498457,-0.551555,1.4024,6
+XRPUSDT,return,from 2023-12,log_llr_10ms_1s,0.20779,0.160498,-0.106787,0.522366,4
+XRPUSDT,signed volume,from 2023-12,log_llr_10ms_1s,-0.677851,0.218177,-1.10548,-0.250224,4
+DOGEUSDT,return,before 2023-12,log_llr_10ms_1s,1.28911,0.535965,0.238619,2.3396,6
+DOGEUSDT,signed volume,before 2023-12,log_llr_10ms_1s,1.57315,0.495541,0.601885,2.54441,6
+DOGEUSDT,return,from 2023-12,log_llr_10ms_1s,0.758478,0.223151,0.321102,1.19585,4
+DOGEUSDT,signed volume,from 2023-12,log_llr_10ms_1s,-0.173812,0.541963,-1.23606,0.888436,4
+ADAUSDT,return,before 2023-12,log_llr_10ms_1s,0.0426828,0.268358,-0.4833,0.568665,6
+ADAUSDT,signed volume,before 2023-12,log_llr_10ms_1s,-0.944969,0.674997,-2.26796,0.378025,6
+ADAUSDT,return,from 2023-12,log_llr_10ms_1s,0.159333,0.146362,-0.127535,0.446202,4
+ADAUSDT,signed volume,from 2023-12,log_llr_10ms_1s,-1.79327,0.522432,-2.81724,-0.769305,4
+LTCUSDT,return,before 2023-12,log_llr_10ms_1s,0.984916,0.249911,0.495089,1.47474,6
+LTCUSDT,signed volume,before 2023-12,log_llr_10ms_1s,0.0837728,0.468024,-0.833555,1.0011,6
+LTCUSDT,return,from 2023-12,log_llr_10ms_1s,0.673438,0.185295,0.310259,1.03662,4
+LTCUSDT,signed volume,from 2023-12,log_llr_10ms_1s,-0.88785,0.282673,-1.44189,-0.333812,4
+LINKUSDT,return,before 2023-12,log_llr_10ms_1s,0.818934,0.186214,0.453955,1.18391,6
+LINKUSDT,signed volume,before 2023-12,log_llr_10ms_1s,0.0979385,0.329607,-0.548092,0.743969,6
+LINKUSDT,return,from 2023-12,log_llr_10ms_1s,0.54269,0.301168,-0.0475991,1.13298,4
+LINKUSDT,signed volume,from 2023-12,log_llr_10ms_1s,-0.535433,0.214414,-0.955685,-0.115182,4
+BTCUSDT,return,before 2023-12,log_llr_20ms_1s,0.713302,0.296072,0.133002,1.2936,6
+BTCUSDT,signed volume,before 2023-12,log_llr_20ms_1s,1.22364,0.206712,0.818482,1.62879,6
+BTCUSDT,return,from 2023-12,log_llr_20ms_1s,1.04963,0.192755,0.671826,1.42743,4
+BTCUSDT,signed volume,from 2023-12,log_llr_20ms_1s,0.470129,0.237904,0.00383657,0.936422,4
+ETHUSDT,return,before 2023-12,log_llr_20ms_1s,0.665472,0.143326,0.384553,0.94639,6
+ETHUSDT,signed volume,before 2023-12,log_llr_20ms_1s,1.00271,0.316724,0.381928,1.62349,6
+ETHUSDT,return,from 2023-12,log_llr_20ms_1s,0.967492,0.232755,0.511293,1.42369,4
+ETHUSDT,signed volume,from 2023-12,log_llr_20ms_1s,0.395236,0.688643,-0.954504,1.74498,4
+BNBUSDT,return,before 2023-12,log_llr_20ms_1s,-0.201275,0.2527,-0.696566,0.294017,6
+BNBUSDT,signed volume,before 2023-12,log_llr_20ms_1s,-1.16911,0.677085,-2.49619,0.157978,6
+BNBUSDT,return,from 2023-12,log_llr_20ms_1s,-0.346514,0.321812,-0.977267,0.284238,4
+BNBUSDT,signed volume,from 2023-12,log_llr_20ms_1s,-1.91027,0.719055,-3.31962,-0.500922,4
+SOLUSDT,return,before 2023-12,log_llr_20ms_1s,0.185376,0.228771,-0.263016,0.633768,6
+SOLUSDT,signed volume,before 2023-12,log_llr_20ms_1s,-0.0486392,0.58598,-1.19716,1.09988,6
+SOLUSDT,return,from 2023-12,log_llr_20ms_1s,0.589522,0.158976,0.277929,0.901115,4
+SOLUSDT,signed volume,from 2023-12,log_llr_20ms_1s,-2.12625,0.396418,-2.90323,-1.34927,4
+XRPUSDT,return,before 2023-12,log_llr_20ms_1s,0.614972,0.212785,0.197912,1.03203,6
+XRPUSDT,signed volume,before 2023-12,log_llr_20ms_1s,-0.530662,0.58155,-1.6705,0.609175,6
+XRPUSDT,return,from 2023-12,log_llr_20ms_1s,-0.0381513,0.11802,-0.26947,0.193168,4
+XRPUSDT,signed volume,from 2023-12,log_llr_20ms_1s,-2.43881,0.553324,-3.52333,-1.3543,4
+DOGEUSDT,return,before 2023-12,log_llr_20ms_1s,0.438282,0.517395,-0.575812,1.45238,6
+DOGEUSDT,signed volume,before 2023-12,log_llr_20ms_1s,0.550069,0.530648,-0.490001,1.59014,6
+DOGEUSDT,return,from 2023-12,log_llr_20ms_1s,0.628726,0.0848267,0.462465,0.794986,4
+DOGEUSDT,signed volume,from 2023-12,log_llr_20ms_1s,-1.01658,0.699701,-2.38799,0.354837,4
+ADAUSDT,return,before 2023-12,log_llr_20ms_1s,0.277138,0.161581,-0.0395599,0.593837,6
+ADAUSDT,signed volume,before 2023-12,log_llr_20ms_1s,-0.849383,0.312151,-1.4612,-0.237567,6
+ADAUSDT,return,from 2023-12,log_llr_20ms_1s,0.300655,0.150807,0.00507282,0.596238,4
+ADAUSDT,signed volume,from 2023-12,log_llr_20ms_1s,-2.59082,1.13838,-4.82204,-0.3596,4
+LTCUSDT,return,before 2023-12,log_llr_20ms_1s,0.451961,0.193867,0.071981,0.83194,6
+LTCUSDT,signed volume,before 2023-12,log_llr_20ms_1s,-0.129981,0.331458,-0.779639,0.519676,6
+LTCUSDT,return,from 2023-12,log_llr_20ms_1s,0.794262,0.165194,0.470482,1.11804,4
+LTCUSDT,signed volume,from 2023-12,log_llr_20ms_1s,-0.102051,0.206002,-0.505815,0.301713,4
+LINKUSDT,return,before 2023-12,log_llr_20ms_1s,0.543361,0.169824,0.210507,0.876216,6
+LINKUSDT,signed volume,before 2023-12,log_llr_20ms_1s,0.526409,0.368056,-0.194981,1.2478,6
+LINKUSDT,return,from 2023-12,log_llr_20ms_1s,0.812614,0.117959,0.581414,1.04381,4
+LINKUSDT,signed volume,from 2023-12,log_llr_20ms_1s,-2.0029,0.677048,-3.32992,-0.675886,4
