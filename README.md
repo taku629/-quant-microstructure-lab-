@@ -10,10 +10,10 @@ predictability, latency, and transaction costs (simulated, never live).
   features, purged chronological splits, non-overlapping evaluation.
 * Every published number is produced by the code in this repo; see
   [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md)
-  [phase 3](docs/results-phase3.md) and [phase 4](docs/results-phase4.md), including the hypotheses that
-  were **not** supported.
+  [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md) and [phase 5](docs/results-phase5.md),
+  including the hypotheses that were **not** supported.
 
-**Status: Phase 4 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 5 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -22,6 +22,9 @@ simulator (fill rates, markouts, queue position, OBI conditioning, latency).
 Phase 4: a cross-section of nine USD-M perpetuals by relative tick size
 (predictability, queues, maker markouts), imbalance vs queue length in fill
 quality, and the trade-id gaps of the Binance archives.
+Phase 5: queue priority from top-of-book data. Orders that react to new and
+revealed touch levels are compared with random-time orders, across latencies
+of 1–50 ms.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -90,6 +93,18 @@ BTCUSDT bookTicker/trades files were already downloaded; download time depends
 on bandwidth); ≈ 3.5 min when the cache exists. Outputs go to `reports/phase4/`; re-running from
 the cache reproduces the CSV files byte for byte.
 
+### Phase 5
+
+```bash
+python scripts/run_phase5.py            # uses the Phase 4 raw files; builds a ~3.4 GB simulation cache
+```
+
+No new downloads: the same 9 symbols × 10 days of `bookTicker` and `trades` as
+Phase 4. Measured in our container: ≈ 39 min for the first run, ≈ 1.3 min when
+the cache exists. Peak RAM 8.3 GB, measured on the heaviest symbol-day (SOLUSDT
+2023-11-01, 4.1 M orders × 9 runs). Outputs go to `reports/phase5/`; re-running from the
+cache reproduces the CSV files byte for byte.
+
 ## Layout
 
 ```
@@ -113,10 +128,12 @@ src/qml/
   lobsim.py     queue-position-aware L1 passive-order simulator (numba) and markouts
   ticks.py      tick-size inference from quoted prices
   xsection.py   exact permutation Spearman, markout regressions (Phase 4)
+  levels.py     new / revealed touch-level events (Phase 5)
 scripts/run_phase1.py   Phase 1 pipeline
 scripts/run_phase2.py   Phase 2 pipeline
 scripts/run_phase3.py   Phase 3 pipeline (10-day panel, walk-forward, passive-fill study)
 scripts/run_phase4.py   Phase 4 pipeline (9-symbol cross-section, markout regressions, trade-id gaps)
+scripts/run_phase5.py   Phase 5 pipeline (new / revealed levels vs random orders, latency race)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -192,6 +209,26 @@ Two of the five pre-registered hypotheses failed outright (both reversed) and th
   gaps carry no visible volume. Using `aggTrades` changes nothing material.
 
 Details: [docs/results-phase4.md](docs/results-phase4.md).
+
+## Phase 5 headline (queue priority from top of book, same panel)
+
+Two of four pre-registered hypotheses held; one failed and one was reversed.
+
+* Orders sent when a **new price level** appears at the touch beat random-time
+  orders on every contract: +0.08 (BTC) to +0.57 bps (ADA) at 1 s. On BTC and ETH
+  orders that join a **revealed** (older) level do just as well, so there the
+  gain comes from posting just after a touch move, not from the new level.
+* They still lose money: −0.55 to −0.76 bps at 1 s on every large-tick contract,
+  where we had predicted a profit. Fills that capture the half spread while the
+  level stands are followed by a larger adverse move within a second.
+* A participant who reacts to the public feed is far from first: at 1 ms it
+  already joins behind a queue 2–9× the size that created the level, and on BTC
+  44% of new levels are no longer the touch when it arrives. Latency costs
+  new-level orders 0.13–0.36 bps from 1 to 50 ms, about ten times as much as
+  random orders.
+* Revealed-level orders do **better** than random orders, not worse (reversed).
+
+Details: [docs/results-phase5.md](docs/results-phase5.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence

@@ -1,0 +1,55 @@
+symbol,strategy,queue_model,break_even_fee_bps,lo,hi,n_days,rel_tick_bps
+BTCUSDT,random,pessimistic,-0.675282,-0.715693,-0.634872,10,0.0297659
+BTCUSDT,revealed level,pessimistic,-0.545179,-0.578961,-0.511396,10,0.0297659
+BTCUSDT,new level,pessimistic,-0.586355,-0.648611,-0.5241,10,0.0297659
+BTCUSDT,random,proportional,-0.591852,-0.635948,-0.547757,10,0.0297659
+BTCUSDT,revealed level,proportional,-0.517465,-0.548674,-0.486256,10,0.0297659
+BTCUSDT,new level,proportional,-0.508637,-0.560852,-0.456423,10,0.0297659
+ETHUSDT,random,pessimistic,-0.751299,-0.794211,-0.708387,10,0.0499871
+ETHUSDT,new level,pessimistic,-0.646759,-0.697082,-0.596437,10,0.0499871
+ETHUSDT,revealed level,pessimistic,-0.607604,-0.645633,-0.569574,10,0.0499871
+ETHUSDT,random,proportional,-0.694704,-0.734555,-0.654854,10,0.0499871
+ETHUSDT,new level,proportional,-0.583994,-0.627239,-0.540749,10,0.0499871
+ETHUSDT,revealed level,proportional,-0.584906,-0.620355,-0.549458,10,0.0499871
+BNBUSDT,random,pessimistic,-0.80177,-0.863921,-0.73962,10,0.385928
+BNBUSDT,new level,pessimistic,-0.559077,-0.63545,-0.482705,10,0.385928
+BNBUSDT,revealed level,pessimistic,-0.670523,-0.713815,-0.627232,10,0.385928
+BNBUSDT,random,proportional,-0.779665,-0.843421,-0.71591,10,0.385928
+BNBUSDT,new level,proportional,-0.519834,-0.596937,-0.442732,10,0.385928
+BNBUSDT,revealed level,proportional,-0.649112,-0.690829,-0.607394,10,0.385928
+SOLUSDT,random,pessimistic,-0.88174,-0.960954,-0.802526,10,0.308805
+SOLUSDT,revealed level,pessimistic,-0.778589,-0.868402,-0.688776,10,0.308805
+SOLUSDT,new level,pessimistic,-0.628569,-0.702329,-0.554809,10,0.308805
+SOLUSDT,random,proportional,-0.854463,-0.931474,-0.777452,10,0.308805
+SOLUSDT,revealed level,proportional,-0.756336,-0.841885,-0.670787,10,0.308805
+SOLUSDT,new level,proportional,-0.593316,-0.658987,-0.527645,10,0.308805
+XRPUSDT,random,pessimistic,-1.07111,-1.13865,-1.00357,10,1.80712
+XRPUSDT,revealed level,pessimistic,-0.949063,-1.05596,-0.84217,10,1.80712
+XRPUSDT,new level,pessimistic,-0.783629,-0.842187,-0.72507,10,1.80712
+XRPUSDT,random,proportional,-0.987131,-1.08684,-0.887427,10,1.80712
+XRPUSDT,revealed level,proportional,-0.825654,-0.951862,-0.699446,10,1.80712
+XRPUSDT,new level,proportional,-0.614663,-0.706539,-0.522788,10,1.80712
+DOGEUSDT,random,pessimistic,-1.03356,-1.11346,-0.953671,10,1.3163
+DOGEUSDT,new level,pessimistic,-0.71937,-0.803148,-0.635592,10,1.3163
+DOGEUSDT,revealed level,pessimistic,-0.868596,-0.976092,-0.7611,10,1.3163
+DOGEUSDT,random,proportional,-1.002,-1.08188,-0.922107,10,1.3163
+DOGEUSDT,new level,proportional,-0.638342,-0.726644,-0.55004,10,1.3163
+DOGEUSDT,revealed level,proportional,-0.812316,-0.917887,-0.706745,10,1.3163
+ADAUSDT,random,pessimistic,-1.38145,-1.53811,-1.22479,10,2.84395
+ADAUSDT,new level,pessimistic,-0.932448,-1.03639,-0.828503,10,2.84395
+ADAUSDT,revealed level,pessimistic,-1.30343,-1.5768,-1.03006,10,2.84395
+ADAUSDT,random,proportional,-1.33142,-1.48305,-1.17979,10,2.84395
+ADAUSDT,new level,proportional,-0.761261,-0.86932,-0.653202,10,2.84395
+ADAUSDT,revealed level,proportional,-1.1654,-1.43205,-0.898746,10,2.84395
+LTCUSDT,random,pessimistic,-1.07182,-1.13563,-1.00802,10,1.30948
+LTCUSDT,new level,pessimistic,-0.762672,-0.868024,-0.65732,10,1.30948
+LTCUSDT,revealed level,pessimistic,-0.949272,-1.0204,-0.878149,10,1.30948
+LTCUSDT,random,proportional,-1.03957,-1.10529,-0.973852,10,1.30948
+LTCUSDT,new level,proportional,-0.680245,-0.793156,-0.567334,10,1.30948
+LTCUSDT,revealed level,proportional,-0.888811,-0.961508,-0.816114,10,1.30948
+LINKUSDT,random,pessimistic,-1.02566,-1.10293,-0.948387,10,1.07654
+LINKUSDT,revealed level,pessimistic,-0.900009,-1.02536,-0.774656,10,1.07654
+LINKUSDT,new level,pessimistic,-0.6224,-0.704352,-0.540448,10,1.07654
+LINKUSDT,random,proportional,-0.990656,-1.06715,-0.914161,10,1.07654
+LINKUSDT,revealed level,proportional,-0.849759,-0.96358,-0.735939,10,1.07654
+LINKUSDT,new level,proportional,-0.554639,-0.633286,-0.475992,10,1.07654

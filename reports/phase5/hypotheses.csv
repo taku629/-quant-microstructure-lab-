@@ -1,0 +1,5 @@
+hypothesis,criterion,n_symbols_meeting,n_required,supported
+H22,"new − random 1 s markout CI > 0 on every symbol, both models",18,18,True
+H23,new-level 1 s markout CI > 0 for rel tick >= 1.0 bp,0,5,False
+H24,new-level decline CI < 0 on all symbols and DiD CI < 0 on >= 7,"9 (decline), 9 (DiD)","9, 7",True
+H25,"revealed − random 1 s markout CI < 0 on every symbol, proportional",0,9,False

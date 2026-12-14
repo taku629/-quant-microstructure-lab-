@@ -100,5 +100,31 @@ Open items found during Phase 4
 44. **data: trade ids missing from both archives** — ask Binance or compare with a
     live websocket capture whether these ids are executions — `data`
 
-Phase 5+ (do **not** start without approval): inventory-aware market making,
+Phase 5 (implemented; plan and issue list in [phase5-plan.md](phase5-plan.md),
+results in [results-phase5.md](results-phase5.md))
+
+45. `qml.levels`: new / revealed touch-level events with unit tests — **done** (P5-1).
+46. Phase 5 runner: 3 strategies × 4 latencies × 2 queue models × 9 symbols × 10 days;
+    random orders reproduce Phase 4 — **done** (P5-2).
+47. Paired comparisons, latency difference-in-differences, break-even fees — **done** (P5-3).
+48. Results write-up and figures — **done** (P5-4).
+
+Item 42 (queue priority) is answered as far as L1 allows. The value of reacting
+to a new level from the public feed was measured; the value of *creating* it
+was not.
+
+Open items found during Phase 5
+
+49. **research: priority vs move direction** — new- and revealed-level orders
+    differ in queue position *and* in the direction of the preceding touch move.
+    Holding the move fixed (join the new level vs the level just behind it)
+    needs depth beyond L1 — `research`, `data`
+50. **research: rest-time selection** — random orders' 1 s markouts improve with a
+    10 s rest, so fills 1–10 s after arrival are less adversely selected; not
+    analysed — `research`
+51. **research: flicker** — 40–44% of new BTC/ETH levels are no longer the touch
+    after ~6 ms on the exchange clock; whether these are real orders cannot be
+    told from L1 — `research`, `data`
+
+Phase 6+ (do **not** start without approval): inventory-aware market making,
 deep models, cross-venue / spot–perpetual lead-lag, multi-level depth.

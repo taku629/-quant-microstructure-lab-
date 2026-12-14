@@ -38,9 +38,9 @@ plt.rcParams.update(
 )
 
 
-def _save(fig, path: Path, source_note: str):
+def _save(fig, path: Path, source_note: str, top: float = 1.0):
     fig.text(0.01, 0.005, source_note, fontsize=6.5, color=TEXT2, ha="left", va="bottom")
-    fig.tight_layout(rect=(0, 0.03 * (1 + source_note.count("\n")), 1, 1))
+    fig.tight_layout(rect=(0, 0.03 * (1 + source_note.count("\n")), 1, top))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path)
     plt.close(fig)
@@ -377,3 +377,96 @@ def plot_regression_coefs(rs: pd.DataFrame, symbols: list[str], path: Path, note
         ax.set_title(title)
     axes[0].legend(loc="lower right")
     _save(fig, path, note)
+
+
+STRATEGY_COLORS = {"random": SERIES[0], "new level": SERIES[1], "revealed level": SERIES[2]}
+
+
+def _cell(cells: pd.DataFrame, **kw) -> pd.DataFrame:
+    m = np.ones(len(cells), bool)
+    for k, v in kw.items():
+        m &= (cells[k] == v).to_numpy()
+    return cells[m]
+
+
+def plot_strategy_dots(cells: pd.DataFrame, order: list[str], value: str, path: Path, ylabel: str, note: str,
+                       latency_ms: int = 5, rest_ms: int = 1000, zero_line: bool = True):
+    """Per symbol (x, ordered by relative tick) and strategy: mean ± 1.96 s.e. across days; one panel per queue model."""
+    models = list(dict.fromkeys(cells["queue_model"]))
+    fig, axes = plt.subplots(1, len(models), figsize=(6 * len(models), 3.8), sharey=True)
+    xs = np.arange(len(order))
+    for ax, qm in zip(np.atleast_1d(axes), models):
+        for k, (strat, col) in enumerate(STRATEGY_COLORS.items()):
+            d = _cell(cells, strategy=strat, queue_model=qm, latency_ms=latency_ms, rest_ms=rest_ms,
+                      value=value).set_index("symbol").reindex(order)
+            ax.errorbar(xs + (k - 1) * 0.22, d["mean"], yerr=[d["mean"] - d["lo"], d["hi"] - d["mean"]], fmt="o",
+                        ms=4.5, color=col, elinewidth=1, capsize=0, label=strat)
+        if zero_line:
+            ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xticks(xs, [_short(s) for s in order])
+        ax.set_xlabel("symbol (ordered by relative tick size)")
+        ax.set_title(f"{qm} queue model")
+    np.atleast_1d(axes)[0].set_ylabel(ylabel)
+    np.atleast_1d(axes)[0].legend(loc="best")
+    _save(fig, path, note)
+
+
+def _figure_legend(fig, ax):
+    """One legend above all panels, so it never covers data in a small-multiples grid."""
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=len(labels), bbox_to_anchor=(0.5, 1.0), fontsize=8.5)
+
+
+def plot_latency_small_multiples(cells: pd.DataFrame, order: list[str], path: Path, note: str,
+                                 model: str = "proportional", value: str = "markout_1000ms"):
+    """One panel per symbol: mean 1 s markout vs latency, per strategy."""
+    n = len(order)
+    ncol = 3
+    nrow = int(np.ceil(n / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(11, 2.6 * nrow), squeeze=False)
+    for ax, sym in zip(axes.ravel(), order):
+        for strat, col in STRATEGY_COLORS.items():
+            d = _cell(cells, symbol=sym, strategy=strat, queue_model=model, rest_ms=1000,
+                      value=value).sort_values("latency_ms")
+            ax.errorbar(d["latency_ms"], d["mean"], yerr=1.96 * d["se"], marker="o", ms=3.5, color=col, lw=1.5,
+                        elinewidth=1, capsize=0, label=strat)
+        ax.set_xscale("log")
+        lats = sorted(cells["latency_ms"].unique())
+        ax.set_xticks(lats, [str(int(v)) for v in lats])
+        ax.minorticks_off()
+        ax.set_title(_short(sym), fontsize=9.5)
+    for ax in axes.ravel()[n:]:
+        ax.set_visible(False)
+    for ax in axes[-1]:
+        ax.set_xlabel("latency L (ms), log")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("markout τ = 1 s (bps)")
+    _figure_legend(fig, axes[0, 0])
+    _save(fig, path, note, top=0.965)
+
+
+def plot_markout_curves_by_strategy(cells: pd.DataFrame, order: list[str], path: Path, note: str,
+                                    model: str = "proportional", latency_ms: int = 5):
+    """One panel per symbol: mean markout vs horizon τ, per strategy."""
+    n = len(order)
+    ncol = 3
+    nrow = int(np.ceil(n / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(11, 2.6 * nrow), squeeze=False)
+    for ax, sym in zip(axes.ravel(), order):
+        for strat, col in STRATEGY_COLORS.items():
+            d = _cell(cells, symbol=sym, strategy=strat, queue_model=model, rest_ms=1000, latency_ms=latency_ms)
+            d = d[d["value"].str.startswith("markout_")].assign(
+                tau=lambda x: x["value"].str.extract(r"(\d+)")[0].astype(int)).sort_values("tau")
+            ax.plot(d["tau"], d["mean"], marker="o", ms=3, color=col, lw=1.5, label=strat)
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xscale("symlog", linthresh=100)
+        ax.set_xlim(0, 40000)
+        ax.set_title(_short(sym), fontsize=9.5)
+    for ax in axes.ravel()[n:]:
+        ax.set_visible(False)
+    for ax in axes[-1]:
+        ax.set_xlabel("τ after fill (ms), symlog")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("markout (bps)")
+    _figure_legend(fig, axes[0, 0])
+    _save(fig, path, note, top=0.965)

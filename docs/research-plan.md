@@ -101,5 +101,8 @@ pipeline; it is **not** enough for general conclusions.
   Cross-section of nine USD-M perpetuals by relative tick size, imbalance vs
   queue length in fill quality, trade-id gaps across the trades and aggTrades
   archives.
+* **Phase 5 (done, see [phase5-plan.md](phase5-plan.md), [results-phase5.md](results-phase5.md)).**
+  Queue priority from top-of-book data: orders reacting to new and revealed
+  touch levels vs random-time orders, latencies 1–50 ms, on the Phase 4 panel.
 * **Later phases (not started; need approval).** Inventory-aware market making,
   depth beyond L1, deep models, cross-venue analysis. No live trading, ever.

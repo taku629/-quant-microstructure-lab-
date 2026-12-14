@@ -1,0 +1,55 @@
+symbol,value,mean,se,lo,hi,n_days,comparison,queue_model
+BTCUSDT,diff,-0.134529,0.0228652,-0.179344,-0.0897129,10,decline new level,proportional
+ETHUSDT,diff,-0.125646,0.0129013,-0.150932,-0.100359,10,decline new level,proportional
+BNBUSDT,diff,-0.13937,0.0198894,-0.178354,-0.100387,10,decline new level,proportional
+SOLUSDT,diff,-0.13321,0.0208516,-0.174079,-0.0923404,10,decline new level,proportional
+XRPUSDT,diff,-0.233078,0.0704488,-0.371158,-0.0949985,10,decline new level,proportional
+DOGEUSDT,diff,-0.211886,0.0285405,-0.267825,-0.155947,10,decline new level,proportional
+ADAUSDT,diff,-0.355152,0.0732507,-0.498723,-0.21158,10,decline new level,proportional
+LTCUSDT,diff,-0.226374,0.0272814,-0.279845,-0.172902,10,decline new level,proportional
+LINKUSDT,diff,-0.14675,0.0404772,-0.226085,-0.0674142,10,decline new level,proportional
+BTCUSDT,diff,-0.0106141,0.00243088,-0.0153786,-0.00584959,10,decline random,proportional
+ETHUSDT,diff,-0.0114937,0.0025949,-0.0165797,-0.00640764,10,decline random,proportional
+BNBUSDT,diff,-0.00898397,0.0016093,-0.0121382,-0.00582974,10,decline random,proportional
+SOLUSDT,diff,-0.0335471,0.0075559,-0.0483567,-0.0187376,10,decline random,proportional
+XRPUSDT,diff,-0.00561228,0.00202731,-0.00958581,-0.00163874,10,decline random,proportional
+DOGEUSDT,diff,-0.0118815,0.00637476,-0.0243761,0.000612997,10,decline random,proportional
+ADAUSDT,diff,-0.00795843,0.0010408,-0.00999841,-0.00591845,10,decline random,proportional
+LTCUSDT,diff,-0.0113157,0.00489092,-0.0209019,-0.00172951,10,decline random,proportional
+LINKUSDT,diff,-0.0147404,0.00365178,-0.0218979,-0.00758292,10,decline random,proportional
+BTCUSDT,diff,-0.123914,0.0224024,-0.167823,-0.0800058,10,difference in differences,proportional
+ETHUSDT,diff,-0.114152,0.0129713,-0.139576,-0.0887285,10,difference in differences,proportional
+BNBUSDT,diff,-0.130386,0.0196997,-0.168998,-0.0917751,10,difference in differences,proportional
+SOLUSDT,diff,-0.0996624,0.0247473,-0.148167,-0.0511578,10,difference in differences,proportional
+XRPUSDT,diff,-0.227466,0.0710563,-0.366736,-0.0881955,10,difference in differences,proportional
+DOGEUSDT,diff,-0.200004,0.0308751,-0.26052,-0.139489,10,difference in differences,proportional
+ADAUSDT,diff,-0.347193,0.0730765,-0.490423,-0.203963,10,difference in differences,proportional
+LTCUSDT,diff,-0.215058,0.0253966,-0.264835,-0.165281,10,difference in differences,proportional
+LINKUSDT,diff,-0.132009,0.0408423,-0.21206,-0.0519584,10,difference in differences,proportional
+BTCUSDT,diff,-0.150563,0.0244861,-0.198556,-0.102571,10,decline new level,pessimistic
+ETHUSDT,diff,-0.127475,0.0147885,-0.156461,-0.09849,10,decline new level,pessimistic
+BNBUSDT,diff,-0.132611,0.0190416,-0.169932,-0.0952893,10,decline new level,pessimistic
+SOLUSDT,diff,-0.127866,0.0191238,-0.165349,-0.0903833,10,decline new level,pessimistic
+XRPUSDT,diff,-0.121264,0.0518204,-0.222832,-0.0196958,10,decline new level,pessimistic
+DOGEUSDT,diff,-0.167394,0.0298831,-0.225965,-0.108823,10,decline new level,pessimistic
+ADAUSDT,diff,-0.257581,0.0602867,-0.375743,-0.139419,10,decline new level,pessimistic
+LTCUSDT,diff,-0.179863,0.0282466,-0.235226,-0.124499,10,decline new level,pessimistic
+LINKUSDT,diff,-0.109128,0.032734,-0.173286,-0.044969,10,decline new level,pessimistic
+BTCUSDT,diff,-0.0168973,0.00250975,-0.0218164,-0.0119782,10,decline random,pessimistic
+ETHUSDT,diff,-0.0148423,0.0022294,-0.0192119,-0.0104726,10,decline random,pessimistic
+BNBUSDT,diff,-0.00937575,0.00166634,-0.0126418,-0.00610972,10,decline random,pessimistic
+SOLUSDT,diff,-0.0354328,0.00831751,-0.0517351,-0.0191305,10,decline random,pessimistic
+XRPUSDT,diff,-0.00790356,0.00214439,-0.0121066,-0.00370055,10,decline random,pessimistic
+DOGEUSDT,diff,-0.0120216,0.00623596,-0.0242441,0.000200901,10,decline random,pessimistic
+ADAUSDT,diff,-0.00710534,0.00167163,-0.0103817,-0.00382896,10,decline random,pessimistic
+LTCUSDT,diff,-0.0115473,0.00524948,-0.0218363,-0.00125833,10,decline random,pessimistic
+LINKUSDT,diff,-0.0154675,0.00344696,-0.0222236,-0.0087115,10,decline random,pessimistic
+BTCUSDT,diff,-0.133666,0.0246327,-0.181946,-0.085386,10,difference in differences,pessimistic
+ETHUSDT,diff,-0.112633,0.0145095,-0.141072,-0.0841947,10,difference in differences,pessimistic
+BNBUSDT,diff,-0.123235,0.0186101,-0.159711,-0.0867594,10,difference in differences,pessimistic
+SOLUSDT,diff,-0.0924331,0.0230244,-0.137561,-0.0473054,10,difference in differences,pessimistic
+XRPUSDT,diff,-0.11336,0.0528111,-0.21687,-0.00985038,10,difference in differences,pessimistic
+DOGEUSDT,diff,-0.155372,0.0313546,-0.216827,-0.0939173,10,difference in differences,pessimistic
+ADAUSDT,diff,-0.250476,0.0593842,-0.366869,-0.134083,10,difference in differences,pessimistic
+LTCUSDT,diff,-0.168315,0.0259805,-0.219237,-0.117394,10,difference in differences,pessimistic
+LINKUSDT,diff,-0.0936601,0.0331295,-0.158594,-0.0287263,10,difference in differences,pessimistic
