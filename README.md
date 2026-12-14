@@ -11,10 +11,10 @@ predictability, latency, and transaction costs (simulated, never live).
 * Every published number is produced by the code in this repo; see
   [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md),
   [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md), [phase 5](docs/results-phase5.md),
-  [phase 6](docs/results-phase6.md) and [phase 7](docs/results-phase7.md),
+  [phase 6](docs/results-phase6.md), [phase 7](docs/results-phase7.md) and [phase 8](docs/results-phase8.md),
   including the hypotheses that were **not** supported.
 
-**Status: Phase 7 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 8 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -34,6 +34,10 @@ Phase 7: a simulated two-sided quoter at the touch, with an inventory limit,
 order and cancel latency and delayed own-fill feedback. Where its loss comes
 from, and whether withdrawing the quote that the 100 ms forecast says will be
 picked off reduces it.
+Phase 8: neural networks on the recent history of the book (an MLP and a causal
+temporal CNN, in JAX on CPU) against ridge regression and gradient-boosted
+trees on hand-built features, and whether a more accurate forecast changes the
+Phase 7 result.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -140,6 +144,26 @@ symbol-day), ≈ 5 s when the per-day caches (≈ 630 MB in
 `data/processed/phase7/`) exist. Peak RAM 8.5 GB. Outputs go to
 `reports/phase7/`; re-running reproduces the CSV files byte for byte.
 
+### Phase 8
+
+```bash
+pip install -e ".[deep]"                               # JAX and optax (CPU)
+python scripts/run_phase8.py --stage fit --jobs 4      # all models, 72 symbol-days
+python scripts/run_phase8.py --stage econ              # Phase 7 quoter with each forecast
+python scripts/run_phase8.py --stage report            # checks, tables, hypotheses, figures
+python scripts/run_phase8.py --stage repro             # optional: refit two symbol-days, compare bit for bit
+```
+
+No new downloads; uses the Phase 4 raw files and grid cache. Every process runs
+single-threaded, so results do not depend on the number of cores; `--jobs`
+runs symbol-days in parallel processes. Measured in our container (4 cores):
+the fit stage takes ≈ 5.7 min per symbol-day (≈ 2 h with `--jobs 4`, 2–3 GB RAM
+per process); the quoting stage 40–110 s per BTC symbol-day with up to 8.1 GB
+RAM (BTCUSDT 2024-03-01: run it alone); the report ≈ 3 min. Caches: ≈ 200 MB in
+`data/processed/phase8/`. Outputs go to `reports/phase8/`; re-running the
+report reproduces the CSV files byte for byte, and the `repro` stage
+reproduces the cached predictions bit for bit.
+
 ## Layout
 
 ```
@@ -167,6 +191,7 @@ src/qml/
   leadlag.py    binned previous-tick returns, cross-correlation, lead-lag ratio (Phase 6)
   spot.py       spot-trade features with an availability delay (Phase 6)
   mm.py         two-sided quoting engine with latency, inventory limit and PnL decomposition (Phase 7)
+  deep.py       causal book-history windows, window ridge, MLP and temporal CNN in JAX (Phase 8)
 scripts/run_phase1.py   Phase 1 pipeline
 scripts/run_phase2.py   Phase 2 pipeline
 scripts/run_phase3.py   Phase 3 pipeline (10-day panel, walk-forward, passive-fill study)
@@ -174,6 +199,7 @@ scripts/run_phase4.py   Phase 4 pipeline (9-symbol cross-section, markout regres
 scripts/run_phase5.py   Phase 5 pipeline (new / revealed levels vs random orders, latency race)
 scripts/run_phase6.py   Phase 6 pipeline (spot vs perpetual: lead-lag, spot features, maker filter)
 scripts/run_phase7.py   Phase 7 pipeline (two-sided quoting: PnL decomposition, forecast filter, latency)
+scripts/run_phase8.py   Phase 8 pipeline (neural networks vs ridge and trees, forecast filter by model)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -315,6 +341,30 @@ that would have helped.
   limit.
 
 Details: [docs/results-phase7.md](docs/results-phase7.md).
+
+## Phase 8 headline (neural networks vs trees, 100 ms horizon)
+
+Five of six pre-registered hypotheses held. The one that failed was the one
+saying a linear model gains from seeing the history.
+
+* Gradient-boosted trees on 8 hand-built features beat ridge on all nine
+  contracts, by 1.0–2.9 percentage points of out-of-sample R² (1.5–3.0 times
+  ridge's R²).
+* A small causal CNN on the last 3.2 s of the book (32 steps of 100 ms,
+  three seeds averaged) beats ridge on 7 of 9 contracts. It beats the trees on
+  none and is significantly worse on 7. An MLP on the same inputs beats ridge on
+  1 of 9. Ridge on the same 258 history inputs beats ridge on the 8 summary
+  features on none, with the pre-registered penalty grid or a wider one.
+* All gains fade with the horizon: at 5 s the trees beat ridge on 1 of 9
+  contracts and no other model beats it on any.
+* A more accurate forecast does not rescue Phase 7's quote filter. With the
+  CNN, the trees or ridge, withdrawing the quote predicted to be picked off
+  improves PnL per fill on no contract and is significantly worse on 4–6 of 9.
+* Single network seeds are noisy: at 100 ms a single MLP seed has negative test
+  R² on 32% of symbol-days. The three-seed average beats the best single seed on
+  82–99% of them.
+
+Details: [docs/results-phase8.md](docs/results-phase8.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence

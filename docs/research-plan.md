@@ -114,5 +114,10 @@ pipeline; it is **not** enough for general conclusions.
   into spread, adverse selection within 1 s and holding. It is tested with and
   without a filter that withdraws the quote the 100 ms forecast says will be
   picked off.
-* **Later phases (not started; need approval).** Depth beyond L1, deep models,
-  other venues. No live trading, ever.
+* **Phase 8 (done, see [phase8-plan.md](phase8-plan.md), [results-phase8.md](results-phase8.md)).**
+  Neural networks on the recent history of the book (MLP and causal temporal
+  CNN, JAX on CPU) against ridge regression and gradient-boosted trees on
+  hand-built features, at 100 ms to 5 s, and the Phase 7 quote filter driven by
+  each model's forecast.
+* **Later phases (not started; need approval).** Depth beyond L1, other
+  venues, larger models. No live trading, ever.

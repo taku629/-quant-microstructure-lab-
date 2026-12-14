@@ -190,5 +190,38 @@ Open items found during Phase 7
     0.24–0.65 bps per fill; grid resolution vs latency not separated —
     `research`
 
-Phase 8+ (do **not** start without approval): deep models, other venues,
-multi-level depth.
+Phase 8 (implemented; plan and issue list in [phase8-plan.md](phase8-plan.md),
+results in [results-phase8.md](results-phase8.md))
+
+73. `qml.deep`: causal window construction across days, MLP and temporal CNN in
+    JAX, early stopping, chunked ridge on the window, with unit tests
+    (causality, day boundaries, determinism, equivalence with
+    `qml.models.fit_ridge`) — **done** (P8-1).
+74. Walk-forward runner for ridge full (with the Phase 4 reproduction check),
+    ridge window, GBM full, MLP and CNN, with prediction digests — **done**
+    (P8-2).
+75. Economic link: Phase 7 quoter with each model's forecast — **done** (P8-3).
+76. Hypothesis tests, figures, bit-for-bit reproducibility check on two
+    symbol-days — **done** (P8-4).
+77. Results write-up — **done** (P8-5).
+
+Open items found during Phase 8
+
+78. **research: why the CNN loses to trees** — the trees on 8 summary features
+    beat a CNN on 3.2 s of history at 100 ms. Trees on the window, the CNN with
+    the summary features as extra inputs, and more training days are untested —
+    `research`, `models`
+79. **research: window models on ADAUSDT 2023-12-01** — every window model has
+    its worst ADA day there (window ridge R² −17% to −31%); near-constant
+    inputs (spread in ticks) and a 30% price move are candidates, not tested —
+    `research`, `features`
+80. **models: robust scaling of window inputs** — standardisation with ±10 s.d.
+    clipping turns rare one-tick spread changes into large inputs; rank or
+    categorical encodings are untested — `models`
+81. **research: forecast accuracy vs filter value** — the most accurate
+    forecaster (trees) gives no better quote filter than ridge. Which property
+    of a forecast matters for the filter (calibration in the tails, timing,
+    side) is not measured — `research`, `sim`
+
+Phase 9+ (do **not** start without approval): multi-level depth (Tardis.dev
+free files, once the anonymous quota allows), other venues, larger models.

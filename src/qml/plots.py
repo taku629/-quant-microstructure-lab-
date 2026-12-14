@@ -584,9 +584,10 @@ def plot_ccf_1ms_by_period(ccf: pd.DataFrame, order: list[str], path: Path, note
 
 
 def plot_dot_groups(cells: pd.DataFrame, order: list[str], groups: list[tuple[str, str]], path: Path, ylabel: str,
-                    note: str, panel_title: str = "{} queue model"):
+                    note: str, panel_title: str = "{} queue model", colors: list[str] | None = None):
     """Per symbol (x, ordered by relative tick) and group: mean ± 1.96 s.e.; one panel per queue model.
-    ``cells``: symbol, queue_model, group, mean, lo, hi."""
+    ``cells``: symbol, queue_model, group, mean, lo, hi. ``colors``: one per group (default: series order)."""
+    colors = colors or SERIES
     qms = list(dict.fromkeys(cells["queue_model"]))
     fig, axes = plt.subplots(1, len(qms), figsize=(6 * len(qms), 3.9), sharey=True)
     xs = np.arange(len(order))
@@ -595,7 +596,7 @@ def plot_dot_groups(cells: pd.DataFrame, order: list[str], groups: list[tuple[st
         for k, (g, label) in enumerate(groups):
             d = cells[(cells.queue_model == qm) & (cells.group == g)].set_index("symbol").reindex(order)
             ax.errorbar(xs + (k - (len(groups) - 1) / 2) * w, d["mean"], yerr=[d["mean"] - d["lo"], d["hi"] - d["mean"]],
-                        fmt="o", ms=4.5, color=SERIES[k], elinewidth=1, capsize=0, label=label)
+                        fmt="o", ms=4.5, color=colors[k], elinewidth=1, capsize=0, label=label)
         ax.axhline(0, color=TEXT2, lw=0.8)
         ax.set_xticks(xs, [_short(s) for s in order])
         ax.set_xlabel("symbol (ordered by relative tick size)")
@@ -606,15 +607,17 @@ def plot_dot_groups(cells: pd.DataFrame, order: list[str], groups: list[tuple[st
 
 
 def plot_latency_lines(cells: pd.DataFrame, order: list[str], groups: list[tuple[str, str]], path: Path, ylabel: str,
-                       note: str, zero_line: bool = True, xlabel: str = "latency L (ms), log"):
+                       note: str, zero_line: bool = True, xlabel: str = "latency L (ms), log",
+                       colors: list[str] | None = None):
     """One panel per symbol: mean ± 1.96 s.e. vs latency (log), one line per group.
-    ``cells``: symbol, group, latency_ms, mean, se."""
+    ``cells``: symbol, group, latency_ms, mean, se. ``colors``: one per group (default: series order)."""
+    colors = colors or SERIES
     fig, axes = _grid3(len(order))
     lats = sorted(cells["latency_ms"].unique())
     for ax, sym in zip(axes.ravel(), order):
         for k, (g, label) in enumerate(groups):
             d = cells[(cells.symbol == sym) & (cells.group == g)].sort_values("latency_ms")
-            ax.errorbar(d["latency_ms"], d["mean"], yerr=1.96 * d["se"], marker="o", ms=3.5, color=SERIES[k], lw=1.5,
+            ax.errorbar(d["latency_ms"], d["mean"], yerr=1.96 * d["se"], marker="o", ms=3.5, color=colors[k], lw=1.5,
                         elinewidth=1, capsize=0, label=label)
         if zero_line:
             ax.axhline(0, color=TEXT2, lw=0.8)

@@ -1,0 +1,113 @@
+{
+ "version": "0.1.0",
+ "thread_env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMBA_NUM_THREADS": "1",
+  "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
+ },
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "scikit-learn": "1.10.0",
+ "jax": "0.12.1",
+ "jaxlib": "0.12.1",
+ "optax": "0.2.9",
+ "symbols": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "BNBUSDT",
+  "SOLUSDT",
+  "XRPUSDT",
+  "DOGEUSDT",
+  "ADAUSDT",
+  "LTCUSDT",
+  "LINKUSDT"
+ ],
+ "days": [
+  "2023-06-01",
+  "2023-07-01",
+  "2023-08-01",
+  "2023-09-01",
+  "2023-10-01",
+  "2023-11-01",
+  "2023-12-01",
+  "2024-01-01",
+  "2024-02-01",
+  "2024-03-01"
+ ],
+ "config": {
+  "horizons_ms": [
+   100,
+   500,
+   1000,
+   5000
+  ],
+  "train_stride": 5,
+  "val_fraction": 0.2,
+  "alphas": [
+   0.0,
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ],
+  "window_steps": 32,
+  "step_features": [
+   "ofi_100ms",
+   "tfi_100ms",
+   "ntfi_100ms",
+   "ntrades_100ms",
+   "obi",
+   "spread_ticks",
+   "wmid_dev_bps",
+   "past_ret_100ms"
+  ],
+  "context_features": [
+   "ofi_5000ms",
+   "tfi_5000ms"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "gbm": {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 500,
+   "l2_regularization": 1.0,
+   "max_iter": 300,
+   "early_stopping": false,
+   "random_state": 0
+  },
+  "net": {
+   "lr": 0.001,
+   "weight_decay": 0.0001,
+   "batch": 1024,
+   "max_epochs": 30,
+   "patience": 3,
+   "mlp_hidden": [
+    64,
+    64
+   ],
+   "cnn_channels": 16,
+   "cnn_dilations": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "cnn_kernel": 3,
+   "cnn_head": 32
+  },
+  "econ": {
+   "latency_ms": 5,
+   "limit": 5,
+   "quantile": 0.2,
+   "min_fills": 20
+  }
+ }
+}

@@ -14,25 +14,40 @@ Stages:
      ridge, GBM and CNN forecasts), L = 5 ms, N = 5, both queue models
   3  report: tables, hypothesis checks, figures
 
+Every process runs single-threaded (see THREAD_ENV); use --jobs for parallel symbol-days.
+
 Usage:
-    python scripts/run_phase8.py                          # all stages, caches reused
+    python scripts/run_phase8.py --jobs 4                 # all stages, caches reused
     python scripts/run_phase8.py --stage fit --symbols BTCUSDT ETHUSDT
     python scripts/run_phase8.py --rebuild                # rebuild the Phase 8 caches
 """
 
 from __future__ import annotations
 
-import argparse
-import gc
-import hashlib
-import importlib
-import json
-import platform
-import sys
-from pathlib import Path
+import os
 
-import numpy as np
-import pandas as pd
+# One thread per process, set before numpy, numba, scikit-learn or JAX load: floating-point
+# reductions then do not depend on the number of cores. Parallel runs use separate processes
+# (--jobs), one symbol-day each.
+THREAD_ENV = {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
+              "NUMBA_NUM_THREADS": "1",
+              "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"}
+os.environ.update(THREAD_ENV)
+
+import argparse  # noqa: E402
+import datetime as dt  # noqa: E402
+import gc  # noqa: E402
+import hashlib  # noqa: E402
+import importlib  # noqa: E402
+import json  # noqa: E402
+import platform  # noqa: E402
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+import time  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -85,8 +100,30 @@ def parse_args():
     p.add_argument("--out", default=str(ROOT / "reports" / "phase8"))
     p.add_argument("--symbols", nargs="*", default=SYMBOLS)
     p.add_argument("--stage", choices=["all", "fit", "check", "econ", "report", "repro"], default="all")
+    p.add_argument("--test-days", nargs="*", default=None, help="ISO dates; default: all test days")
+    p.add_argument("--jobs", type=int, default=1, help="parallel processes for the fit and econ stages")
     p.add_argument("--rebuild", action="store_true")
     return p.parse_args()
+
+
+def run_parallel(stage: str, a, symbols: list[str], days: list) -> None:
+    """Run one subprocess per symbol-day, at most ``a.jobs`` at a time."""
+    todo = [(s, d) for s in symbols for d in days]
+    running = []
+    while todo or running:
+        while todo and len(running) < a.jobs:
+            s, d = todo.pop(0)
+            cmd = [sys.executable, __file__, "--stage", stage, "--symbols", s, "--test-days", d.isoformat(),
+                   "--data-root", a.data_root, "--out", a.out] + (["--rebuild"] if a.rebuild else [])
+            running.append(((s, d), subprocess.Popen(cmd)))
+        time.sleep(2)
+        for item in list(running):
+            if item[1].poll() is not None:
+                running.remove(item)
+                if item[1].returncode != 0:
+                    for _, p in running:
+                        p.terminate()
+                    raise RuntimeError(f"{stage} failed for {item[0]}")
 
 
 # ----------------------------------------------------------------------------- stage 1: fit
@@ -264,13 +301,15 @@ def fit_day(symbol: str, k: int, grids: dict) -> tuple[list[dict], dict, pd.Data
     return rows, meta, sig
 
 
-def stage_fit(root: Path, symbols: list[str], rebuild: bool) -> None:
+def stage_fit(root: Path, symbols: list[str], days: list, rebuild: bool) -> None:
     for symbol in symbols:
         cache = root / "processed" / "phase8" / symbol
         cache.mkdir(parents=True, exist_ok=True)
         grids = {}
         for k in range(2, len(DAYS)):
             day = DAYS[k]
+            if day not in days:
+                continue
             f_r2, f_meta, f_sig = cache / f"r2_{day}.parquet", cache / f"fit_{day}.json", cache / f"signal_{day}.parquet"
             if f_r2.exists() and f_meta.exists() and f_sig.exists() and not rebuild:
                 continue
@@ -359,10 +398,10 @@ def econ_day(symbol: str, day, root: Path) -> list[dict]:
     return rows
 
 
-def stage_econ(root: Path, symbols: list[str], rebuild: bool) -> None:
+def stage_econ(root: Path, symbols: list[str], days: list, rebuild: bool) -> None:
     for symbol in symbols:
         cache = root / "processed" / "phase8" / symbol
-        for day in TEST_DAYS:
+        for day in days:
             f = cache / f"econ_{day}.parquet"
             f_sig = cache / f"signal_{day}.parquet"
             if f.exists() and not rebuild and f.stat().st_mtime >= f_sig.stat().st_mtime:
@@ -514,8 +553,8 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
             t.insert(0, "comparison", r)
             ec.append(t)
     pairs = [(f"{s} ({m})", "S0") for s in ("S1", "S1-keep") for m in ECON_MODELS]
-    pairs += [("S1 (gbm)", "S1 (ridge)"), ("S1 (cnn)", "S1 (ridge)"), ("S1-keep (gbm)", "S1-keep (ridge)"),
-              ("S1-keep (cnn)", "S1-keep (ridge)")]
+    pairs += [(f"{s} ({m1})", f"{s} ({m0})") for s in ("S1", "S1-keep")
+              for m1, m0 in (("gbm", "ridge"), ("cnn", "ridge"), ("cnn", "gbm"))]
     for a, b in pairs:
         for v in ("pnl_pf", "fast_pf"):
             m = by[a][k3 + [v]].merge(by[b][k3 + [v]], on=k3, suffixes=("_a", "_b"))
@@ -534,36 +573,40 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
     hyp.to_csv(out / "hypotheses.csv", index=False)
     print(hyp.to_string(), flush=True)
 
-    # ---- figures
-    g100 = pr[(pr.horizon_ms == 100) & pr.comparison.isin(["GBM full - ridge full", "MLP - ridge full",
-                                                            "CNN - ridge full", "ridge window - ridge full"])]
+    # ---- figures (one colour per model in every figure)
+    col = {"ridge window": plots.SERIES[0], "GBM full": plots.SERIES[1], "MLP": plots.SERIES[2],
+           "CNN": plots.SERIES[3], "ridge full": plots.SERIES[5], "S1-keep": plots.SERIES[6]}
+    nets = ["ridge window", "GBM full", "MLP", "CNN"]
+    vs = [f"{m} - ridge full" for m in nets]
+    g100 = pr[(pr.horizon_ms == 100) & pr.comparison.isin(vs)]
     plots.plot_dot_groups(g100.rename(columns={"comparison": "group"}).assign(queue_model="100 ms horizon"), order,
-                          [("ridge window - ridge full", "ridge window"), ("GBM full - ridge full", "GBM full"),
-                           ("MLP - ridge full", "MLP"), ("CNN - ridge full", "CNN")],
-                          out / "fig1_r2_gain_100ms.png", "OOS R² minus ridge full", note, panel_title="{}")
-    gh = pr[pr.comparison.isin(["GBM full - ridge full", "CNN - ridge full", "MLP - ridge full"])]
-    plots.plot_latency_lines(gh.rename(columns={"comparison": "group", "horizon_ms": "latency_ms"}), order,
-                             [("GBM full - ridge full", "GBM full − ridge full"), ("MLP - ridge full", "MLP − ridge full"),
-                              ("CNN - ridge full", "CNN − ridge full")], out / "fig2_r2_gain_by_horizon.png",
-                             "OOS R² gain", note, xlabel="horizon (ms), log")
+                          list(zip(vs, nets, strict=True)), out / "fig1_r2_gain_100ms.png", "OOS R² minus ridge full",
+                          note, panel_title="{}", colors=[col[m] for m in nets])
+    plots.plot_latency_lines(pr[pr.comparison.isin(vs)].rename(columns={"comparison": "group", "horizon_ms": "latency_ms"}),
+                             order, [(v, f"{m} − ridge full") for v, m in zip(vs, nets, strict=True)],
+                             out / "fig2_r2_gain_by_horizon.png", "OOS R² gain", note, xlabel="horizon (ms), log",
+                             colors=[col[m] for m in nets])
     lv = summ[summ.horizon_ms == 100].rename(columns={"model": "group"}).assign(queue_model="100 ms horizon")
-    plots.plot_dot_groups(lv, order, [("ridge full", "ridge full"), ("GBM full", "GBM full"), ("MLP", "MLP"),
-                                      ("CNN", "CNN")], out / "fig3_r2_levels_100ms.png", "OOS R²", note,
-                          panel_title="{}")
-    e = ec[(ec.value == "pnl_pf") & ec.comparison.isin(["S1 (ridge) - S0", "S1 (gbm) - S0", "S1 (cnn) - S0",
-                                                         "S1-keep (cnn) - S0"])]
-    plots.plot_dot_groups(e.rename(columns={"comparison": "group"}), order,
-                          [("S1 (ridge) - S0", "S1, ridge forecast"), ("S1 (gbm) - S0", "S1, GBM forecast"),
-                           ("S1 (cnn) - S0", "S1, CNN forecast"), ("S1-keep (cnn) - S0", "S1-keep, CNN forecast")],
+    lv_models = ["ridge full"] + nets
+    plots.plot_dot_groups(lv, order, [(m, m) for m in lv_models], out / "fig3_r2_levels_100ms.png", "OOS R²", note,
+                          panel_title="{}", colors=[col[m] for m in lv_models])
+    # order chosen so that neighbouring series pass the palette validator's colour-vision checks
+    fig4 = [("S1 (gbm) - S0", "S1, GBM full forecast", col["GBM full"]),
+            ("S1-keep (cnn) - S0", "S1-keep, CNN forecast", col["S1-keep"]),
+            ("S1 (cnn) - S0", "S1, CNN forecast", col["CNN"]),
+            ("S1 (ridge) - S0", "S1, ridge full forecast", col["ridge full"])]
+    e = ec[(ec.value == "pnl_pf") & ec.comparison.isin([g for g, _, _ in fig4])]
+    plots.plot_dot_groups(e.rename(columns={"comparison": "group"}), order, [(g, lab) for g, lab, _ in fig4],
                           out / "fig4_filter_by_forecast.png", "difference in PnL per fill vs S0 (bps)",
-                          note + " Simulated quoting, L1, unit size, L = 5 ms; no fees.")
+                          note + " Simulated quoting, L1, unit size, L = 5 ms; no fees.", colors=[c for _, _, c in fig4])
 
     import jax
     import jaxlib
     import optax
     import sklearn
 
-    meta_out = {"version": __version__, "python": platform.python_version(), "numpy": np.__version__,
+    meta_out = {"version": __version__, "thread_env": THREAD_ENV, "python": platform.python_version(),
+                "numpy": np.__version__,
                 "pandas": pd.__version__, "scikit-learn": sklearn.__version__, "jax": jax.__version__,
                 "jaxlib": jaxlib.__version__, "optax": optax.__version__, "symbols": symbols,
                 "days": [d.isoformat() for d in DAYS],
@@ -582,15 +625,22 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
 def main():
     a = parse_args()
     root, out = Path(a.data_root), Path(a.out)
+    days = TEST_DAYS if a.test_days is None else [dt.date.fromisoformat(d) for d in a.test_days]
     if a.stage in ("all", "fit"):
         phase4.stage1(root, a.symbols, False)
-        stage_fit(root, a.symbols, a.rebuild)
+        if a.jobs > 1:
+            run_parallel("fit", a, a.symbols, days)
+        else:
+            stage_fit(root, a.symbols, days, a.rebuild)
     if a.stage == "repro":
         stage_repro(root, out)
     if a.stage == "check":
         check_phase4(root, out, a.symbols, load_r2(root, a.symbols))
     if a.stage in ("all", "econ"):
-        stage_econ(root, a.symbols, a.rebuild)
+        if a.jobs > 1:
+            run_parallel("econ", a, a.symbols, days)
+        else:
+            stage_econ(root, a.symbols, days, a.rebuild)
     if a.stage in ("all", "report"):
         report(root, out, a.symbols)
 
