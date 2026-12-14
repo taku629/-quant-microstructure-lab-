@@ -584,7 +584,7 @@ def plot_ccf_1ms_by_period(ccf: pd.DataFrame, order: list[str], path: Path, note
 
 
 def plot_dot_groups(cells: pd.DataFrame, order: list[str], groups: list[tuple[str, str]], path: Path, ylabel: str,
-                    note: str):
+                    note: str, panel_title: str = "{} queue model"):
     """Per symbol (x, ordered by relative tick) and group: mean ± 1.96 s.e.; one panel per queue model.
     ``cells``: symbol, queue_model, group, mean, lo, hi."""
     qms = list(dict.fromkeys(cells["queue_model"]))
@@ -599,14 +599,14 @@ def plot_dot_groups(cells: pd.DataFrame, order: list[str], groups: list[tuple[st
         ax.axhline(0, color=TEXT2, lw=0.8)
         ax.set_xticks(xs, [_short(s) for s in order])
         ax.set_xlabel("symbol (ordered by relative tick size)")
-        ax.set_title(f"{qm} queue model")
+        ax.set_title(panel_title.format(qm))
     np.atleast_1d(axes)[0].set_ylabel(ylabel)
     _figure_legend(fig, np.atleast_1d(axes)[0])
     _save(fig, path, note, top=0.88)
 
 
 def plot_latency_lines(cells: pd.DataFrame, order: list[str], groups: list[tuple[str, str]], path: Path, ylabel: str,
-                       note: str, zero_line: bool = True):
+                       note: str, zero_line: bool = True, xlabel: str = "latency L (ms), log"):
     """One panel per symbol: mean ± 1.96 s.e. vs latency (log), one line per group.
     ``cells``: symbol, group, latency_ms, mean, se."""
     fig, axes = _grid3(len(order))
@@ -625,7 +625,7 @@ def plot_latency_lines(cells: pd.DataFrame, order: list[str], groups: list[tuple
     for ax in axes.ravel()[len(order):]:
         ax.set_visible(False)
     for ax in axes[-1]:
-        ax.set_xlabel("latency L (ms), log")
+        ax.set_xlabel(xlabel)
     for ax in axes[:, 0]:
         ax.set_ylabel(ylabel)
     _figure_legend(fig, axes[0, 0])

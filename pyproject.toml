@@ -21,6 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7", "ruff>=0.4"]
+deep = ["jax>=0.4.30", "optax>=0.2"]  # Phase 8 neural forecasters (CPU)
 
 [tool.setuptools.packages.find]
 where = ["src"]
