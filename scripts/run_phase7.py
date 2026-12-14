@@ -82,6 +82,10 @@ def forecasts(root: Path, symbol: str, rebuild: bool) -> list[dict]:
     f_meta = cache / "forecasts.json"
     if f_meta.exists() and not rebuild and all((cache / f"signal_{d}.parquet").exists() for d in TEST_DAYS):
         return json.loads(f_meta.read_text())
+    # the forecasts are (re)built: per-day runs that used earlier forecasts are no longer valid
+    for d in TEST_DAYS:
+        for f in (cache / f"runs_{d}.parquet", cache / f"meta_{d}.json", cache / f"explore_{d}.parquet"):
+            f.unlink(missing_ok=True)
     y = f"ret_{H_MS}ms"
     fc = panel.feature_sets(H_MS)["full"]
     cache4 = root / "processed" / "phase4" / symbol
@@ -218,6 +222,12 @@ def run_day(symbol: str, day, root: Path, fc_row: dict | None) -> tuple[list[dic
     return rows, meta
 
 
+def mean_log(q: np.ndarray, scale: float) -> float:
+    """Mean of log(q / scale) over positive, finite q; NaN if there are none."""
+    q = q[np.isfinite(q) & (q > 0)]
+    return float(np.log(q / scale).mean()) if len(q) else float("nan")
+
+
 def explore_day(symbol: str, day, root: Path, fc_row: dict) -> list[dict]:
     """Exploratory (not pre-registered): why does the forecast filter not improve PnL per fill?
     S0, S1 and S1-keep (a withdrawal only stops new orders; a resting order is kept), L = 5 ms,
@@ -257,8 +267,8 @@ def explore_day(symbol: str, day, root: Path, fc_row: dict) -> list[dict]:
                          "adverse_day": d["adverse"].sum(), "holding_day": d["holding"].sum(),
                          "n_stale_fills": int(stale.sum()), "pnl_stale_day": d["pnl"].to_numpy()[stale].sum(),
                          "fast_day": fast.sum(), "fast_stale_day": fast[stale].sum(),
-                         "mean_log_q0_fills": float(np.log(f["q0"].to_numpy() / med_qty).mean()),
-                         "mean_log_q0_placed": float(np.log(placed["q0"].to_numpy() / med_qty).mean()),
+                         "mean_log_q0_fills": mean_log(f["q0"].to_numpy(), med_qty),
+                         "mean_log_q0_placed": mean_log(placed["q0"].to_numpy(), med_qty),
                          "n_orders": len(o), "n_placed": len(placed)})
     return rows
 
@@ -369,6 +379,7 @@ def main():
     df.to_csv(out / "runs_daily.csv", index=False, float_format="%.6g")
     dropped = df[~ok].groupby(["strategy", "latency_ms", "queue_model", "limit", "quantile"], dropna=False).size()
     dropped.rename("n_days_dropped").reset_index().to_csv(out / "days_dropped_few_fills.csv", index=False)
+    df = df[ok]  # days with too few fills leave all of that run's statistics (plan, "Statistics")
 
     keys = ["symbol", "queue_model"]
     vals = ["pnl_pf", "spread_pf", "adverse_pf", "holding_pf", "fast_pf", "n_fills", "pnl_day", "stale_share",
@@ -444,7 +455,8 @@ def main():
     h32 = pm[pm.run == "S1"]
     fast = main_tab[(main_tab.run == "S0 (10 days)") & (main_tab.value == "fast_pf")].set_index(keys)
     tot = h30.set_index(keys)
-    share = (fast["mean"] / tot["mean"]).rename("fast_share_of_total")
+    share = (fast["mean"] / tot["mean"]).where((fast["mean"] < 0) & (tot["mean"] < 0)).rename(
+        "fast_share_of_total")  # defined for losses only; NaN fails the H34b criterion
     h34 = pd.concat([fast[["mean", "lo", "hi"]].add_prefix("fast_"), tot[["mean"]].add_prefix("total_"), share],
                     axis=1).reset_index()
     h34.to_csv(out / "h34_fast_component.csv", index=False, float_format="%.6g")
@@ -494,6 +506,7 @@ def main():
     ex["fast_stale_pf"] = np.where(ex["n_stale_fills"] >= MIN_FILLS,
                                    ex["fast_stale_day"] / ex["n_stale_fills"].clip(lower=1), np.nan)
     ex.to_csv(out / "keep_variant_daily_exploratory.csv", index=False, float_format="%.6g")
+    ex = ex[eok]
     ex_tabs = []
     for v in ("pnl_pf", "adverse_pf", "fast_pf", "fast_fresh_pf", "fast_stale_pf", "stale_share",
               "mean_log_q0_fills", "mean_log_q0_placed",

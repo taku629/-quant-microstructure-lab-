@@ -42,7 +42,7 @@ PENDING, LIVE, FILLED, MISSED, CANCELLED, EXPIRED = 0, 1, 2, 3, 4, 5
 STATUS_NAMES = {PENDING: "pending", LIVE: "live", FILLED: "filled", MISSED: "missed",
                 CANCELLED: "cancelled", EXPIRED: "expired"}
 _NEW, _CANCEL = 0, 1
-_K_FILL, _K_MISS = 0, 1
+_K_FILL, _K_MISS, _K_EXPIRE = 0, 1, 2  # own-order feedback: filled / not placed / expired
 _RING = 1 << 20
 _PROPORTIONAL = lobsim.PROPORTIONAL
 
@@ -246,6 +246,12 @@ def _run(book_t, bid, bid_qty, ask, ask_qty, trade_t, trade_px, trade_qty, trade
                 if expire[j] == tmin and live[j] >= 0:
                     o_status[live[j]] = EXPIRED
                     presence[j] += tmin - live_since[j]
+                    # the strategy learns of the expiry one latency later, like a miss
+                    k_t[k_tail & mask] = tmin + lat
+                    k_side[k_tail & mask] = j
+                    k_kind[k_tail & mask] = _K_EXPIRE
+                    k_oid[k_tail & mask] = live[j]
+                    k_tail += 1
                     live[j] = -1
                     expire[j] = big
                     n_expired += 1
@@ -404,15 +410,23 @@ def simulate_quotes(market: lobsim.Market, dec_t, dec_bid, dec_ask, latency_us: 
         sig_t = np.empty(0, np.int64)
         withdraw_bid = np.empty(0, np.bool_)
         withdraw_ask = np.empty(0, np.bool_)
+    elif withdraw_bid is None or withdraw_ask is None:
+        raise ValueError("sig_t needs both withdraw_bid and withdraw_ask")
     sig_t = np.asarray(sig_t, np.int64)
     if np.any(np.diff(sig_t) < 0):
         raise ValueError("signal times must be sorted")
+    dec_bid, dec_ask = np.asarray(dec_bid, float), np.asarray(dec_ask, float)
+    withdraw_bid, withdraw_ask = np.asarray(withdraw_bid, np.bool_), np.asarray(withdraw_ask, np.bool_)
+    if not (dec_t.ndim == dec_bid.ndim == dec_ask.ndim == 1 and len(dec_t) == len(dec_bid) == len(dec_ask)):
+        raise ValueError("dec_t, dec_bid and dec_ask must be 1-d arrays of the same length")
+    if not (sig_t.ndim == withdraw_bid.ndim == withdraw_ask.ndim == 1
+            and len(sig_t) == len(withdraw_bid) == len(withdraw_ask)):
+        raise ValueError("sig_t, withdraw_bid and withdraw_ask must be 1-d arrays of the same length")
     if t_end is None:
         t_end = int(max(market.book_t[-1], market.trade_t[-1] if len(market.trade_t) else 0))
     out = _run(market.book_t, market.bid, market.bid_qty, market.ask, market.ask_qty,
                market.trade_t, market.trade_px, market.trade_qty, market.trade_seller_aggr,
-               dec_t, np.asarray(dec_bid, float), np.asarray(dec_ask, float),
-               sig_t, np.asarray(withdraw_bid, np.bool_), np.asarray(withdraw_ask, np.bool_),
+               dec_t, dec_bid, dec_ask, sig_t, withdraw_bid, withdraw_ask,
                int(latency_us), int(limit), int(model), tick * 1e-3, bool(always_replace), int(rest_us),
                int(t_end), bool(keep_on_withdraw))
     side, px, sent, status, fill_t, q0, reason, stale, inv, seq, st = out

@@ -59,7 +59,11 @@ under both queue models, and the decomposition under the proportional model
 | ADAUSDT | −1.09 [−1.25, −0.94] | −0.74 [−0.87, −0.61] | 20,483 | +1.39 | −2.07 | −0.06 |
 
 (bps of one unit's notional; spread + adverse + holding = PnL per fill exactly.
-Symbols are ordered by relative tick size.)
+Symbols are ordered by relative tick size. P₀ and the end-of-window mark M_T are
+exchange-clock mids at the first and last grid times g₀ and g₁. g₁ is also the
+exchange-clock end of the run, as in Phases 3–6, where an observation-clock time
+plus the latency is used as an exchange time; an order decided at g₁ arrives
+after the end and is never placed.)
 
 **H30 — supported (18 of 18).** PnL per fill is negative on every symbol under
 both queue models: −0.58 to −1.09 bps before fees. That is the range of the 1 s
@@ -195,8 +199,9 @@ S0 PnL per fill at L = 50 ms minus L = 1 ms, paired within symbol-day, 10 days
 **H33 — supported (9 of 9 pessimistic, 7 of 9 proportional).** Going from
 1 ms to 50 ms costs 0.02–0.10 bps per fill. Under the proportional model BTC and
 XRP are not significant. The cost is small next to the level of the loss
-(0.6–1.1 bps), but fills also fall: S0 has 20–41% fewer fills at 50 ms than at
-1 ms (`by_latency.csv`). S1's latency cost is larger than S0's on 9 of 9
+(0.6–1.1 bps), but fills also fall: S0 has 14–46% fewer fills at 50 ms than at
+1 ms under the pessimistic model and 20–46% under the proportional model (ratio
+of mean daily fills, `by_latency.csv`). S1's latency cost is larger than S0's on 9 of 9
 symbols under the proportional model and 6 of 9 under the pessimistic model
 (point estimates; S1 is measured on the test days only). S1 cancels more, and
 its fills with a cancel in flight grow fastest with latency (fig4).
@@ -334,3 +339,24 @@ Open items (also in [implementation-plan.md](implementation-plan.md)):
 * **Why the oracle loses.** A perfect 100 ms signal still loses 0.24–0.65 bps
   per fill. How much of that is the 100 ms grid and how much the 5 ms latency
   is not measured.
+
+## Code review after the first publication
+
+A code review of the Phase 7 commits found no error in the matching rules and
+eight smaller problems, all fixed. None changes a published number: re-running
+`run_phase7.py` from the caches reproduces every CSV file byte for byte, and the
+schedule-mode check was repeated on three symbol-days with 0 differences.
+
+* `qml.mm`: an order that expired (only possible with a rest time, i.e. in
+  schedule mode) gave the strategy no feedback, so outside schedule mode it
+  would have stopped quoting that side. Expiry now reaches the strategy one
+  latency later, like a miss (new unit test). Input arrays of unequal length
+  are now rejected instead of read past their end.
+* `run_phase7.py`: the H34b share is defined only when both the fast component
+  and the total are losses; days with fewer than 20 fills now leave every
+  statistic of a run, not only the per-fill ones (no day had so few);
+  rebuilding the forecasts deletes the per-day runs that used the old ones;
+  the mean log queue ahead ignores non-positive sizes.
+* Documentation: the fill loss from 1 to 50 ms was misquoted as 20–41%; it is
+  14–46% (corrected above). How P₀, M_T and the end of the run are placed on
+  the two clocks is now stated under the table in section B.

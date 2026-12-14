@@ -310,7 +310,7 @@ that would have helped.
   quotes and leaves resting orders in place, the deterioration disappears, but
   the result is still no better than quoting all the time. A filter that knew
   the realised move would gain 0.1–0.4 bps per fill and still lose.
-* Going from 1 to 50 ms latency costs 0.02–0.10 bps per fill and 20–41% of the
+* Going from 1 to 50 ms latency costs 0.02–0.10 bps per fill and 14–46% of the
   fills. Because fills are learnt one round trip late, inventory overshoots the
   limit.
 

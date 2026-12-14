@@ -204,3 +204,30 @@ def test_keep_on_withdraw_cancels_when_the_touch_moves():
                            keep_on_withdraw=True)
     ask = r.orders[r.orders.side == -1]
     assert len(ask) == 1 and ask.iloc[0].status == mm.CANCELLED  # touch moved: cancelled, not re-sent
+
+
+def test_expired_order_is_requoted_after_feedback():
+    # constant touch, no trades: with a 50 ms rest the bid expires and must be re-sent once the
+    # strategy learns of the expiry (expiry + latency), not left empty for the rest of the run
+    m = mk(BOOK, [])
+    r = quotes(m, lat=5000, rest_us=50_000)
+    bids = r.orders[r.orders["side"] == 1].reset_index(drop=True)
+    assert bids.loc[0, "status"] == mm.EXPIRED
+    # first bid decided at 1 ms, live 6–56 ms, expires at 56 ms, known at 61 ms, re-sent at 61 ms
+    assert bids.loc[1, "sent_t_us"] == 61_000
+    assert len(bids) >= 3
+    assert r.stats["n_expired"] >= 2
+
+
+def test_mismatched_input_lengths_raise():
+    m = mk(BOOK, [])
+    n = len(DEC)
+    with pytest.raises(ValueError):
+        mm.simulate_quotes(m, DEC, np.full(n - 1, 100.0), np.full(n, 100.1), 5000, limit=5, tick=0.1)
+    with pytest.raises(ValueError):
+        mm.simulate_quotes(m, DEC, np.full(n, 100.0), np.full(n, 100.1), 5000, limit=5, tick=0.1,
+                           sig_t=np.array([0, 1000]), withdraw_bid=np.array([True]),
+                           withdraw_ask=np.array([False, False]))
+    with pytest.raises(ValueError):
+        mm.simulate_quotes(m, DEC, np.full(n, 100.0), np.full(n, 100.1), 5000, limit=5, tick=0.1,
+                           sig_t=np.array([0, 1000]))
