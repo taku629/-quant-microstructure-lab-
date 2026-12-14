@@ -581,3 +581,52 @@ def plot_ccf_1ms_by_period(ccf: pd.DataFrame, order: list[str], path: Path, note
         ax.set_ylabel("corr(perp_k, spot_k+ℓ)")
     _figure_legend(fig, axes[0, 0])
     _save(fig, path, note, top=0.965)
+
+
+def plot_dot_groups(cells: pd.DataFrame, order: list[str], groups: list[tuple[str, str]], path: Path, ylabel: str,
+                    note: str):
+    """Per symbol (x, ordered by relative tick) and group: mean ± 1.96 s.e.; one panel per queue model.
+    ``cells``: symbol, queue_model, group, mean, lo, hi."""
+    qms = list(dict.fromkeys(cells["queue_model"]))
+    fig, axes = plt.subplots(1, len(qms), figsize=(6 * len(qms), 3.9), sharey=True)
+    xs = np.arange(len(order))
+    w = 0.8 / len(groups)
+    for ax, qm in zip(np.atleast_1d(axes), qms):
+        for k, (g, label) in enumerate(groups):
+            d = cells[(cells.queue_model == qm) & (cells.group == g)].set_index("symbol").reindex(order)
+            ax.errorbar(xs + (k - (len(groups) - 1) / 2) * w, d["mean"], yerr=[d["mean"] - d["lo"], d["hi"] - d["mean"]],
+                        fmt="o", ms=4.5, color=SERIES[k], elinewidth=1, capsize=0, label=label)
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xticks(xs, [_short(s) for s in order])
+        ax.set_xlabel("symbol (ordered by relative tick size)")
+        ax.set_title(f"{qm} queue model")
+    np.atleast_1d(axes)[0].set_ylabel(ylabel)
+    _figure_legend(fig, np.atleast_1d(axes)[0])
+    _save(fig, path, note, top=0.88)
+
+
+def plot_latency_lines(cells: pd.DataFrame, order: list[str], groups: list[tuple[str, str]], path: Path, ylabel: str,
+                       note: str, zero_line: bool = True):
+    """One panel per symbol: mean ± 1.96 s.e. vs latency (log), one line per group.
+    ``cells``: symbol, group, latency_ms, mean, se."""
+    fig, axes = _grid3(len(order))
+    lats = sorted(cells["latency_ms"].unique())
+    for ax, sym in zip(axes.ravel(), order):
+        for k, (g, label) in enumerate(groups):
+            d = cells[(cells.symbol == sym) & (cells.group == g)].sort_values("latency_ms")
+            ax.errorbar(d["latency_ms"], d["mean"], yerr=1.96 * d["se"], marker="o", ms=3.5, color=SERIES[k], lw=1.5,
+                        elinewidth=1, capsize=0, label=label)
+        if zero_line:
+            ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xscale("log")
+        ax.set_xticks(lats, [str(int(v)) for v in lats])
+        ax.minorticks_off()
+        ax.set_title(_short(sym), fontsize=9.5)
+    for ax in axes.ravel()[len(order):]:
+        ax.set_visible(False)
+    for ax in axes[-1]:
+        ax.set_xlabel("latency L (ms), log")
+    for ax in axes[:, 0]:
+        ax.set_ylabel(ylabel)
+    _figure_legend(fig, axes[0, 0])
+    _save(fig, path, note, top=0.965)

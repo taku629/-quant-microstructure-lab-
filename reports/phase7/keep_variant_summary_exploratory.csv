@@ -1,0 +1,919 @@
+strategy,symbol,queue_model,value,mean,se,lo,hi,n,comparison
+S0,BTCUSDT,pessimistic,pnl_pf,-0.717949,0.0281152,-0.773055,-0.662843,8,
+S1,BTCUSDT,pessimistic,pnl_pf,-0.77398,0.0441686,-0.86055,-0.687409,8,
+S1-keep,BTCUSDT,pessimistic,pnl_pf,-0.734957,0.0341315,-0.801855,-0.668059,8,
+S0,BTCUSDT,proportional,pnl_pf,-0.616105,0.0239413,-0.66303,-0.56918,8,
+S1,BTCUSDT,proportional,pnl_pf,-0.595156,0.0360765,-0.665865,-0.524446,8,
+S1-keep,BTCUSDT,proportional,pnl_pf,-0.586107,0.031128,-0.647118,-0.525096,8,
+S0,ETHUSDT,pessimistic,pnl_pf,-0.76875,0.023897,-0.815588,-0.721912,8,
+S1,ETHUSDT,pessimistic,pnl_pf,-0.825692,0.0260553,-0.87676,-0.774624,8,
+S1-keep,ETHUSDT,pessimistic,pnl_pf,-0.79021,0.0249122,-0.839038,-0.741383,8,
+S0,ETHUSDT,proportional,pnl_pf,-0.678007,0.0231683,-0.723417,-0.632597,8,
+S1,ETHUSDT,proportional,pnl_pf,-0.67982,0.0271673,-0.733068,-0.626572,8,
+S1-keep,ETHUSDT,proportional,pnl_pf,-0.660132,0.0279066,-0.714828,-0.605435,8,
+S0,BNBUSDT,pessimistic,pnl_pf,-0.756279,0.0339811,-0.822882,-0.689676,8,
+S1,BNBUSDT,pessimistic,pnl_pf,-0.8291,0.0520826,-0.931182,-0.727018,8,
+S1-keep,BNBUSDT,pessimistic,pnl_pf,-0.761547,0.0401992,-0.840338,-0.682757,8,
+S0,BNBUSDT,proportional,pnl_pf,-0.66783,0.0352296,-0.73688,-0.59878,8,
+S1,BNBUSDT,proportional,pnl_pf,-0.718059,0.0516261,-0.819246,-0.616871,8,
+S1-keep,BNBUSDT,proportional,pnl_pf,-0.65451,0.0397173,-0.732356,-0.576664,8,
+S0,SOLUSDT,pessimistic,pnl_pf,-0.788057,0.043749,-0.873805,-0.702309,8,
+S1,SOLUSDT,pessimistic,pnl_pf,-0.782036,0.0396193,-0.859689,-0.704382,8,
+S1-keep,SOLUSDT,pessimistic,pnl_pf,-0.790829,0.0393803,-0.868015,-0.713644,8,
+S0,SOLUSDT,proportional,pnl_pf,-0.743355,0.0382126,-0.818251,-0.668458,8,
+S1,SOLUSDT,proportional,pnl_pf,-0.742894,0.0366573,-0.814742,-0.671045,8,
+S1-keep,SOLUSDT,proportional,pnl_pf,-0.742656,0.0349197,-0.811099,-0.674214,8,
+S0,XRPUSDT,pessimistic,pnl_pf,-0.94484,0.0608246,-1.06406,-0.825624,8,
+S1,XRPUSDT,pessimistic,pnl_pf,-1.15279,0.0689032,-1.28784,-1.01774,8,
+S1-keep,XRPUSDT,pessimistic,pnl_pf,-0.967993,0.0613746,-1.08829,-0.847699,8,
+S0,XRPUSDT,proportional,pnl_pf,-0.57376,0.0986148,-0.767045,-0.380475,8,
+S1,XRPUSDT,proportional,pnl_pf,-0.793707,0.132088,-1.0526,-0.534814,8,
+S1-keep,XRPUSDT,proportional,pnl_pf,-0.564989,0.105375,-0.771523,-0.358454,8,
+S0,DOGEUSDT,pessimistic,pnl_pf,-0.953215,0.0369952,-1.02573,-0.880704,8,
+S1,DOGEUSDT,pessimistic,pnl_pf,-1.00101,0.0549626,-1.10873,-0.893278,8,
+S1-keep,DOGEUSDT,pessimistic,pnl_pf,-0.974992,0.0482289,-1.06952,-0.880463,8,
+S0,DOGEUSDT,proportional,pnl_pf,-0.773744,0.0575043,-0.886453,-0.661036,8,
+S1,DOGEUSDT,proportional,pnl_pf,-0.890021,0.0581764,-1.00405,-0.775995,8,
+S1-keep,DOGEUSDT,proportional,pnl_pf,-0.776777,0.0673392,-0.908761,-0.644792,8,
+S0,ADAUSDT,pessimistic,pnl_pf,-1.14718,0.0849601,-1.3137,-0.980655,8,
+S1,ADAUSDT,pessimistic,pnl_pf,-1.29907,0.168981,-1.63027,-0.967863,8,
+S1-keep,ADAUSDT,pessimistic,pnl_pf,-1.14322,0.0963525,-1.33207,-0.954371,8,
+S0,ADAUSDT,proportional,pnl_pf,-0.782544,0.0717671,-0.923207,-0.64188,8,
+S1,ADAUSDT,proportional,pnl_pf,-1.03627,0.158656,-1.34723,-0.725304,8,
+S1-keep,ADAUSDT,proportional,pnl_pf,-0.771436,0.0797057,-0.927659,-0.615212,8,
+S0,LTCUSDT,pessimistic,pnl_pf,-1.04005,0.0511927,-1.14039,-0.939717,8,
+S1,LTCUSDT,pessimistic,pnl_pf,-1.24259,0.0782536,-1.39597,-1.08922,8,
+S1-keep,LTCUSDT,pessimistic,pnl_pf,-1.05588,0.0580063,-1.16957,-0.942183,8,
+S0,LTCUSDT,proportional,pnl_pf,-0.834651,0.0617521,-0.955686,-0.713617,8,
+S1,LTCUSDT,proportional,pnl_pf,-1.03958,0.0702707,-1.17731,-0.901845,8,
+S1-keep,LTCUSDT,proportional,pnl_pf,-0.834353,0.066135,-0.963977,-0.704728,8,
+S0,LINKUSDT,pessimistic,pnl_pf,-0.932173,0.0510115,-1.03216,-0.832191,8,
+S1,LINKUSDT,pessimistic,pnl_pf,-0.984124,0.0705341,-1.12237,-0.845878,8,
+S1-keep,LINKUSDT,pessimistic,pnl_pf,-0.942078,0.0494055,-1.03891,-0.845243,8,
+S0,LINKUSDT,proportional,pnl_pf,-0.832028,0.0394365,-0.909324,-0.754733,8,
+S1,LINKUSDT,proportional,pnl_pf,-0.901961,0.0650125,-1.02939,-0.774536,8,
+S1-keep,LINKUSDT,proportional,pnl_pf,-0.83441,0.0393568,-0.911549,-0.75727,8,
+S0,BTCUSDT,pessimistic,adverse_pf,-0.604738,0.0156861,-0.635483,-0.573993,8,
+S1,BTCUSDT,pessimistic,adverse_pf,-0.67918,0.015961,-0.710464,-0.647896,8,
+S1-keep,BTCUSDT,pessimistic,adverse_pf,-0.617639,0.019515,-0.655889,-0.57939,8,
+S0,BTCUSDT,proportional,adverse_pf,-0.506965,0.0194968,-0.545179,-0.468751,8,
+S1,BTCUSDT,proportional,adverse_pf,-0.524652,0.0204507,-0.564735,-0.484568,8,
+S1-keep,BTCUSDT,proportional,adverse_pf,-0.474321,0.0234035,-0.520192,-0.42845,8,
+S0,ETHUSDT,pessimistic,adverse_pf,-0.674547,0.0168863,-0.707644,-0.64145,8,
+S1,ETHUSDT,pessimistic,adverse_pf,-0.747308,0.0183481,-0.78327,-0.711346,8,
+S1-keep,ETHUSDT,pessimistic,adverse_pf,-0.692357,0.0215915,-0.734676,-0.650037,8,
+S0,ETHUSDT,proportional,adverse_pf,-0.587643,0.0207711,-0.628355,-0.546932,8,
+S1,ETHUSDT,proportional,adverse_pf,-0.62161,0.0227129,-0.666127,-0.577093,8,
+S1-keep,ETHUSDT,proportional,adverse_pf,-0.566029,0.0256071,-0.616219,-0.515839,8,
+S0,BNBUSDT,pessimistic,adverse_pf,-0.811853,0.0243117,-0.859504,-0.764202,8,
+S1,BNBUSDT,pessimistic,adverse_pf,-0.890335,0.0258704,-0.941041,-0.839629,8,
+S1-keep,BNBUSDT,pessimistic,adverse_pf,-0.815292,0.0261517,-0.86655,-0.764035,8,
+S0,BNBUSDT,proportional,adverse_pf,-0.725435,0.0257143,-0.775835,-0.675035,8,
+S1,BNBUSDT,proportional,adverse_pf,-0.800607,0.0291517,-0.857744,-0.74347,8,
+S1-keep,BNBUSDT,proportional,adverse_pf,-0.711024,0.0273164,-0.764564,-0.657484,8,
+S0,SOLUSDT,pessimistic,adverse_pf,-0.844475,0.063888,-0.969695,-0.719254,8,
+S1,SOLUSDT,pessimistic,adverse_pf,-0.846249,0.064301,-0.972279,-0.720219,8,
+S1-keep,SOLUSDT,pessimistic,adverse_pf,-0.837392,0.0568094,-0.948739,-0.726046,8,
+S0,SOLUSDT,proportional,adverse_pf,-0.805319,0.0586012,-0.920177,-0.690461,8,
+S1,SOLUSDT,proportional,adverse_pf,-0.811789,0.0610647,-0.931476,-0.692103,8,
+S1-keep,SOLUSDT,proportional,adverse_pf,-0.794641,0.051767,-0.896104,-0.693178,8,
+S0,XRPUSDT,pessimistic,adverse_pf,-1.65411,0.0661073,-1.78368,-1.52454,8,
+S1,XRPUSDT,pessimistic,adverse_pf,-1.81203,0.059468,-1.92858,-1.69547,8,
+S1-keep,XRPUSDT,pessimistic,adverse_pf,-1.64999,0.069026,-1.78528,-1.5147,8,
+S0,XRPUSDT,proportional,adverse_pf,-1.27851,0.104057,-1.48246,-1.07456,8,
+S1,XRPUSDT,proportional,adverse_pf,-1.47754,0.114676,-1.70231,-1.25278,8,
+S1-keep,XRPUSDT,proportional,adverse_pf,-1.24755,0.107528,-1.4583,-1.0368,8,
+S0,DOGEUSDT,pessimistic,adverse_pf,-1.42566,0.0459438,-1.51571,-1.33561,8,
+S1,DOGEUSDT,pessimistic,adverse_pf,-1.54336,0.0460902,-1.6337,-1.45303,8,
+S1-keep,DOGEUSDT,pessimistic,adverse_pf,-1.44075,0.0491784,-1.53714,-1.34436,8,
+S0,DOGEUSDT,proportional,adverse_pf,-1.27485,0.0560632,-1.38473,-1.16497,8,
+S1,DOGEUSDT,proportional,adverse_pf,-1.44365,0.0536952,-1.5489,-1.33841,8,
+S1-keep,DOGEUSDT,proportional,adverse_pf,-1.27232,0.0636389,-1.39705,-1.14759,8,
+S0,ADAUSDT,pessimistic,adverse_pf,-2.397,0.223642,-2.83534,-1.95866,8,
+S1,ADAUSDT,pessimistic,adverse_pf,-2.47203,0.241192,-2.94477,-1.9993,8,
+S1-keep,ADAUSDT,pessimistic,adverse_pf,-2.38578,0.219143,-2.8153,-1.95626,8,
+S0,ADAUSDT,proportional,adverse_pf,-2.07544,0.165903,-2.40061,-1.75027,8,
+S1,ADAUSDT,proportional,adverse_pf,-2.33675,0.22327,-2.77436,-1.89915,8,
+S1-keep,ADAUSDT,proportional,adverse_pf,-2.04077,0.156438,-2.34738,-1.73415,8,
+S0,LTCUSDT,pessimistic,adverse_pf,-1.52965,0.0515468,-1.63068,-1.42862,8,
+S1,LTCUSDT,pessimistic,adverse_pf,-1.64585,0.0512666,-1.74633,-1.54536,8,
+S1-keep,LTCUSDT,pessimistic,adverse_pf,-1.5368,0.0553683,-1.64532,-1.42827,8,
+S0,LTCUSDT,proportional,adverse_pf,-1.36337,0.0621495,-1.48519,-1.24156,8,
+S1,LTCUSDT,proportional,adverse_pf,-1.55059,0.0607765,-1.66971,-1.43146,8,
+S1-keep,LTCUSDT,proportional,adverse_pf,-1.35682,0.0672723,-1.48867,-1.22496,8,
+S0,LINKUSDT,pessimistic,adverse_pf,-1.2343,0.102945,-1.43607,-1.03253,8,
+S1,LINKUSDT,pessimistic,adverse_pf,-1.29374,0.118605,-1.52621,-1.06128,8,
+S1-keep,LINKUSDT,pessimistic,adverse_pf,-1.2473,0.0995411,-1.44241,-1.0522,8,
+S0,LINKUSDT,proportional,adverse_pf,-1.1595,0.0921207,-1.34006,-0.978945,8,
+S1,LINKUSDT,proportional,adverse_pf,-1.24197,0.117242,-1.47176,-1.01217,8,
+S1-keep,LINKUSDT,proportional,adverse_pf,-1.16635,0.0894373,-1.34165,-0.991054,8,
+S0,BTCUSDT,pessimistic,fast_pf,-0.576599,0.018081,-0.612038,-0.541161,8,
+S1,BTCUSDT,pessimistic,fast_pf,-0.657186,0.0201784,-0.696736,-0.617636,8,
+S1-keep,BTCUSDT,pessimistic,fast_pf,-0.59863,0.0220931,-0.641932,-0.555327,8,
+S0,BTCUSDT,proportional,fast_pf,-0.48076,0.0193305,-0.518648,-0.442873,8,
+S1,BTCUSDT,proportional,fast_pf,-0.503813,0.0213145,-0.54559,-0.462037,8,
+S1-keep,BTCUSDT,proportional,fast_pf,-0.456144,0.0244644,-0.504095,-0.408194,8,
+S0,ETHUSDT,pessimistic,fast_pf,-0.633859,0.0223706,-0.677705,-0.590012,8,
+S1,ETHUSDT,pessimistic,fast_pf,-0.718919,0.0208558,-0.759796,-0.678042,8,
+S1-keep,ETHUSDT,pessimistic,fast_pf,-0.665375,0.0233379,-0.711117,-0.619632,8,
+S0,ETHUSDT,proportional,fast_pf,-0.548604,0.0236304,-0.594919,-0.502288,8,
+S1,ETHUSDT,proportional,fast_pf,-0.593221,0.0239736,-0.640209,-0.546233,8,
+S1-keep,ETHUSDT,proportional,fast_pf,-0.539013,0.0266102,-0.591169,-0.486857,8,
+S0,BNBUSDT,pessimistic,fast_pf,-0.633056,0.0268573,-0.685696,-0.580416,8,
+S1,BNBUSDT,pessimistic,fast_pf,-0.722318,0.0307282,-0.782545,-0.662091,8,
+S1-keep,BNBUSDT,pessimistic,fast_pf,-0.639536,0.0328806,-0.703982,-0.57509,8,
+S0,BNBUSDT,proportional,fast_pf,-0.54058,0.029644,-0.598682,-0.482478,8,
+S1,BNBUSDT,proportional,fast_pf,-0.622778,0.0333365,-0.688117,-0.557438,8,
+S1-keep,BNBUSDT,proportional,fast_pf,-0.527578,0.0336523,-0.593536,-0.461619,8,
+S0,SOLUSDT,pessimistic,fast_pf,-0.724581,0.0312432,-0.785818,-0.663345,8,
+S1,SOLUSDT,pessimistic,fast_pf,-0.738789,0.0335533,-0.804554,-0.673025,8,
+S1-keep,SOLUSDT,pessimistic,fast_pf,-0.729398,0.0279911,-0.784261,-0.674536,8,
+S0,SOLUSDT,proportional,fast_pf,-0.680278,0.025621,-0.730495,-0.630061,8,
+S1,SOLUSDT,proportional,fast_pf,-0.698459,0.0295477,-0.756372,-0.640545,8,
+S1-keep,SOLUSDT,proportional,fast_pf,-0.680516,0.0229292,-0.725457,-0.635574,8,
+S0,XRPUSDT,pessimistic,fast_pf,-0.812877,0.0611162,-0.932664,-0.693089,8,
+S1,XRPUSDT,pessimistic,fast_pf,-0.995863,0.0453365,-1.08472,-0.907003,8,
+S1-keep,XRPUSDT,pessimistic,fast_pf,-0.815835,0.0607874,-0.934979,-0.696692,8,
+S0,XRPUSDT,proportional,fast_pf,-0.406942,0.105203,-0.613139,-0.200744,8,
+S1,XRPUSDT,proportional,fast_pf,-0.623502,0.115893,-0.850653,-0.396352,8,
+S1-keep,XRPUSDT,proportional,fast_pf,-0.380188,0.1078,-0.591477,-0.1689,8,
+S0,DOGEUSDT,pessimistic,fast_pf,-0.826723,0.0506345,-0.925967,-0.727479,8,
+S1,DOGEUSDT,pessimistic,fast_pf,-0.975488,0.0454571,-1.06458,-0.886392,8,
+S1-keep,DOGEUSDT,pessimistic,fast_pf,-0.848625,0.0592222,-0.9647,-0.732549,8,
+S0,DOGEUSDT,proportional,fast_pf,-0.643534,0.0723674,-0.785374,-0.501694,8,
+S1,DOGEUSDT,proportional,fast_pf,-0.832865,0.0625183,-0.955401,-0.710329,8,
+S1-keep,DOGEUSDT,proportional,fast_pf,-0.643079,0.0835673,-0.806871,-0.479287,8,
+S0,ADAUSDT,pessimistic,fast_pf,-1.13171,0.0718024,-1.27244,-0.990976,8,
+S1,ADAUSDT,pessimistic,fast_pf,-1.26514,0.0820268,-1.42591,-1.10436,8,
+S1-keep,ADAUSDT,pessimistic,fast_pf,-1.12595,0.0686931,-1.26059,-0.991313,8,
+S0,ADAUSDT,proportional,fast_pf,-0.706029,0.0801199,-0.863064,-0.548994,8,
+S1,ADAUSDT,proportional,fast_pf,-1.00252,0.0867544,-1.17256,-0.832481,8,
+S1-keep,ADAUSDT,proportional,fast_pf,-0.666851,0.0876754,-0.838695,-0.495007,8,
+S0,LTCUSDT,pessimistic,fast_pf,-0.896152,0.0552,-1.00434,-0.78796,8,
+S1,LTCUSDT,pessimistic,fast_pf,-1.05031,0.0542767,-1.15669,-0.943928,8,
+S1-keep,LTCUSDT,pessimistic,fast_pf,-0.907314,0.0589599,-1.02288,-0.791753,8,
+S0,LTCUSDT,proportional,fast_pf,-0.686196,0.0714588,-0.826256,-0.546137,8,
+S1,LTCUSDT,proportional,fast_pf,-0.898189,0.0657673,-1.02709,-0.769285,8,
+S1-keep,LTCUSDT,proportional,fast_pf,-0.67908,0.077013,-0.830025,-0.528134,8,
+S0,LINKUSDT,pessimistic,fast_pf,-0.827637,0.0376543,-0.90144,-0.753835,8,
+S1,LINKUSDT,pessimistic,fast_pf,-0.903063,0.0498066,-1.00068,-0.805442,8,
+S1-keep,LINKUSDT,pessimistic,fast_pf,-0.840427,0.0348008,-0.908636,-0.772217,8,
+S0,LINKUSDT,proportional,fast_pf,-0.725735,0.0356279,-0.795566,-0.655905,8,
+S1,LINKUSDT,proportional,fast_pf,-0.817905,0.0475255,-0.911055,-0.724755,8,
+S1-keep,LINKUSDT,proportional,fast_pf,-0.729819,0.0345498,-0.797536,-0.662101,8,
+S0,BTCUSDT,pessimistic,fast_fresh_pf,-0.577807,0.0176251,-0.612352,-0.543262,8,
+S1,BTCUSDT,pessimistic,fast_fresh_pf,-0.658388,0.0198069,-0.69721,-0.619567,8,
+S1-keep,BTCUSDT,pessimistic,fast_fresh_pf,-0.599695,0.0219145,-0.642648,-0.556743,8,
+S0,BTCUSDT,proportional,fast_fresh_pf,-0.481277,0.0191603,-0.518832,-0.443723,8,
+S1,BTCUSDT,proportional,fast_fresh_pf,-0.500868,0.0212742,-0.542566,-0.459171,8,
+S1-keep,BTCUSDT,proportional,fast_fresh_pf,-0.456655,0.0245249,-0.504724,-0.408586,8,
+S0,ETHUSDT,pessimistic,fast_fresh_pf,-0.634356,0.0227176,-0.678882,-0.589829,8,
+S1,ETHUSDT,pessimistic,fast_fresh_pf,-0.718691,0.021284,-0.760407,-0.676974,8,
+S1-keep,ETHUSDT,pessimistic,fast_fresh_pf,-0.665181,0.023615,-0.711467,-0.618896,8,
+S0,ETHUSDT,proportional,fast_fresh_pf,-0.548786,0.0237498,-0.595335,-0.502236,8,
+S1,ETHUSDT,proportional,fast_fresh_pf,-0.589609,0.0245011,-0.637631,-0.541587,8,
+S1-keep,ETHUSDT,proportional,fast_fresh_pf,-0.538516,0.0267766,-0.590998,-0.486034,8,
+S0,BNBUSDT,pessimistic,fast_fresh_pf,-0.633226,0.0269934,-0.686133,-0.580319,8,
+S1,BNBUSDT,pessimistic,fast_fresh_pf,-0.720684,0.031347,-0.782124,-0.659244,8,
+S1-keep,BNBUSDT,pessimistic,fast_fresh_pf,-0.638745,0.0333273,-0.704067,-0.573424,8,
+S0,BNBUSDT,proportional,fast_fresh_pf,-0.539703,0.0298188,-0.598148,-0.481258,8,
+S1,BNBUSDT,proportional,fast_fresh_pf,-0.618399,0.0336686,-0.68439,-0.552409,8,
+S1-keep,BNBUSDT,proportional,fast_fresh_pf,-0.526171,0.0341008,-0.593008,-0.459333,8,
+S0,SOLUSDT,pessimistic,fast_fresh_pf,-0.7316,0.030544,-0.791466,-0.671733,8,
+S1,SOLUSDT,pessimistic,fast_fresh_pf,-0.743002,0.0326453,-0.806986,-0.679017,8,
+S1-keep,SOLUSDT,pessimistic,fast_fresh_pf,-0.734897,0.0271761,-0.788162,-0.681632,8,
+S0,SOLUSDT,proportional,fast_fresh_pf,-0.685531,0.0246377,-0.733821,-0.637242,8,
+S1,SOLUSDT,proportional,fast_fresh_pf,-0.701092,0.0284536,-0.756861,-0.645323,8,
+S1-keep,SOLUSDT,proportional,fast_fresh_pf,-0.684877,0.0222088,-0.728406,-0.641347,8,
+S0,XRPUSDT,pessimistic,fast_fresh_pf,-0.811033,0.0615231,-0.931618,-0.690447,8,
+S1,XRPUSDT,pessimistic,fast_fresh_pf,-0.994536,0.0451817,-1.08309,-0.90598,8,
+S1-keep,XRPUSDT,pessimistic,fast_fresh_pf,-0.813598,0.0607313,-0.932631,-0.694564,8,
+S0,XRPUSDT,proportional,fast_fresh_pf,-0.404923,0.105503,-0.611708,-0.198138,8,
+S1,XRPUSDT,proportional,fast_fresh_pf,-0.614813,0.115163,-0.840532,-0.389094,8,
+S1-keep,XRPUSDT,proportional,fast_fresh_pf,-0.377754,0.107626,-0.588702,-0.166806,8,
+S0,DOGEUSDT,pessimistic,fast_fresh_pf,-0.826826,0.052156,-0.929051,-0.7246,8,
+S1,DOGEUSDT,pessimistic,fast_fresh_pf,-0.97412,0.0475944,-1.0674,-0.880835,8,
+S1-keep,DOGEUSDT,pessimistic,fast_fresh_pf,-0.847633,0.0607023,-0.96661,-0.728657,8,
+S0,DOGEUSDT,proportional,fast_fresh_pf,-0.643896,0.0735691,-0.788091,-0.499701,8,
+S1,DOGEUSDT,proportional,fast_fresh_pf,-0.829706,0.0641369,-0.955415,-0.703998,8,
+S1-keep,DOGEUSDT,proportional,fast_fresh_pf,-0.642432,0.0846749,-0.808395,-0.47647,8,
+S0,ADAUSDT,pessimistic,fast_fresh_pf,-1.13046,0.0711156,-1.26984,-0.991071,8,
+S1,ADAUSDT,pessimistic,fast_fresh_pf,-1.26227,0.0803272,-1.41971,-1.10483,8,
+S1-keep,ADAUSDT,pessimistic,fast_fresh_pf,-1.12528,0.0685586,-1.25965,-0.990905,8,
+S0,ADAUSDT,proportional,fast_fresh_pf,-0.705175,0.0801913,-0.86235,-0.548,8,
+S1,ADAUSDT,proportional,fast_fresh_pf,-0.98987,0.085865,-1.15817,-0.821575,8,
+S1-keep,ADAUSDT,proportional,fast_fresh_pf,-0.666581,0.087531,-0.838142,-0.49502,8,
+S0,LTCUSDT,pessimistic,fast_fresh_pf,-0.894313,0.0550924,-1.00229,-0.786332,8,
+S1,LTCUSDT,pessimistic,fast_fresh_pf,-1.04564,0.0549496,-1.15334,-0.937939,8,
+S1-keep,LTCUSDT,pessimistic,fast_fresh_pf,-0.904186,0.0590072,-1.01984,-0.788532,8,
+S0,LTCUSDT,proportional,fast_fresh_pf,-0.684112,0.0714448,-0.824143,-0.54408,8,
+S1,LTCUSDT,proportional,fast_fresh_pf,-0.892431,0.0659411,-1.02168,-0.763187,8,
+S1-keep,LTCUSDT,proportional,fast_fresh_pf,-0.676038,0.0770098,-0.826977,-0.525098,8,
+S0,LINKUSDT,pessimistic,fast_fresh_pf,-0.827934,0.0364839,-0.899443,-0.756426,8,
+S1,LINKUSDT,pessimistic,fast_fresh_pf,-0.903563,0.0473352,-0.99634,-0.810786,8,
+S1-keep,LINKUSDT,pessimistic,fast_fresh_pf,-0.840504,0.0339712,-0.907088,-0.773921,8,
+S0,LINKUSDT,proportional,fast_fresh_pf,-0.726707,0.0358569,-0.796986,-0.656427,8,
+S1,LINKUSDT,proportional,fast_fresh_pf,-0.816437,0.0459583,-0.906515,-0.726359,8,
+S1-keep,LINKUSDT,proportional,fast_fresh_pf,-0.730119,0.0349675,-0.798655,-0.661582,8,
+S0,BTCUSDT,pessimistic,fast_stale_pf,-0.472552,0.09091,-0.650736,-0.294369,8,
+S1,BTCUSDT,pessimistic,fast_stale_pf,-0.633082,0.0344895,-0.700681,-0.565482,8,
+S1-keep,BTCUSDT,pessimistic,fast_stale_pf,-0.51676,0.0972708,-0.70741,-0.326109,8,
+S0,BTCUSDT,proportional,fast_stale_pf,-0.449839,0.0985488,-0.642994,-0.256683,8,
+S1,BTCUSDT,proportional,fast_stale_pf,-0.59796,0.0358515,-0.668228,-0.527691,8,
+S1-keep,BTCUSDT,proportional,fast_stale_pf,-0.452857,0.0986606,-0.646232,-0.259482,8,
+S0,ETHUSDT,pessimistic,fast_stale_pf,-0.540775,0.0665067,-0.671128,-0.410422,8,
+S1,ETHUSDT,pessimistic,fast_stale_pf,-0.721894,0.0192537,-0.759631,-0.684156,8,
+S1-keep,ETHUSDT,pessimistic,fast_stale_pf,-0.67309,0.056767,-0.784353,-0.561827,8,
+S0,ETHUSDT,proportional,fast_stale_pf,-0.48917,0.0654262,-0.617405,-0.360935,8,
+S1,ETHUSDT,proportional,fast_stale_pf,-0.693265,0.0218184,-0.736029,-0.650501,8,
+S1-keep,ETHUSDT,proportional,fast_stale_pf,-0.644517,0.0726356,-0.786883,-0.502152,8,
+S0,BNBUSDT,pessimistic,fast_stale_pf,-0.605836,0.0591094,-0.721691,-0.489982,8,
+S1,BNBUSDT,pessimistic,fast_stale_pf,-0.728816,0.037958,-0.803213,-0.654418,8,
+S1-keep,BNBUSDT,pessimistic,fast_stale_pf,-0.661274,0.0527354,-0.764635,-0.557912,8,
+S0,BNBUSDT,proportional,fast_stale_pf,-0.579368,0.0541581,-0.685518,-0.473219,8,
+S1,BNBUSDT,proportional,fast_stale_pf,-0.708693,0.0385371,-0.784226,-0.63316,8,
+S1-keep,BNBUSDT,proportional,fast_stale_pf,-0.629885,0.0472025,-0.722402,-0.537369,8,
+S0,SOLUSDT,pessimistic,fast_stale_pf,-0.558396,0.0478496,-0.652182,-0.464611,8,
+S1,SOLUSDT,pessimistic,fast_stale_pf,-0.669299,0.0558626,-0.778789,-0.559808,8,
+S1-keep,SOLUSDT,pessimistic,fast_stale_pf,-0.582585,0.0509859,-0.682518,-0.482653,8,
+S0,SOLUSDT,proportional,fast_stale_pf,-0.540988,0.0474503,-0.633991,-0.447986,8,
+S1,SOLUSDT,proportional,fast_stale_pf,-0.653618,0.0544291,-0.760299,-0.546937,8,
+S1-keep,SOLUSDT,proportional,fast_stale_pf,-0.552214,0.0445197,-0.639473,-0.464955,8,
+S0,XRPUSDT,pessimistic,fast_stale_pf,-1.33367,0.282549,-1.88746,-0.779871,7,
+S1,XRPUSDT,pessimistic,fast_stale_pf,-1.06009,0.119814,-1.29492,-0.825249,8,
+S1-keep,XRPUSDT,pessimistic,fast_stale_pf,-1.30155,0.387117,-2.0603,-0.542802,6,
+S0,XRPUSDT,proportional,fast_stale_pf,-1.23205,0.343452,-1.90521,-0.55888,7,
+S1,XRPUSDT,proportional,fast_stale_pf,-0.944287,0.122802,-1.18498,-0.703595,8,
+S1-keep,XRPUSDT,proportional,fast_stale_pf,-1.90989,0.383289,-2.66113,-1.15864,4,
+S0,DOGEUSDT,pessimistic,fast_stale_pf,-0.817577,0.0622694,-0.939625,-0.695529,8,
+S1,DOGEUSDT,pessimistic,fast_stale_pf,-0.963567,0.0651702,-1.0913,-0.835833,8,
+S1-keep,DOGEUSDT,pessimistic,fast_stale_pf,-0.879199,0.0914373,-1.05842,-0.699982,8,
+S0,DOGEUSDT,proportional,fast_stale_pf,-0.585487,0.127323,-0.83504,-0.335935,8,
+S1,DOGEUSDT,proportional,fast_stale_pf,-0.883347,0.091092,-1.06189,-0.704807,8,
+S1-keep,DOGEUSDT,proportional,fast_stale_pf,-0.768499,0.15909,-1.08032,-0.456682,8,
+S0,ADAUSDT,pessimistic,fast_stale_pf,-1.33803,0.284332,-1.89532,-0.780739,8,
+S1,ADAUSDT,pessimistic,fast_stale_pf,-1.30099,0.125881,-1.54772,-1.05427,8,
+S1-keep,ADAUSDT,pessimistic,fast_stale_pf,-1.31556,0.145139,-1.60003,-1.03108,8,
+S0,ADAUSDT,proportional,fast_stale_pf,-0.592162,0.175855,-0.936839,-0.247486,5,
+S1,ADAUSDT,proportional,fast_stale_pf,-1.28208,0.133035,-1.54283,-1.02133,8,
+S1-keep,ADAUSDT,proportional,fast_stale_pf,-0.922734,0.37938,-1.66632,-0.179148,4,
+S0,LTCUSDT,pessimistic,fast_stale_pf,-0.994551,0.124935,-1.23942,-0.749678,8,
+S1,LTCUSDT,pessimistic,fast_stale_pf,-1.12468,0.0705371,-1.26294,-0.986432,8,
+S1-keep,LTCUSDT,pessimistic,fast_stale_pf,-1.02615,0.199787,-1.41773,-0.63457,8,
+S0,LTCUSDT,proportional,fast_stale_pf,-0.945637,0.109711,-1.16067,-0.730605,8,
+S1,LTCUSDT,proportional,fast_stale_pf,-1.04385,0.0786739,-1.19806,-0.889654,8,
+S1-keep,LTCUSDT,proportional,fast_stale_pf,-1.25194,0.210368,-1.66426,-0.839615,6,
+S0,LINKUSDT,pessimistic,fast_stale_pf,-0.762461,0.134998,-1.02706,-0.497865,8,
+S1,LINKUSDT,pessimistic,fast_stale_pf,-0.85841,0.103325,-1.06093,-0.655892,8,
+S1-keep,LINKUSDT,pessimistic,fast_stale_pf,-0.77953,0.121723,-1.01811,-0.540952,8,
+S0,LINKUSDT,proportional,fast_stale_pf,-0.689016,0.123475,-0.931028,-0.447004,8,
+S1,LINKUSDT,proportional,fast_stale_pf,-0.831936,0.0987317,-1.02545,-0.638421,8,
+S1-keep,LINKUSDT,proportional,fast_stale_pf,-0.735425,0.118755,-0.968186,-0.502665,8,
+S0,BTCUSDT,pessimistic,stale_share,0.00937104,0.0019682,0.00551337,0.0132287,8,
+S1,BTCUSDT,pessimistic,stale_share,0.0445676,0.00296372,0.0387588,0.0503765,8,
+S1-keep,BTCUSDT,pessimistic,stale_share,0.00696162,0.00136071,0.00429463,0.0096286,8,
+S0,BTCUSDT,proportional,stale_share,0.00741472,0.0016806,0.00412075,0.0107087,8,
+S1,BTCUSDT,proportional,stale_share,0.0343077,0.0028775,0.0286678,0.0399476,8,
+S1-keep,BTCUSDT,proportional,stale_share,0.00497654,0.00108016,0.00285943,0.00709365,8,
+S0,ETHUSDT,pessimistic,stale_share,0.011099,0.00288136,0.00545157,0.0167465,8,
+S1,ETHUSDT,pessimistic,stale_share,0.0439256,0.00402453,0.0360375,0.0518136,8,
+S1-keep,ETHUSDT,pessimistic,stale_share,0.00880164,0.00225272,0.0043863,0.013217,8,
+S0,ETHUSDT,proportional,stale_share,0.00894051,0.00240189,0.00423281,0.0136482,8,
+S1,ETHUSDT,proportional,stale_share,0.0353635,0.00331714,0.0288619,0.0418651,8,
+S1-keep,ETHUSDT,proportional,stale_share,0.00622871,0.00165687,0.00298123,0.00947618,8,
+S0,BNBUSDT,pessimistic,stale_share,0.0238025,0.00652568,0.0110122,0.0365929,8,
+S1,BNBUSDT,pessimistic,stale_share,0.0503289,0.00791736,0.0348108,0.0658469,8,
+S1-keep,BNBUSDT,pessimistic,stale_share,0.020407,0.00590054,0.00884198,0.0319721,8,
+S0,BNBUSDT,proportional,stale_share,0.0182169,0.00491152,0.00859028,0.0278434,8,
+S1,BNBUSDT,proportional,stale_share,0.0402119,0.0059316,0.0285859,0.0518378,8,
+S1-keep,BNBUSDT,proportional,stale_share,0.0140894,0.00408844,0.00607609,0.0221028,8,
+S0,SOLUSDT,pessimistic,stale_share,0.0462634,0.00936108,0.0279157,0.0646111,8,
+S1,SOLUSDT,pessimistic,stale_share,0.0663951,0.0101782,0.0464458,0.0863443,8,
+S1-keep,SOLUSDT,pessimistic,stale_share,0.0415144,0.00801564,0.0258037,0.057225,8,
+S0,SOLUSDT,proportional,stale_share,0.0411704,0.00846441,0.0245802,0.0577607,8,
+S1,SOLUSDT,proportional,stale_share,0.0598132,0.0087445,0.042674,0.0769524,8,
+S1-keep,SOLUSDT,proportional,stale_share,0.0359019,0.00694055,0.0222984,0.0495054,8,
+S0,XRPUSDT,pessimistic,stale_share,0.00397182,0.00101537,0.00198171,0.00596194,8,
+S1,XRPUSDT,pessimistic,stale_share,0.0358238,0.00393058,0.0281199,0.0435277,8,
+S1-keep,XRPUSDT,pessimistic,stale_share,0.00295337,0.000778253,0.001428,0.00447875,8,
+S0,XRPUSDT,proportional,stale_share,0.00248475,0.000631954,0.00124612,0.00372338,8,
+S1,XRPUSDT,proportional,stale_share,0.0277493,0.00391363,0.0200786,0.03542,8,
+S1-keep,XRPUSDT,proportional,stale_share,0.0017226,0.000494481,0.000753416,0.00269178,8,
+S0,DOGEUSDT,pessimistic,stale_share,0.0128021,0.00265565,0.00759699,0.0180071,8,
+S1,DOGEUSDT,pessimistic,stale_share,0.0435497,0.0049204,0.0339057,0.0531937,8,
+S1-keep,DOGEUSDT,pessimistic,stale_share,0.0116429,0.00243649,0.00686733,0.0164184,8,
+S0,DOGEUSDT,proportional,stale_share,0.00803681,0.00213556,0.00385111,0.0122225,8,
+S1,DOGEUSDT,proportional,stale_share,0.0359405,0.00422101,0.0276673,0.0442137,8,
+S1-keep,DOGEUSDT,proportional,stale_share,0.00669437,0.00192011,0.00293096,0.0104578,8,
+S0,ADAUSDT,pessimistic,stale_share,0.00486361,0.00118848,0.00253418,0.00719303,8,
+S1,ADAUSDT,pessimistic,stale_share,0.0442273,0.00551673,0.0334145,0.05504,8,
+S1-keep,ADAUSDT,pessimistic,stale_share,0.00450055,0.00108498,0.00237399,0.00662711,8,
+S0,ADAUSDT,proportional,stale_share,0.00222837,0.000351044,0.00154033,0.00291642,8,
+S1,ADAUSDT,proportional,stale_share,0.0358782,0.0042167,0.0276134,0.0441429,8,
+S1-keep,ADAUSDT,proportional,stale_share,0.00186113,0.000293803,0.00128528,0.00243699,8,
+S0,LTCUSDT,pessimistic,stale_share,0.0106885,0.00266107,0.00547278,0.0159042,8,
+S1,LTCUSDT,pessimistic,stale_share,0.0404153,0.00472507,0.0311541,0.0496764,8,
+S1-keep,LTCUSDT,pessimistic,stale_share,0.00994886,0.00259312,0.00486634,0.0150314,8,
+S0,LTCUSDT,proportional,stale_share,0.00606148,0.00150185,0.00311785,0.00900511,8,
+S1,LTCUSDT,proportional,stale_share,0.0327867,0.00368868,0.0255569,0.0400165,8,
+S1-keep,LTCUSDT,proportional,stale_share,0.00511592,0.00135392,0.00246223,0.0077696,8,
+S0,LINKUSDT,pessimistic,stale_share,0.0243216,0.00389565,0.0166861,0.031957,8,
+S1,LINKUSDT,pessimistic,stale_share,0.0528203,0.00732495,0.0384634,0.0671772,8,
+S1-keep,LINKUSDT,pessimistic,stale_share,0.0229168,0.00401743,0.0150426,0.030791,8,
+S0,LINKUSDT,proportional,stale_share,0.0170137,0.00191318,0.0132639,0.0207636,8,
+S1,LINKUSDT,proportional,stale_share,0.0424346,0.0042539,0.034097,0.0507722,8,
+S1-keep,LINKUSDT,proportional,stale_share,0.0151594,0.00170525,0.0118171,0.0185016,8,
+S0,BTCUSDT,pessimistic,mean_log_q0_fills,3.39193,0.0985221,3.19882,3.58503,8,
+S1,BTCUSDT,pessimistic,mean_log_q0_fills,4.31712,0.128733,4.06481,4.56944,8,
+S1-keep,BTCUSDT,pessimistic,mean_log_q0_fills,4.62916,0.10472,4.42391,4.83441,8,
+S0,BTCUSDT,proportional,mean_log_q0_fills,3.87743,0.105833,3.66999,4.08486,8,
+S1,BTCUSDT,proportional,mean_log_q0_fills,4.77846,0.126245,4.53102,5.0259,8,
+S1-keep,BTCUSDT,proportional,mean_log_q0_fills,4.95375,0.117593,4.72326,5.18423,8,
+S0,ETHUSDT,pessimistic,mean_log_q0_fills,3.19455,0.138909,2.92229,3.46682,8,
+S1,ETHUSDT,pessimistic,mean_log_q0_fills,4.19601,0.123926,3.95311,4.4389,8,
+S1-keep,ETHUSDT,pessimistic,mean_log_q0_fills,4.36392,0.137951,4.09354,4.63431,8,
+S0,ETHUSDT,proportional,mean_log_q0_fills,3.5867,0.154143,3.28458,3.88882,8,
+S1,ETHUSDT,proportional,mean_log_q0_fills,4.55323,0.142274,4.27437,4.83209,8,
+S1-keep,ETHUSDT,proportional,mean_log_q0_fills,4.65381,0.172313,4.31608,4.99154,8,
+S0,BNBUSDT,pessimistic,mean_log_q0_fills,2.79466,0.153349,2.4941,3.09522,8,
+S1,BNBUSDT,pessimistic,mean_log_q0_fills,3.34846,0.173637,3.00813,3.68879,8,
+S1-keep,BNBUSDT,pessimistic,mean_log_q0_fills,3.25581,0.176763,2.90936,3.60227,8,
+S0,BNBUSDT,proportional,mean_log_q0_fills,2.89999,0.159109,2.58814,3.21185,8,
+S1,BNBUSDT,proportional,mean_log_q0_fills,3.42718,0.17995,3.07448,3.77989,8,
+S1-keep,BNBUSDT,proportional,mean_log_q0_fills,3.34215,0.182646,2.98417,3.70014,8,
+S0,SOLUSDT,pessimistic,mean_log_q0_fills,1.51543,0.148221,1.22491,1.80594,8,
+S1,SOLUSDT,pessimistic,mean_log_q0_fills,1.77727,0.155453,1.47259,2.08196,8,
+S1-keep,SOLUSDT,pessimistic,mean_log_q0_fills,1.7233,0.160498,1.40872,2.03788,8,
+S0,SOLUSDT,proportional,mean_log_q0_fills,1.53292,0.149273,1.24034,1.82549,8,
+S1,SOLUSDT,proportional,mean_log_q0_fills,1.80399,0.158631,1.49307,2.11491,8,
+S1-keep,SOLUSDT,proportional,mean_log_q0_fills,1.74188,0.161903,1.42455,2.05921,8,
+S0,XRPUSDT,pessimistic,mean_log_q0_fills,5.29345,0.165907,4.96827,5.61863,8,
+S1,XRPUSDT,pessimistic,mean_log_q0_fills,5.08463,0.160922,4.76923,5.40004,8,
+S1-keep,XRPUSDT,pessimistic,mean_log_q0_fills,5.35343,0.153316,5.05293,5.65393,8,
+S0,XRPUSDT,proportional,mean_log_q0_fills,5.21432,0.168576,4.88391,5.54473,8,
+S1,XRPUSDT,proportional,mean_log_q0_fills,5.16213,0.167776,4.83329,5.49097,8,
+S1-keep,XRPUSDT,proportional,mean_log_q0_fills,5.3232,0.153948,5.02146,5.62494,8,
+S0,DOGEUSDT,pessimistic,mean_log_q0_fills,4.13468,0.300159,3.54636,4.72299,8,
+S1,DOGEUSDT,pessimistic,mean_log_q0_fills,4.07598,0.277653,3.53178,4.62017,8,
+S1-keep,DOGEUSDT,pessimistic,mean_log_q0_fills,4.22135,0.29344,3.64621,4.79649,8,
+S0,DOGEUSDT,proportional,mean_log_q0_fills,4.07619,0.291796,3.50427,4.64811,8,
+S1,DOGEUSDT,proportional,mean_log_q0_fills,4.09184,0.279301,3.54441,4.63927,8,
+S1-keep,DOGEUSDT,proportional,mean_log_q0_fills,4.20387,0.289636,3.63619,4.77156,8,
+S0,ADAUSDT,pessimistic,mean_log_q0_fills,4.98136,0.148835,4.68965,5.27308,8,
+S1,ADAUSDT,pessimistic,mean_log_q0_fills,4.75999,0.13139,4.50247,5.01752,8,
+S1-keep,ADAUSDT,pessimistic,mean_log_q0_fills,5.01388,0.153132,4.71375,5.31402,8,
+S0,ADAUSDT,proportional,mean_log_q0_fills,4.84535,0.142096,4.56684,5.12386,8,
+S1,ADAUSDT,proportional,mean_log_q0_fills,4.75534,0.129573,4.50138,5.0093,8,
+S1-keep,ADAUSDT,proportional,mean_log_q0_fills,4.95769,0.149381,4.6649,5.25047,8,
+S0,LTCUSDT,pessimistic,mean_log_q0_fills,4.23026,0.134391,3.96685,4.49367,8,
+S1,LTCUSDT,pessimistic,mean_log_q0_fills,4.09782,0.126034,3.85079,4.34485,8,
+S1-keep,LTCUSDT,pessimistic,mean_log_q0_fills,4.28205,0.130735,4.02581,4.53829,8,
+S0,LTCUSDT,proportional,mean_log_q0_fills,4.15097,0.126525,3.90298,4.39896,8,
+S1,LTCUSDT,proportional,mean_log_q0_fills,4.11071,0.125231,3.86526,4.35616,8,
+S1-keep,LTCUSDT,proportional,mean_log_q0_fills,4.26029,0.129744,4.00599,4.51459,8,
+S0,LINKUSDT,pessimistic,mean_log_q0_fills,2.69008,0.277578,2.14603,3.23413,8,
+S1,LINKUSDT,pessimistic,mean_log_q0_fills,2.83385,0.228138,2.3867,3.281,8,
+S1-keep,LINKUSDT,pessimistic,mean_log_q0_fills,2.85244,0.253845,2.35491,3.34998,8,
+S0,LINKUSDT,proportional,mean_log_q0_fills,2.65758,0.262109,2.14385,3.17131,8,
+S1,LINKUSDT,proportional,mean_log_q0_fills,2.84317,0.225568,2.40105,3.28528,8,
+S1-keep,LINKUSDT,proportional,mean_log_q0_fills,2.83961,0.245668,2.3581,3.32112,8,
+S0,BTCUSDT,pessimistic,mean_log_q0_placed,5.04916,0.103109,4.84707,5.25126,8,
+S1,BTCUSDT,pessimistic,mean_log_q0_placed,5.79358,0.148165,5.50318,6.08399,8,
+S1-keep,BTCUSDT,pessimistic,mean_log_q0_placed,5.88274,0.119303,5.64891,6.11657,8,
+S0,BTCUSDT,proportional,mean_log_q0_placed,5.14027,0.103476,4.93745,5.34308,8,
+S1,BTCUSDT,proportional,mean_log_q0_placed,5.8047,0.148205,5.51422,6.09519,8,
+S1-keep,BTCUSDT,proportional,mean_log_q0_placed,5.88454,0.125421,5.63872,6.13036,8,
+S0,ETHUSDT,pessimistic,mean_log_q0_placed,4.86244,0.138079,4.59181,5.13308,8,
+S1,ETHUSDT,pessimistic,mean_log_q0_placed,5.61506,0.202272,5.21861,6.01151,8,
+S1-keep,ETHUSDT,pessimistic,mean_log_q0_placed,5.6748,0.16553,5.35037,5.99924,8,
+S0,ETHUSDT,proportional,mean_log_q0_placed,4.94036,0.147205,4.65184,5.22888,8,
+S1,ETHUSDT,proportional,mean_log_q0_placed,5.62647,0.204105,5.22642,6.02652,8,
+S1-keep,ETHUSDT,proportional,mean_log_q0_placed,5.68926,0.175479,5.34532,6.03319,8,
+S0,BNBUSDT,pessimistic,mean_log_q0_placed,3.37393,0.177925,3.0252,3.72266,8,
+S1,BNBUSDT,pessimistic,mean_log_q0_placed,3.75954,0.18843,3.39022,4.12886,8,
+S1-keep,BNBUSDT,pessimistic,mean_log_q0_placed,3.70746,0.201452,3.31261,4.1023,8,
+S0,BNBUSDT,proportional,mean_log_q0_placed,3.39781,0.178112,3.04871,3.74691,8,
+S1,BNBUSDT,proportional,mean_log_q0_placed,3.76338,0.18803,3.39484,4.13191,8,
+S1-keep,BNBUSDT,proportional,mean_log_q0_placed,3.72478,0.200538,3.33173,4.11784,8,
+S0,SOLUSDT,pessimistic,mean_log_q0_placed,1.87938,0.175364,1.53566,2.22309,8,
+S1,SOLUSDT,pessimistic,mean_log_q0_placed,2.05141,0.182956,1.69282,2.41001,8,
+S1-keep,SOLUSDT,pessimistic,mean_log_q0_placed,2.05474,0.187647,1.68695,2.42253,8,
+S0,SOLUSDT,proportional,mean_log_q0_placed,1.87864,0.174575,1.53648,2.22081,8,
+S1,SOLUSDT,proportional,mean_log_q0_placed,2.05198,0.182709,1.69387,2.41009,8,
+S1-keep,SOLUSDT,proportional,mean_log_q0_placed,2.05432,0.186779,1.68824,2.42041,8,
+S0,XRPUSDT,pessimistic,mean_log_q0_placed,5.43239,0.155793,5.12704,5.73774,8,
+S1,XRPUSDT,pessimistic,mean_log_q0_placed,5.26494,0.131454,5.00729,5.52259,8,
+S1-keep,XRPUSDT,pessimistic,mean_log_q0_placed,5.47454,0.147079,5.18627,5.76282,8,
+S0,XRPUSDT,proportional,mean_log_q0_placed,5.35185,0.156494,5.04513,5.65858,8,
+S1,XRPUSDT,proportional,mean_log_q0_placed,5.26441,0.132267,5.00516,5.52365,8,
+S1-keep,XRPUSDT,proportional,mean_log_q0_placed,5.43367,0.145448,5.14859,5.71875,8,
+S0,DOGEUSDT,pessimistic,mean_log_q0_placed,4.32742,0.281215,3.77624,4.8786,8,
+S1,DOGEUSDT,pessimistic,mean_log_q0_placed,4.3458,0.259964,3.83627,4.85533,8,
+S1-keep,DOGEUSDT,pessimistic,mean_log_q0_placed,4.3979,0.274805,3.85928,4.93651,8,
+S0,DOGEUSDT,proportional,mean_log_q0_placed,4.27602,0.274357,3.73828,4.81376,8,
+S1,DOGEUSDT,proportional,mean_log_q0_placed,4.34167,0.25947,3.8331,4.85023,8,
+S1-keep,DOGEUSDT,proportional,mean_log_q0_placed,4.37659,0.27117,3.8451,4.90809,8,
+S0,ADAUSDT,pessimistic,mean_log_q0_placed,5.15154,0.160207,4.83753,5.46554,8,
+S1,ADAUSDT,pessimistic,mean_log_q0_placed,5.02607,0.181973,4.6694,5.38274,8,
+S1-keep,ADAUSDT,pessimistic,mean_log_q0_placed,5.13797,0.157948,4.82839,5.44755,8,
+S0,ADAUSDT,proportional,mean_log_q0_placed,5.03568,0.149891,4.74189,5.32947,8,
+S1,ADAUSDT,proportional,mean_log_q0_placed,5.01745,0.182016,4.6607,5.3742,8,
+S1-keep,ADAUSDT,proportional,mean_log_q0_placed,5.08956,0.152723,4.79022,5.3889,8,
+S0,LTCUSDT,pessimistic,mean_log_q0_placed,4.40041,0.125901,4.15365,4.64718,8,
+S1,LTCUSDT,pessimistic,mean_log_q0_placed,4.35482,0.11852,4.12252,4.58711,8,
+S1-keep,LTCUSDT,pessimistic,mean_log_q0_placed,4.44428,0.122756,4.20368,4.68488,8,
+S0,LTCUSDT,proportional,mean_log_q0_placed,4.33947,0.120635,4.10302,4.57591,8,
+S1,LTCUSDT,proportional,mean_log_q0_placed,4.35027,0.118792,4.11744,4.58311,8,
+S1-keep,LTCUSDT,proportional,mean_log_q0_placed,4.42443,0.122625,4.18409,4.66478,8,
+S0,LINKUSDT,pessimistic,mean_log_q0_placed,2.96748,0.250977,2.47556,3.45939,8,
+S1,LINKUSDT,pessimistic,mean_log_q0_placed,3.04768,0.234461,2.58813,3.50722,8,
+S1-keep,LINKUSDT,pessimistic,mean_log_q0_placed,3.08901,0.238604,2.62134,3.55667,8,
+S0,LINKUSDT,proportional,mean_log_q0_placed,2.9354,0.241187,2.46267,3.40812,8,
+S1,LINKUSDT,proportional,mean_log_q0_placed,3.04122,0.232857,2.58482,3.49762,8,
+S1-keep,LINKUSDT,proportional,mean_log_q0_placed,3.07243,0.233537,2.61469,3.53016,8,
+S0,BTCUSDT,pessimistic,n_fills,64310.9,7572.52,49468.7,79153,8,
+S1,BTCUSDT,pessimistic,n_fills,23741.4,2892.25,18072.6,29410.2,8,
+S1-keep,BTCUSDT,pessimistic,n_fills,41152.9,4624.76,32088.3,50217.4,8,
+S0,BTCUSDT,proportional,n_fills,80835.1,8694.41,63794.1,97876.2,8,
+S1,BTCUSDT,proportional,n_fills,32526.6,3851.77,24977.2,40076.1,8,
+S1-keep,BTCUSDT,proportional,n_fills,55925.9,5968.93,44226.8,67625,8,
+S0,ETHUSDT,pessimistic,n_fills,65032,8631.05,48115.1,81948.9,8,
+S1,ETHUSDT,pessimistic,n_fills,26291.4,4048.36,18356.6,34226.2,8,
+S1-keep,ETHUSDT,pessimistic,n_fills,43208.1,5811.72,31817.2,54599.1,8,
+S0,ETHUSDT,proportional,n_fills,77086.8,9517.15,58433.1,95740.4,8,
+S1,ETHUSDT,proportional,n_fills,32390.5,4693.12,23192,41589,8,
+S1-keep,ETHUSDT,proportional,n_fills,54013.8,6605.84,41066.3,66961.2,8,
+S0,BNBUSDT,pessimistic,n_fills,31039.5,3561.92,24058.1,38020.9,8,
+S1,BNBUSDT,pessimistic,n_fills,14302.4,2370.19,9656.8,18948,8,
+S1-keep,BNBUSDT,pessimistic,n_fills,24190,2972.6,18363.7,30016.3,8,
+S0,BNBUSDT,proportional,n_fills,35528.6,3845.39,27991.7,43065.6,8,
+S1,BNBUSDT,proportional,n_fills,16155.6,2495.31,11264.8,21046.4,8,
+S1-keep,BNBUSDT,proportional,n_fills,28126.9,3177.9,21898.2,34355.6,8,
+S0,SOLUSDT,pessimistic,n_fills,216883,60623,98061.6,335704,8,
+S1,SOLUSDT,pessimistic,n_fills,132820,35301.2,63630.1,202011,8,
+S1-keep,SOLUSDT,pessimistic,n_fills,165087,39757.3,87162.8,243011,8,
+S0,SOLUSDT,proportional,n_fills,228052,61900.6,106726,349377,8,
+S1,SOLUSDT,proportional,n_fills,139446,36316.6,68265.4,210626,8,
+S1-keep,SOLUSDT,proportional,n_fills,174334,40785.5,94394.3,254273,8,
+S0,XRPUSDT,pessimistic,n_fills,17173.1,3738.61,9845.44,24500.8,8,
+S1,XRPUSDT,pessimistic,n_fills,6656.75,1321.73,4066.16,9247.34,8,
+S1-keep,XRPUSDT,pessimistic,n_fills,14746.2,3029.39,8808.65,20683.8,8,
+S0,XRPUSDT,proportional,n_fills,22700.2,4215.6,14437.7,30962.8,8,
+S1,XRPUSDT,proportional,n_fills,8176.25,1381.18,5469.14,10883.4,8,
+S1-keep,XRPUSDT,proportional,n_fills,19372.6,3271.69,12960.1,25785.1,8,
+S0,DOGEUSDT,pessimistic,n_fills,54174.6,33285.2,-11064.5,119414,8,
+S1,DOGEUSDT,pessimistic,n_fills,29673.8,20753.1,-11002.4,70349.9,8,
+S1-keep,DOGEUSDT,pessimistic,n_fills,43776.2,26049.2,-7280.15,94832.7,8,
+S0,DOGEUSDT,proportional,n_fills,59375.2,34307.5,-7867.42,126618,8,
+S1,DOGEUSDT,proportional,n_fills,31444.9,21391.3,-10482.1,73371.9,8,
+S1-keep,DOGEUSDT,proportional,n_fills,47952.8,26816,-4606.58,100512,8,
+S0,ADAUSDT,pessimistic,n_fills,18949.4,6423.5,6359.31,31539.4,8,
+S1,ADAUSDT,pessimistic,n_fills,8487.25,3946.56,751.99,16222.5,8,
+S1-keep,ADAUSDT,pessimistic,n_fills,17057.9,5677.97,5929.06,28186.7,8,
+S0,ADAUSDT,proportional,n_fills,22392,6760.07,9142.27,35641.7,8,
+S1,ADAUSDT,proportional,n_fills,9409.75,4188.9,1199.51,17620,8,
+S1-keep,ADAUSDT,proportional,n_fills,19706.5,5962.88,8019.26,31393.7,8,
+S0,LTCUSDT,pessimistic,n_fills,25008,6202.08,12851.9,37164.1,8,
+S1,LTCUSDT,pessimistic,n_fills,11641.6,3389.73,4997.76,18285.5,8,
+S1-keep,LTCUSDT,pessimistic,n_fills,21005.2,5066.24,11075.4,30935.1,8,
+S0,LTCUSDT,proportional,n_fills,28905.5,6590.6,15987.9,41823.1,8,
+S1,LTCUSDT,proportional,n_fills,12825.5,3599.04,5771.39,19879.6,8,
+S1-keep,LTCUSDT,proportional,n_fills,24160,5406.51,13563.2,34756.8,8,
+S0,LINKUSDT,pessimistic,n_fills,67241,16941.8,34035,100447,8,
+S1,LINKUSDT,pessimistic,n_fills,36786,9529.22,18108.7,55463.3,8,
+S1-keep,LINKUSDT,pessimistic,n_fills,54959.4,13330.6,28831.4,81087.3,8,
+S0,LINKUSDT,proportional,n_fills,72928.1,17639.3,38355.1,107501,8,
+S1,LINKUSDT,proportional,n_fills,39611.9,9924.62,20159.6,59064.1,8,
+S1-keep,LINKUSDT,proportional,n_fills,59574.6,13861.1,32407,86742.3,8,
+S0,BTCUSDT,pessimistic,pnl_day,-46626.9,6264.27,-58904.8,-34348.9,8,
+S1,BTCUSDT,pessimistic,pnl_day,-18785.2,2783.17,-24240.2,-13330.2,8,
+S1-keep,BTCUSDT,pessimistic,pnl_day,-30831.3,4304.03,-39267.2,-22395.4,8,
+S0,BTCUSDT,proportional,pnl_day,-50425,6654.99,-63468.7,-37381.2,8,
+S1,BTCUSDT,proportional,pnl_day,-19894.1,3046.85,-25865.9,-13922.3,8,
+S1-keep,BTCUSDT,proportional,pnl_day,-33337.8,4535.96,-42228.3,-24447.3,8,
+S0,ETHUSDT,pessimistic,pnl_day,-50724.2,7550.87,-65523.9,-35924.5,8,
+S1,ETHUSDT,pessimistic,pnl_day,-22224.2,3989.47,-30043.6,-14404.9,8,
+S1-keep,ETHUSDT,pessimistic,pnl_day,-34887.9,5584.73,-45834,-23941.9,8,
+S0,ETHUSDT,proportional,pnl_day,-53311,7884.79,-68765.2,-37856.8,8,
+S1,ETHUSDT,proportional,pnl_day,-22820.3,4198.37,-31049.1,-14591.5,8,
+S1-keep,ETHUSDT,proportional,pnl_day,-36685.5,5849.19,-48150,-25221.1,8,
+S0,BNBUSDT,pessimistic,pnl_day,-23546.2,2949.49,-29327.2,-17765.2,8,
+S1,BNBUSDT,pessimistic,pnl_day,-11722.1,1800.4,-15250.9,-8193.31,8,
+S1-keep,BNBUSDT,pessimistic,pnl_day,-18506.2,2469.63,-23346.7,-13665.7,8,
+S0,BNBUSDT,proportional,pnl_day,-23934.7,3045.26,-29903.4,-17966,8,
+S1,BNBUSDT,proportional,pnl_day,-11613.9,1830.27,-15201.2,-8026.55,8,
+S1-keep,BNBUSDT,proportional,pnl_day,-18623.3,2502.81,-23528.8,-13717.8,8,
+S0,SOLUSDT,pessimistic,pnl_day,-159986,39875.8,-238142,-81829.1,8,
+S1,SOLUSDT,pessimistic,pnl_day,-98917.8,25301.9,-148509,-49326.1,8,
+S1-keep,SOLUSDT,pessimistic,pnl_day,-124583,28143.6,-179745,-69421.9,8,
+S0,SOLUSDT,proportional,pnl_day,-160786,39938.3,-239065,-82506.8,8,
+S1,SOLUSDT,proportional,pnl_day,-99672.7,25475.6,-149605,-49740.6,8,
+S1-keep,SOLUSDT,proportional,pnl_day,-124989,28126.6,-180117,-69860.9,8,
+S0,XRPUSDT,pessimistic,pnl_day,-17381,4503.2,-26207.3,-8554.76,8,
+S1,XRPUSDT,pessimistic,pnl_day,-8064.66,1954.94,-11896.3,-4232.97,8,
+S1-keep,XRPUSDT,pessimistic,pnl_day,-15257.1,3788.52,-22682.6,-7831.6,8,
+S0,XRPUSDT,proportional,pnl_day,-15224.4,4642.13,-24323,-6125.87,8,
+S1,XRPUSDT,proportional,pnl_day,-7209.55,2072.54,-11271.7,-3147.36,8,
+S1-keep,XRPUSDT,proportional,pnl_day,-12829.3,3892.15,-20457.9,-5200.64,8,
+S0,DOGEUSDT,pessimistic,pnl_day,-59103.1,39928,-137362,19155.8,8,
+S1,DOGEUSDT,pessimistic,pnl_day,-35735.4,27209.9,-89066.7,17596,8,
+S1-keep,DOGEUSDT,pessimistic,pnl_day,-50074.3,33736.4,-116198,16049,8,
+S0,DOGEUSDT,proportional,pnl_day,-58294.9,39944.4,-136586,19996.2,8,
+S1,DOGEUSDT,proportional,pnl_day,-35609.3,27076.2,-88678.6,17460.1,8,
+S1-keep,DOGEUSDT,proportional,pnl_day,-48908.3,33709.8,-114979,17162.8,8,
+S0,ADAUSDT,pessimistic,pnl_day,-21312.1,7894.04,-36784.4,-5839.82,8,
+S1,ADAUSDT,pessimistic,pnl_day,-10975.3,5629.58,-22009.2,58.7125,8,
+S1-keep,ADAUSDT,pessimistic,pnl_day,-19526.8,7450.43,-34129.7,-4924,8,
+S0,ADAUSDT,proportional,pnl_day,-19725,8001.66,-35408.2,-4041.72,8,
+S1,ADAUSDT,proportional,pnl_day,-10532.8,5622.14,-21552.2,486.572,8,
+S1-keep,ADAUSDT,proportional,pnl_day,-17604.4,7477.7,-32260.7,-2948.11,8,
+S0,LTCUSDT,pessimistic,pnl_day,-27161.2,8043.66,-42926.7,-11395.6,8,
+S1,LTCUSDT,pessimistic,pnl_day,-14394.2,4732.56,-23670,-5118.38,8,
+S1-keep,LTCUSDT,pessimistic,pnl_day,-23275,6921.03,-36840.2,-9709.77,8,
+S0,LTCUSDT,proportional,pnl_day,-26334.6,8099.39,-42209.4,-10459.7,8,
+S1,LTCUSDT,proportional,pnl_day,-13910.3,4687.61,-23098,-4722.55,8,
+S1-keep,LTCUSDT,proportional,pnl_day,-22086.3,6902.23,-35614.6,-8557.89,8,
+S0,LINKUSDT,pessimistic,pnl_day,-60327.5,14927.3,-89585.1,-31070,8,
+S1,LINKUSDT,pessimistic,pnl_day,-33647.6,8062.86,-49450.8,-17844.4,8,
+S1-keep,LINKUSDT,pessimistic,pnl_day,-49835.1,11678.4,-72724.8,-26945.3,8,
+S0,LINKUSDT,proportional,pnl_day,-60132.3,15137.8,-89802.4,-30462.2,8,
+S1,LINKUSDT,proportional,pnl_day,-33582.7,8081.35,-49422.1,-17743.3,8,
+S1-keep,LINKUSDT,proportional,pnl_day,-49148,11745.2,-72168.6,-26127.4,8,
+S1 - S0,BTCUSDT,pessimistic,pnl_pf,-0.0560307,0.0198331,-0.0949036,-0.0171578,8,S1 - S0
+S1 - S0,BTCUSDT,proportional,pnl_pf,0.0209492,0.0188302,-0.0159581,0.0578565,8,S1 - S0
+S1 - S0,ETHUSDT,pessimistic,pnl_pf,-0.0569424,0.00928674,-0.0751444,-0.0387404,8,S1 - S0
+S1 - S0,ETHUSDT,proportional,pnl_pf,-0.00181316,0.0128132,-0.0269271,0.0233007,8,S1 - S0
+S1 - S0,BNBUSDT,pessimistic,pnl_pf,-0.072821,0.0317833,-0.135116,-0.0105256,8,S1 - S0
+S1 - S0,BNBUSDT,proportional,pnl_pf,-0.0502282,0.0295396,-0.108126,0.00766932,8,S1 - S0
+S1 - S0,SOLUSDT,pessimistic,pnl_pf,0.00602178,0.0135212,-0.0204797,0.0325233,8,S1 - S0
+S1 - S0,SOLUSDT,proportional,pnl_pf,0.000460998,0.0137656,-0.0265196,0.0274416,8,S1 - S0
+S1 - S0,XRPUSDT,pessimistic,pnl_pf,-0.207948,0.0295518,-0.26587,-0.150027,8,S1 - S0
+S1 - S0,XRPUSDT,proportional,pnl_pf,-0.219947,0.0535666,-0.324937,-0.114956,8,S1 - S0
+S1 - S0,DOGEUSDT,pessimistic,pnl_pf,-0.0477901,0.0336282,-0.113701,0.0181213,8,S1 - S0
+S1 - S0,DOGEUSDT,proportional,pnl_pf,-0.116277,0.0297356,-0.174559,-0.0579953,8,S1 - S0
+S1 - S0,ADAUSDT,pessimistic,pnl_pf,-0.151889,0.112895,-0.373163,0.0693856,8,S1 - S0
+S1 - S0,ADAUSDT,proportional,pnl_pf,-0.253726,0.131908,-0.512265,0.00481378,8,S1 - S0
+S1 - S0,LTCUSDT,pessimistic,pnl_pf,-0.20254,0.0502346,-0.301,-0.10408,8,S1 - S0
+S1 - S0,LTCUSDT,proportional,pnl_pf,-0.204925,0.0437532,-0.290681,-0.119168,8,S1 - S0
+S1 - S0,LINKUSDT,pessimistic,pnl_pf,-0.0519514,0.0236079,-0.0982229,-0.00567985,8,S1 - S0
+S1 - S0,LINKUSDT,proportional,pnl_pf,-0.0699324,0.0338306,-0.13624,-0.00362434,8,S1 - S0
+S1 - S0,BTCUSDT,pessimistic,fast_pf,-0.0805867,0.00850013,-0.097247,-0.0639265,8,S1 - S0
+S1 - S0,BTCUSDT,proportional,fast_pf,-0.023053,0.00968017,-0.0420261,-0.00407988,8,S1 - S0
+S1 - S0,ETHUSDT,pessimistic,fast_pf,-0.0850602,0.0082828,-0.101295,-0.0688259,8,S1 - S0
+S1 - S0,ETHUSDT,proportional,fast_pf,-0.0446171,0.00716065,-0.058652,-0.0305822,8,S1 - S0
+S1 - S0,BNBUSDT,pessimistic,fast_pf,-0.0892619,0.0107147,-0.110263,-0.0682611,8,S1 - S0
+S1 - S0,BNBUSDT,proportional,fast_pf,-0.0821979,0.0099112,-0.101624,-0.0627719,8,S1 - S0
+S1 - S0,SOLUSDT,pessimistic,fast_pf,-0.014208,0.00861864,-0.0311006,0.00268452,8,S1 - S0
+S1 - S0,SOLUSDT,proportional,fast_pf,-0.0181805,0.00916067,-0.0361355,-0.000225646,8,S1 - S0
+S1 - S0,XRPUSDT,pessimistic,fast_pf,-0.182986,0.0203811,-0.222933,-0.143039,8,S1 - S0
+S1 - S0,XRPUSDT,proportional,fast_pf,-0.216561,0.0228672,-0.26138,-0.171741,8,S1 - S0
+S1 - S0,DOGEUSDT,pessimistic,fast_pf,-0.148765,0.0163238,-0.180759,-0.11677,8,S1 - S0
+S1 - S0,DOGEUSDT,proportional,fast_pf,-0.189331,0.0255824,-0.239473,-0.13919,8,S1 - S0
+S1 - S0,ADAUSDT,pessimistic,fast_pf,-0.133427,0.0286068,-0.189496,-0.0773575,8,S1 - S0
+S1 - S0,ADAUSDT,proportional,fast_pf,-0.29649,0.0762943,-0.446027,-0.146953,8,S1 - S0
+S1 - S0,LTCUSDT,pessimistic,fast_pf,-0.154159,0.0228702,-0.198984,-0.109333,8,S1 - S0
+S1 - S0,LTCUSDT,proportional,fast_pf,-0.211992,0.0293179,-0.269455,-0.154529,8,S1 - S0
+S1 - S0,LINKUSDT,pessimistic,fast_pf,-0.0754256,0.0231035,-0.120708,-0.0301428,8,S1 - S0
+S1 - S0,LINKUSDT,proportional,fast_pf,-0.0921691,0.0324325,-0.155737,-0.0286014,8,S1 - S0
+S1 - S0,BTCUSDT,pessimistic,fast_fresh_pf,-0.0805817,0.00863208,-0.0975006,-0.0636629,8,S1 - S0
+S1 - S0,BTCUSDT,proportional,fast_fresh_pf,-0.0195909,0.00950199,-0.0382148,-0.000966946,8,S1 - S0
+S1 - S0,ETHUSDT,pessimistic,fast_fresh_pf,-0.0843349,0.0082506,-0.100506,-0.0681637,8,S1 - S0
+S1 - S0,ETHUSDT,proportional,fast_fresh_pf,-0.0408234,0.00731062,-0.0551522,-0.0264946,8,S1 - S0
+S1 - S0,BNBUSDT,pessimistic,fast_fresh_pf,-0.0874584,0.0113463,-0.109697,-0.0652197,8,S1 - S0
+S1 - S0,BNBUSDT,proportional,fast_fresh_pf,-0.078696,0.0100941,-0.0984804,-0.0589115,8,S1 - S0
+S1 - S0,SOLUSDT,pessimistic,fast_fresh_pf,-0.0114022,0.00944113,-0.0299068,0.00710242,8,S1 - S0
+S1 - S0,SOLUSDT,proportional,fast_fresh_pf,-0.0155607,0.00985086,-0.0348684,0.003747,8,S1 - S0
+S1 - S0,XRPUSDT,pessimistic,fast_fresh_pf,-0.183503,0.0226158,-0.22783,-0.139176,8,S1 - S0
+S1 - S0,XRPUSDT,proportional,fast_fresh_pf,-0.209891,0.0223355,-0.253668,-0.166113,8,S1 - S0
+S1 - S0,DOGEUSDT,pessimistic,fast_fresh_pf,-0.147294,0.0157512,-0.178166,-0.116422,8,S1 - S0
+S1 - S0,DOGEUSDT,proportional,fast_fresh_pf,-0.18581,0.0241224,-0.23309,-0.13853,8,S1 - S0
+S1 - S0,ADAUSDT,pessimistic,fast_fresh_pf,-0.131812,0.027887,-0.186471,-0.077154,8,S1 - S0
+S1 - S0,ADAUSDT,proportional,fast_fresh_pf,-0.284695,0.0736956,-0.429139,-0.140252,8,S1 - S0
+S1 - S0,LTCUSDT,pessimistic,fast_fresh_pf,-0.151328,0.022988,-0.196384,-0.106271,8,S1 - S0
+S1 - S0,LTCUSDT,proportional,fast_fresh_pf,-0.20832,0.0294699,-0.266081,-0.150559,8,S1 - S0
+S1 - S0,LINKUSDT,pessimistic,fast_fresh_pf,-0.0756289,0.0227047,-0.12013,-0.0311277,8,S1 - S0
+S1 - S0,LINKUSDT,proportional,fast_fresh_pf,-0.0897304,0.0314081,-0.15129,-0.0281705,8,S1 - S0
+S1 - S0,BTCUSDT,pessimistic,stale_share,0.0351966,0.001375,0.0325016,0.0378916,8,S1 - S0
+S1 - S0,BTCUSDT,proportional,stale_share,0.026893,0.00146112,0.0240292,0.0297568,8,S1 - S0
+S1 - S0,ETHUSDT,pessimistic,stale_share,0.0328265,0.00128492,0.0303081,0.035345,8,S1 - S0
+S1 - S0,ETHUSDT,proportional,stale_share,0.026423,0.000976095,0.0245098,0.0283361,8,S1 - S0
+S1 - S0,BNBUSDT,pessimistic,stale_share,0.0265263,0.00308248,0.0204847,0.032568,8,S1 - S0
+S1 - S0,BNBUSDT,proportional,stale_share,0.021995,0.00259269,0.0169133,0.0270767,8,S1 - S0
+S1 - S0,SOLUSDT,pessimistic,stale_share,0.0201317,0.00320691,0.0138461,0.0264172,8,S1 - S0
+S1 - S0,SOLUSDT,proportional,stale_share,0.0186427,0.00280508,0.0131448,0.0241407,8,S1 - S0
+S1 - S0,XRPUSDT,pessimistic,stale_share,0.031852,0.00342658,0.0251359,0.0385681,8,S1 - S0
+S1 - S0,XRPUSDT,proportional,stale_share,0.0252645,0.00367421,0.0180631,0.032466,8,S1 - S0
+S1 - S0,DOGEUSDT,pessimistic,stale_share,0.0307476,0.00328305,0.0243129,0.0371824,8,S1 - S0
+S1 - S0,DOGEUSDT,proportional,stale_share,0.0279037,0.00339645,0.0212466,0.0345607,8,S1 - S0
+S1 - S0,ADAUSDT,pessimistic,stale_share,0.0393636,0.00470829,0.0301354,0.0485919,8,S1 - S0
+S1 - S0,ADAUSDT,proportional,stale_share,0.0336498,0.00411597,0.0255825,0.0417171,8,S1 - S0
+S1 - S0,LTCUSDT,pessimistic,stale_share,0.0297268,0.00236584,0.0250897,0.0343638,8,S1 - S0
+S1 - S0,LTCUSDT,proportional,stale_share,0.0267252,0.00248888,0.021847,0.0316034,8,S1 - S0
+S1 - S0,LINKUSDT,pessimistic,stale_share,0.0284987,0.00406972,0.0205221,0.0364754,8,S1 - S0
+S1 - S0,LINKUSDT,proportional,stale_share,0.0254209,0.00351465,0.0185321,0.0323096,8,S1 - S0
+S1 - S0,BTCUSDT,pessimistic,mean_log_q0_fills,0.925199,0.0641314,0.799502,1.0509,8,S1 - S0
+S1 - S0,BTCUSDT,proportional,mean_log_q0_fills,0.901034,0.0614008,0.780688,1.02138,8,S1 - S0
+S1 - S0,ETHUSDT,pessimistic,mean_log_q0_fills,1.00146,0.0643952,0.875241,1.12767,8,S1 - S0
+S1 - S0,ETHUSDT,proportional,mean_log_q0_fills,0.966526,0.0640374,0.841013,1.09204,8,S1 - S0
+S1 - S0,BNBUSDT,pessimistic,mean_log_q0_fills,0.553799,0.07167,0.413326,0.694272,8,S1 - S0
+S1 - S0,BNBUSDT,proportional,mean_log_q0_fills,0.527194,0.0632629,0.403198,0.651189,8,S1 - S0
+S1 - S0,SOLUSDT,pessimistic,mean_log_q0_fills,0.261848,0.0490131,0.165783,0.357914,8,S1 - S0
+S1 - S0,SOLUSDT,proportional,mean_log_q0_fills,0.271074,0.0477704,0.177444,0.364704,8,S1 - S0
+S1 - S0,XRPUSDT,pessimistic,mean_log_q0_fills,-0.208817,0.0238707,-0.255603,-0.16203,8,S1 - S0
+S1 - S0,XRPUSDT,proportional,mean_log_q0_fills,-0.0521971,0.0238904,-0.0990223,-0.00537197,8,S1 - S0
+S1 - S0,DOGEUSDT,pessimistic,mean_log_q0_fills,-0.0586998,0.0537405,-0.164031,0.0466315,8,S1 - S0
+S1 - S0,DOGEUSDT,proportional,mean_log_q0_fills,0.0156478,0.0473165,-0.0770926,0.108388,8,S1 - S0
+S1 - S0,ADAUSDT,pessimistic,mean_log_q0_fills,-0.221371,0.0534645,-0.326161,-0.116581,8,S1 - S0
+S1 - S0,ADAUSDT,proportional,mean_log_q0_fills,-0.0900097,0.0445247,-0.177278,-0.00274135,8,S1 - S0
+S1 - S0,LTCUSDT,pessimistic,mean_log_q0_fills,-0.13244,0.0377335,-0.206398,-0.0584822,8,S1 - S0
+S1 - S0,LTCUSDT,proportional,mean_log_q0_fills,-0.0402626,0.0315739,-0.102147,0.0216222,8,S1 - S0
+S1 - S0,LINKUSDT,pessimistic,mean_log_q0_fills,0.14377,0.0743068,-0.0018714,0.289411,8,S1 - S0
+S1 - S0,LINKUSDT,proportional,mean_log_q0_fills,0.185586,0.0646788,0.0588157,0.312357,8,S1 - S0
+S1 - S0,BTCUSDT,pessimistic,pnl_day,27841.7,3707.71,20574.6,35108.8,8,S1 - S0
+S1 - S0,BTCUSDT,proportional,pnl_day,30530.9,3845.33,22994,38067.7,8,S1 - S0
+S1 - S0,ETHUSDT,pessimistic,pnl_day,28500,3876.07,20902.9,36097.1,8,S1 - S0
+S1 - S0,ETHUSDT,proportional,pnl_day,30490.7,4025.2,22601.4,38380.1,8,S1 - S0
+S1 - S0,BNBUSDT,pessimistic,pnl_day,11824.1,1611.88,8664.86,14983.4,8,S1 - S0
+S1 - S0,BNBUSDT,proportional,pnl_day,12320.8,1705.26,8978.52,15663.2,8,S1 - S0
+S1 - S0,SOLUSDT,pessimistic,pnl_day,61067.7,15944.2,29817.1,92318.4,8,S1 - S0
+S1 - S0,SOLUSDT,proportional,pnl_day,61113.3,15847,30053.1,92173.5,8,S1 - S0
+S1 - S0,XRPUSDT,pessimistic,pnl_day,9316.38,2579.08,4261.38,14371.4,8,S1 - S0
+S1 - S0,XRPUSDT,proportional,pnl_day,8014.89,2593.87,2930.9,13098.9,8,S1 - S0
+S1 - S0,DOGEUSDT,pessimistic,pnl_day,23367.7,12800.5,-1721.34,48456.8,8,S1 - S0
+S1 - S0,DOGEUSDT,proportional,pnl_day,22685.6,12943.9,-2684.45,48055.7,8,S1 - S0
+S1 - S0,ADAUSDT,pessimistic,pnl_day,10336.9,2547.08,5344.6,15329.2,8,S1 - S0
+S1 - S0,ADAUSDT,proportional,pnl_day,9192.17,2641.45,4014.93,14369.4,8,S1 - S0
+S1 - S0,LTCUSDT,pessimistic,pnl_day,12767,3351.33,6198.35,19335.6,8,S1 - S0
+S1 - S0,LTCUSDT,proportional,pnl_day,12424.3,3472.6,5617.99,19230.6,8,S1 - S0
+S1 - S0,LINKUSDT,pessimistic,pnl_day,26679.9,6983.9,12991.5,40368.4,8,S1 - S0
+S1 - S0,LINKUSDT,proportional,pnl_day,26549.6,7158.28,12519.4,40579.9,8,S1 - S0
+S1 - S0,BTCUSDT,pessimistic,n_fills,-40569.5,4861.09,-50097.2,-31041.8,8,S1 - S0
+S1 - S0,BTCUSDT,proportional,n_fills,-48308.5,5298.74,-58694,-37923,8,S1 - S0
+S1 - S0,ETHUSDT,pessimistic,n_fills,-38740.6,4910.11,-48364.4,-29116.8,8,S1 - S0
+S1 - S0,ETHUSDT,proportional,n_fills,-44696.2,5311.17,-55106.1,-34286.4,8,S1 - S0
+S1 - S0,BNBUSDT,pessimistic,n_fills,-16737.1,1860.65,-20384,-13090.3,8,S1 - S0
+S1 - S0,BNBUSDT,proportional,n_fills,-19373,2122.42,-23533,-15213,8,S1 - S0
+S1 - S0,SOLUSDT,pessimistic,n_fills,-84062.4,27506,-137974,-30150.6,8,S1 - S0
+S1 - S0,SOLUSDT,proportional,n_fills,-88605.6,27968.3,-143424,-33787.7,8,S1 - S0
+S1 - S0,XRPUSDT,pessimistic,n_fills,-10516.4,2457.79,-15333.6,-5699.11,8,S1 - S0
+S1 - S0,XRPUSDT,proportional,n_fills,-14524,2897.97,-20204,-8843.98,8,S1 - S0
+S1 - S0,DOGEUSDT,pessimistic,n_fills,-24500.9,12580.9,-49159.4,157.685,8,S1 - S0
+S1 - S0,DOGEUSDT,proportional,n_fills,-27930.4,12985.2,-53381.5,-2479.3,8,S1 - S0
+S1 - S0,ADAUSDT,pessimistic,n_fills,-10462.1,2634.75,-15626.2,-5298.02,8,S1 - S0
+S1 - S0,ADAUSDT,proportional,n_fills,-12982.2,2757.95,-18387.8,-7576.66,8,S1 - S0
+S1 - S0,LTCUSDT,pessimistic,n_fills,-13366.4,2883.29,-19017.6,-7715.14,8,S1 - S0
+S1 - S0,LTCUSDT,proportional,n_fills,-16080,3094.51,-22145.2,-10014.8,8,S1 - S0
+S1 - S0,LINKUSDT,pessimistic,n_fills,-30455,7636.25,-45422,-15488,8,S1 - S0
+S1 - S0,LINKUSDT,proportional,n_fills,-33316.2,7985.09,-48967,-17665.5,8,S1 - S0
+S1-keep - S0,BTCUSDT,pessimistic,pnl_pf,-0.0170082,0.0102872,-0.0371712,0.00315478,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,proportional,pnl_pf,0.0299978,0.0104759,0.00946494,0.0505306,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,pessimistic,pnl_pf,-0.0214608,0.00691328,-0.0350108,-0.00791078,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,proportional,pnl_pf,0.0178755,0.00889767,0.000436025,0.0353149,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,pessimistic,pnl_pf,-0.00526811,0.0149043,-0.0344805,0.0239442,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,proportional,pnl_pf,0.0133208,0.0131718,-0.0124959,0.0391374,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,pessimistic,pnl_pf,-0.00277202,0.00745668,-0.0173871,0.0118431,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,proportional,pnl_pf,0.000698519,0.00801152,-0.0150041,0.0164011,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,pessimistic,pnl_pf,-0.0231533,0.0126044,-0.047858,0.00155134,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,proportional,pnl_pf,0.00877179,0.0100018,-0.0108318,0.0283754,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,pessimistic,pnl_pf,-0.0217765,0.0194477,-0.059894,0.016341,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,proportional,pnl_pf,-0.00303249,0.0169607,-0.0362754,0.0302104,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,pessimistic,pnl_pf,0.00395474,0.022794,-0.0407216,0.048631,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,proportional,pnl_pf,0.0111081,0.0144634,-0.0172401,0.0394563,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,pessimistic,pnl_pf,-0.0158204,0.00745345,-0.0304292,-0.00121168,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,proportional,pnl_pf,0.000298466,0.00742961,-0.0142636,0.0148605,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,pessimistic,pnl_pf,-0.00990464,0.00966878,-0.0288555,0.00904618,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,proportional,pnl_pf,-0.00238133,0.00989533,-0.0217762,0.0170135,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,pessimistic,fast_pf,-0.0220304,0.00781702,-0.0373518,-0.00670904,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,proportional,fast_pf,0.0246162,0.00892425,0.00712466,0.0421077,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,pessimistic,fast_pf,-0.031516,0.00394574,-0.0392496,-0.0237823,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,proportional,fast_pf,0.00959058,0.00522469,-0.00064982,0.019831,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,pessimistic,fast_pf,-0.00647991,0.010141,-0.0263562,0.0133964,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,proportional,fast_pf,0.0130022,0.00824864,-0.00316517,0.0291695,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,pessimistic,fast_pf,-0.00481713,0.00617675,-0.0169236,0.00728931,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,proportional,fast_pf,-0.000237343,0.00637091,-0.0127243,0.0122496,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,pessimistic,fast_pf,-0.00295872,0.005469,-0.013678,0.00776053,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,proportional,fast_pf,0.0267533,0.00796053,0.0111506,0.0423559,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,pessimistic,fast_pf,-0.0219017,0.0110489,-0.0435575,-0.000245983,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,proportional,fast_pf,0.00045492,0.0125657,-0.0241738,0.0250837,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,pessimistic,fast_pf,0.00575702,0.00660867,-0.00719596,0.01871,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,proportional,fast_pf,0.0391784,0.0157912,0.00822761,0.0701293,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,pessimistic,fast_pf,-0.0111628,0.0067235,-0.0243409,0.00201522,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,proportional,fast_pf,0.00711689,0.00822882,-0.00901159,0.0232454,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,pessimistic,fast_pf,-0.0127894,0.00509139,-0.0227685,-0.00281026,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,proportional,fast_pf,-0.0040833,0.00346656,-0.0108778,0.00271115,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,pessimistic,fast_fresh_pf,-0.0218886,0.00768197,-0.0369453,-0.00683196,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,proportional,fast_fresh_pf,0.0246222,0.00876435,0.00744411,0.0418004,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,pessimistic,fast_fresh_pf,-0.0308254,0.00393514,-0.0385383,-0.0231125,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,proportional,fast_fresh_pf,0.0102695,0.0054426,-0.000397957,0.020937,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,pessimistic,fast_fresh_pf,-0.0055196,0.0102291,-0.0255687,0.0145295,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,proportional,fast_fresh_pf,0.0135323,0.00822453,-0.00258777,0.0296524,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,pessimistic,fast_fresh_pf,-0.00329747,0.00649695,-0.0160315,0.00943655,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,proportional,fast_fresh_pf,0.000654916,0.00655989,-0.0122025,0.0135123,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,pessimistic,fast_fresh_pf,-0.00256519,0.00534253,-0.0130365,0.00790616,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,proportional,fast_fresh_pf,0.0271685,0.00785234,0.0117779,0.0425591,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,pessimistic,fast_fresh_pf,-0.0208076,0.0108603,-0.0420938,0.000478539,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,proportional,fast_fresh_pf,0.00146355,0.0124955,-0.0230276,0.0259547,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,pessimistic,fast_fresh_pf,0.00517725,0.00595054,-0.0064858,0.0168403,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,proportional,fast_fresh_pf,0.0385937,0.0151563,0.00888733,0.0683,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,pessimistic,fast_fresh_pf,-0.00987296,0.00670993,-0.0230244,0.0032785,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,proportional,fast_fresh_pf,0.00807398,0.00836034,-0.00831229,0.0244602,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,pessimistic,fast_fresh_pf,-0.0125698,0.00445828,-0.021308,-0.00383159,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,proportional,fast_fresh_pf,-0.00341182,0.00292519,-0.0091452,0.00232156,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,pessimistic,stale_share,-0.00240942,0.000692623,-0.00376696,-0.00105188,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,proportional,stale_share,-0.00243818,0.000694506,-0.00379941,-0.00107694,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,pessimistic,stale_share,-0.0022974,0.000676237,-0.00362282,-0.000971974,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,proportional,stale_share,-0.0027118,0.000793151,-0.00426638,-0.00115723,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,pessimistic,stale_share,-0.00339549,0.00067994,-0.00472818,-0.00206281,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,proportional,stale_share,-0.00412742,0.00085894,-0.00581095,-0.0024439,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,pessimistic,stale_share,-0.00474901,0.00164813,-0.00797935,-0.00151867,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,proportional,stale_share,-0.00526855,0.00167377,-0.00854914,-0.00198796,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,pessimistic,stale_share,-0.00101845,0.000291812,-0.0015904,-0.000446499,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,proportional,stale_share,-0.000762153,0.000186078,-0.00112687,-0.00039744,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,pessimistic,stale_share,-0.00115922,0.000384812,-0.00191345,-0.000404984,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,proportional,stale_share,-0.00134244,0.000379798,-0.00208684,-0.000598035,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,pessimistic,stale_share,-0.000363053,0.000125539,-0.00060911,-0.000116996,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,proportional,stale_share,-0.00036724,0.000104519,-0.000572098,-0.000162383,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,pessimistic,stale_share,-0.000739619,0.000203727,-0.00113892,-0.000340313,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,proportional,stale_share,-0.000945563,0.000212166,-0.00136141,-0.000529716,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,pessimistic,stale_share,-0.00140476,0.000311866,-0.00201602,-0.000793502,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,proportional,stale_share,-0.00185438,0.00030887,-0.00245976,-0.00124899,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,pessimistic,mean_log_q0_fills,1.23724,0.0733391,1.09349,1.38098,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,proportional,mean_log_q0_fills,1.07632,0.0827097,0.91421,1.23843,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,pessimistic,mean_log_q0_fills,1.16937,0.0999152,0.973535,1.3652,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,proportional,mean_log_q0_fills,1.06711,0.098992,0.873082,1.26113,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,pessimistic,mean_log_q0_fills,0.461153,0.0633419,0.337003,0.585303,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,proportional,mean_log_q0_fills,0.442163,0.0585901,0.327326,0.556999,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,pessimistic,mean_log_q0_fills,0.207875,0.029934,0.149204,0.266545,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,proportional,mean_log_q0_fills,0.208966,0.0294727,0.151199,0.266732,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,pessimistic,mean_log_q0_fills,0.0599813,0.0265228,0.00799656,0.111966,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,proportional,mean_log_q0_fills,0.108876,0.0266597,0.0566231,0.161129,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,pessimistic,mean_log_q0_fills,0.0866734,0.0204065,0.0466767,0.12667,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,proportional,mean_log_q0_fills,0.127684,0.0167393,0.0948747,0.160493,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,pessimistic,mean_log_q0_fills,0.0325202,0.0286135,-0.0235624,0.0886027,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,proportional,mean_log_q0_fills,0.112336,0.0245149,0.0642863,0.160385,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,pessimistic,mean_log_q0_fills,0.0517911,0.0142819,0.0237985,0.0797837,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,proportional,mean_log_q0_fills,0.109319,0.0169148,0.0761657,0.142472,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,pessimistic,mean_log_q0_fills,0.162362,0.0479505,0.0683791,0.256345,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,proportional,mean_log_q0_fills,0.182028,0.042957,0.0978318,0.266223,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,pessimistic,pnl_day,15795.6,2327.37,11234,20357.3,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,proportional,pnl_day,17087.2,2488.86,12209,21965.3,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,pessimistic,pnl_day,15836.3,2440.36,11053.2,20619.4,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,proportional,pnl_day,16625.5,2535.8,11655.3,21595.6,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,pessimistic,pnl_day,5040.03,781.434,3508.42,6571.64,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,proportional,pnl_day,5311.44,864.988,3616.06,7006.81,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,pessimistic,pnl_day,35402.2,13528.7,8885.91,61918.6,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,proportional,pnl_day,35797,13603.8,9133.55,62460.4,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,pessimistic,pnl_day,2123.94,759.939,634.458,3613.42,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,proportional,pnl_day,2395.18,814.216,799.317,3991.04,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,pessimistic,pnl_day,9028.79,6201.16,-3125.49,21183.1,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,proportional,pnl_day,9386.57,6246.23,-2856.05,21629.2,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,pessimistic,pnl_day,1785.3,512.144,781.497,2789.1,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,proportional,pnl_day,2120.57,568.098,1007.1,3234.04,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,pessimistic,pnl_day,3886.18,1164.21,1604.34,6168.03,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,proportional,pnl_day,4248.28,1261,1776.72,6719.84,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,pessimistic,pnl_day,10492.5,3302.02,4020.52,16964.4,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,proportional,pnl_day,10984.3,3438.73,4244.41,17724.2,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,pessimistic,n_fills,-23158,3459.82,-29939.3,-16376.7,8,S1-keep - S0
+S1-keep - S0,BTCUSDT,proportional,n_fills,-24909.2,3620.44,-32005.3,-17813.2,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,pessimistic,n_fills,-21823.9,3379.29,-28447.3,-15200.5,8,S1-keep - S0
+S1-keep - S0,ETHUSDT,proportional,n_fills,-23073,3601.34,-30131.6,-16014.4,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,pessimistic,n_fills,-6849.5,984.472,-8779.06,-4919.94,8,S1-keep - S0
+S1-keep - S0,BNBUSDT,proportional,n_fills,-7401.75,1034.25,-9428.88,-5374.62,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,pessimistic,n_fills,-51795.6,23257.3,-97379.9,-6211.33,8,S1-keep - S0
+S1-keep - S0,SOLUSDT,proportional,n_fills,-53717.6,23671.7,-100114,-7321.13,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,pessimistic,n_fills,-2426.88,773.435,-3942.81,-910.943,8,S1-keep - S0
+S1-keep - S0,XRPUSDT,proportional,n_fills,-3327.62,1003.3,-5294.09,-1361.16,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,pessimistic,n_fills,-10398.4,7241.93,-24592.6,3795.81,8,S1-keep - S0
+S1-keep - S0,DOGEUSDT,proportional,n_fills,-11422.5,7499.24,-26121,3276,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,pessimistic,n_fills,-1891.5,762.076,-3385.17,-397.831,8,S1-keep - S0
+S1-keep - S0,ADAUSDT,proportional,n_fills,-2685.5,814.486,-4281.89,-1089.11,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,pessimistic,n_fills,-4002.75,1163.66,-6283.52,-1721.98,8,S1-keep - S0
+S1-keep - S0,LTCUSDT,proportional,n_fills,-4745.5,1225.89,-7148.24,-2342.76,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,pessimistic,n_fills,-12281.6,3738.2,-19608.5,-4954.75,8,S1-keep - S0
+S1-keep - S0,LINKUSDT,proportional,n_fills,-13353.5,3927.35,-21051.1,-5655.9,8,S1-keep - S0
+S1-keep - S1,BTCUSDT,pessimistic,pnl_pf,0.0390225,0.0172622,0.00518851,0.0728565,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,proportional,pnl_pf,0.00904858,0.0147031,-0.0197695,0.0378667,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,pessimistic,pnl_pf,0.0354816,0.0120211,0.0119202,0.0590429,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,proportional,pnl_pf,0.0196886,0.0119553,-0.00374379,0.043121,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,pessimistic,pnl_pf,0.0675528,0.0205885,0.0271993,0.107906,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,proportional,pnl_pf,0.063549,0.0218015,0.0208181,0.10628,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,pessimistic,pnl_pf,-0.0087938,0.00796788,-0.0244108,0.00682324,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,proportional,pnl_pf,0.00023752,0.00885792,-0.017124,0.017599,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,pessimistic,pnl_pf,0.184795,0.0257928,0.134241,0.235349,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,proportional,pnl_pf,0.228718,0.0509252,0.128905,0.328532,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,pessimistic,pnl_pf,0.0260136,0.0344712,-0.04155,0.0935771,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,proportional,pnl_pf,0.113244,0.0368952,0.0409298,0.185559,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,pessimistic,pnl_pf,0.155844,0.100355,-0.0408523,0.35254,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,proportional,pnl_pf,0.264834,0.132254,0.00561493,0.524052,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,pessimistic,pnl_pf,0.18672,0.050232,0.0882647,0.285174,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,proportional,pnl_pf,0.205223,0.0444911,0.11802,0.292426,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,pessimistic,pnl_pf,0.0420467,0.0229586,-0.00295218,0.0870456,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,proportional,pnl_pf,0.0675511,0.0327449,0.00337105,0.131731,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,pessimistic,fast_pf,0.0585563,0.00797652,0.0429224,0.0741903,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,proportional,fast_pf,0.0476692,0.00810419,0.031785,0.0635534,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,pessimistic,fast_pf,0.0535443,0.00788813,0.0380835,0.069005,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,proportional,fast_pf,0.0542077,0.00666501,0.0411443,0.0672711,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,pessimistic,fast_pf,0.082782,0.0118818,0.0594937,0.10607,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,proportional,fast_pf,0.0952001,0.0139458,0.0678663,0.122534,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,pessimistic,fast_pf,0.00939089,0.00788804,-0.00606966,0.0248514,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,proportional,fast_pf,0.0179432,0.0095987,-0.000870245,0.0367567,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,pessimistic,fast_pf,0.180028,0.019678,0.141459,0.218596,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,proportional,fast_pf,0.243314,0.0215659,0.201045,0.285583,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,pessimistic,fast_pf,0.126863,0.0175037,0.0925559,0.16117,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,proportional,fast_pf,0.189786,0.0303847,0.130232,0.24934,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,pessimistic,fast_pf,0.139184,0.0307569,0.0789002,0.199467,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,proportional,fast_pf,0.335669,0.0880834,0.163025,0.508312,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,pessimistic,fast_pf,0.142996,0.0213874,0.101077,0.184915,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,proportional,fast_pf,0.219109,0.0299832,0.160342,0.277876,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,pessimistic,fast_pf,0.0626362,0.023134,0.0172935,0.107979,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,proportional,fast_pf,0.0880858,0.0329162,0.0235701,0.152601,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,pessimistic,fast_fresh_pf,0.0586931,0.00795838,0.0430947,0.0742915,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,proportional,fast_fresh_pf,0.0442131,0.00810695,0.0283235,0.0601027,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,pessimistic,fast_fresh_pf,0.0535095,0.00802613,0.0377783,0.0692407,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,proportional,fast_fresh_pf,0.0510929,0.00687564,0.0376167,0.0645692,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,pessimistic,fast_fresh_pf,0.0819388,0.0113487,0.0596953,0.104182,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,proportional,fast_fresh_pf,0.0922283,0.0134098,0.0659451,0.118511,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,pessimistic,fast_fresh_pf,0.00810473,0.00821931,-0.00800511,0.0242146,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,proportional,fast_fresh_pf,0.0162156,0.00954396,-0.00249055,0.0349218,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,pessimistic,fast_fresh_pf,0.180938,0.0212317,0.139324,0.222552,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,proportional,fast_fresh_pf,0.237059,0.0211487,0.195608,0.27851,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,pessimistic,fast_fresh_pf,0.126486,0.0167773,0.0936026,0.15937,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,proportional,fast_fresh_pf,0.187274,0.0287985,0.130829,0.243719,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,pessimistic,fast_fresh_pf,0.13699,0.0292783,0.0796042,0.194375,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,proportional,fast_fresh_pf,0.323289,0.0844084,0.157849,0.488729,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,pessimistic,fast_fresh_pf,0.141455,0.0215876,0.0991432,0.183766,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,proportional,fast_fresh_pf,0.216394,0.0301645,0.157271,0.275516,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,pessimistic,fast_fresh_pf,0.0630591,0.0223119,0.0193278,0.10679,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,proportional,fast_fresh_pf,0.0863186,0.0318446,0.0239031,0.148734,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,pessimistic,stale_share,-0.037606,0.00172502,-0.0409871,-0.034225,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,proportional,stale_share,-0.0293312,0.00190595,-0.0330668,-0.0255955,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,pessimistic,stale_share,-0.0351239,0.00184931,-0.0387486,-0.0314993,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,proportional,stale_share,-0.0291348,0.00173097,-0.0325275,-0.0257421,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,pessimistic,stale_share,-0.0299218,0.00314859,-0.0360931,-0.0237506,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,proportional,stale_share,-0.0261224,0.00301285,-0.0320276,-0.0202172,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,pessimistic,stale_share,-0.0248807,0.00328825,-0.0313256,-0.0184357,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,proportional,stale_share,-0.0239113,0.00317274,-0.0301298,-0.0176927,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,pessimistic,stale_share,-0.0328704,0.00342551,-0.0395844,-0.0261564,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,proportional,stale_share,-0.0260267,0.00364728,-0.0331754,-0.018878,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,pessimistic,stale_share,-0.0319069,0.00333737,-0.0384481,-0.0253656,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,proportional,stale_share,-0.0292461,0.00356891,-0.0362412,-0.022251,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,pessimistic,stale_share,-0.0397267,0.00475653,-0.0490495,-0.0304039,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,proportional,stale_share,-0.034017,0.00415222,-0.0421554,-0.0258787,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,pessimistic,stale_share,-0.0304664,0.00240561,-0.0351814,-0.0257514,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,proportional,stale_share,-0.0276708,0.0026031,-0.0327729,-0.0225687,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,pessimistic,stale_share,-0.0299035,0.00393537,-0.0376168,-0.0221901,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,proportional,stale_share,-0.0272752,0.003642,-0.0344136,-0.0201369,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,pessimistic,mean_log_q0_fills,0.312036,0.0811555,0.152971,0.471101,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,proportional,mean_log_q0_fills,0.175287,0.091564,-0.00417864,0.354752,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,pessimistic,mean_log_q0_fills,0.167913,0.0749391,0.0210327,0.314794,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,proportional,mean_log_q0_fills,0.10058,0.0763485,-0.049063,0.250223,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,pessimistic,mean_log_q0_fills,-0.0926464,0.020785,-0.133385,-0.0519077,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,proportional,mean_log_q0_fills,-0.0850308,0.019002,-0.122275,-0.0477869,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,pessimistic,mean_log_q0_fills,-0.0539735,0.0334168,-0.11947,0.0115234,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,proportional,mean_log_q0_fills,-0.0621088,0.0322188,-0.125258,0.00104,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,pessimistic,mean_log_q0_fills,0.268798,0.0293203,0.21133,0.326266,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,proportional,mean_log_q0_fills,0.161073,0.0221215,0.117715,0.204431,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,pessimistic,mean_log_q0_fills,0.145373,0.0462605,0.0547027,0.236044,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,proportional,mean_log_q0_fills,0.112036,0.0435649,0.0266487,0.197423,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,pessimistic,mean_log_q0_fills,0.253891,0.0623921,0.131603,0.37618,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,proportional,mean_log_q0_fills,0.202345,0.0532735,0.0979292,0.306761,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,pessimistic,mean_log_q0_fills,0.184231,0.0343453,0.116914,0.251548,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,proportional,mean_log_q0_fills,0.149581,0.032099,0.0866674,0.212495,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,pessimistic,mean_log_q0_fills,0.0185922,0.0347449,-0.0495079,0.0866923,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,proportional,mean_log_q0_fills,-0.00355851,0.0304497,-0.0632399,0.0561229,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,pessimistic,pnl_day,-12046.1,1556.48,-15096.8,-8995.36,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,proportional,pnl_day,-13443.7,1527.65,-16437.9,-10449.5,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,pessimistic,pnl_day,-12663.7,1673.84,-15944.4,-9382.97,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,proportional,pnl_day,-13865.3,1759.7,-17314.3,-10416.2,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,pessimistic,pnl_day,-6784.12,894.904,-8538.13,-5030.11,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,proportional,pnl_day,-7009.4,916.511,-8805.76,-5213.04,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,pessimistic,pnl_day,-25665.5,3216.11,-31969.1,-19361.9,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,proportional,pnl_day,-25316.3,3057.83,-31309.7,-19323,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,pessimistic,pnl_day,-7192.45,1850.99,-10820.4,-3564.51,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,proportional,pnl_day,-5619.71,1842.19,-9230.41,-2009.02,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,pessimistic,pnl_day,-14338.9,6638.91,-27351.2,-1326.66,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,proportional,pnl_day,-13299.1,6731.88,-26493.6,-104.597,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,pessimistic,pnl_day,-8551.58,2142.2,-12750.3,-4352.88,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,proportional,pnl_day,-7071.6,2136.1,-11258.3,-2884.85,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,pessimistic,pnl_day,-8880.78,2217.25,-13226.6,-4534.97,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,proportional,pnl_day,-8176,2246.41,-12579,-3773.04,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,pessimistic,pnl_day,-16187.5,3717.4,-23473.6,-8901.36,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,proportional,pnl_day,-15565.3,3753.22,-22921.6,-8208.98,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,pessimistic,n_fills,17411.5,1803.05,13877.5,20945.5,8,S1-keep - S1
+S1-keep - S1,BTCUSDT,proportional,n_fills,23399.2,2353.04,18787.3,28011.2,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,pessimistic,n_fills,16916.8,1872.13,13247.4,20586.1,8,S1-keep - S1
+S1-keep - S1,ETHUSDT,proportional,n_fills,21623.2,2119.8,17468.4,25778.1,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,pessimistic,n_fills,9887.62,928.084,8068.58,11706.7,8,S1-keep - S1
+S1-keep - S1,BNBUSDT,proportional,n_fills,11971.2,1141.81,9733.3,14209.2,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,pessimistic,n_fills,32266.8,4780.83,22896.3,41637.2,8,S1-keep - S1
+S1-keep - S1,SOLUSDT,proportional,n_fills,34888,4845.85,25390.1,44385.9,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,pessimistic,n_fills,8089.5,1728.64,4701.36,11477.6,8,S1-keep - S1
+S1-keep - S1,XRPUSDT,proportional,n_fills,11196.4,1934.99,7403.79,14989,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,pessimistic,n_fills,14102.5,5398.26,3521.91,24683.1,8,S1-keep - S1
+S1-keep - S1,DOGEUSDT,proportional,n_fills,16507.9,5563.67,5603.08,27412.7,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,pessimistic,n_fills,8570.62,1942.81,4762.72,12378.5,8,S1-keep - S1
+S1-keep - S1,ADAUSDT,proportional,n_fills,10296.8,1990.57,6395.22,14198.3,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,pessimistic,n_fills,9363.62,1740.28,5952.67,12774.6,8,S1-keep - S1
+S1-keep - S1,LTCUSDT,proportional,n_fills,11334.5,1888.44,7633.15,15035.8,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,pessimistic,n_fills,18173.4,3925.99,10478.4,25868.3,8,S1-keep - S1
+S1-keep - S1,LINKUSDT,proportional,n_fills,19962.8,4091.32,11943.8,27981.7,8,S1-keep - S1

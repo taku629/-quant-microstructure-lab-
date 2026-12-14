@@ -108,5 +108,11 @@ pipeline; it is **not** enough for general conclusions.
   Spot vs perpetual on the same panel: lead-lag on exchange clocks (10 ms and
   1 ms), spot features under an assumed publication delay in the walk-forward
   forecast, and passive perpetual orders split by spot flow.
-* **Later phases (not started; need approval).** Inventory-aware market making,
-  depth beyond L1, deep models, other venues. No live trading, ever.
+* **Phase 7 (done, see [phase7-plan.md](phase7-plan.md), [results-phase7.md](results-phase7.md)).**
+  A simulated two-sided quoter at the touch with an inventory limit, order and
+  cancel latency and delayed own-fill feedback. Its loss before fees is split
+  into spread, adverse selection within 1 s and holding. It is tested with and
+  without a filter that withdraws the quote the 100 ms forecast says will be
+  picked off.
+* **Later phases (not started; need approval).** Depth beyond L1, deep models,
+  other venues. No live trading, ever.

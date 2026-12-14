@@ -155,5 +155,40 @@ Open items found during Phase 6
 61. **research: other quote assets** — BTCFDUSD carried about half of BTC spot
     volume from 2023-10. Only BTC was checked — `research`, `data`
 
-Phase 7+ (do **not** start without approval): inventory-aware market making,
-deep models, other venues, multi-level depth.
+Phase 7 (implemented; plan and issue list in [phase7-plan.md](phase7-plan.md),
+results in [results-phase7.md](results-phase7.md))
+
+62. `qml.mm`: stateful two-sided quoting engine (one order per side, order and
+    cancel latency, delayed own-fill feedback, inventory limit, quote
+    withdrawal), with unit tests and an exact equivalence test against
+    `qml.lobsim` — **done** (P7-1).
+63. Per symbol-day market cache from the Phase 4 raw files — **done** (P7-2;
+    the runs reload the Phase 4 files through `qml.panel` instead of keeping a
+    separate cache).
+64. Walk-forward 100 ms forecasts on the test days and previous-day
+    thresholds; R² reproduces Phase 4 — **done** (P7-3).
+65. Runs (S0, S1, oracle × latency × queue model × inventory limit) and the
+    exact PnL decomposition — **done** (P7-4).
+66. Hypothesis tests, paired comparisons, figures — **done** (P7-5).
+67. Results write-up — **done** (P7-6).
+
+Open items found during Phase 7
+
+68. **research: a filter that does not cancel** — S1-keep (exploratory) removes
+    the forecast filter's loss but does not beat quoting all the time. Filters
+    on new quotes only, on large moves only, or on the forecast's change are
+    untested — `research`
+69. **research: cost of cancelling** — S1's fills come less from queue depletion
+    and more from the price moving through; queue length at join does not
+    explain it on every contract. Per-order queue position at fill would —
+    `research`, `sim`
+70. **research: inventory** — the hard limit is overshot by up to 2 units at 5 ms
+    and 5 at 50 ms; inventory-skewed quoting needs depth beyond L1 — `research`, `data`
+71. **sim: one-way feedback delay** — own fills are learnt one round trip late;
+    a separate feedback delay would measure that assumption's effect — `sim`
+72. **research: why the oracle loses** — a perfect 100 ms signal still loses
+    0.24–0.65 bps per fill; grid resolution vs latency not separated —
+    `research`
+
+Phase 8+ (do **not** start without approval): deep models, other venues,
+multi-level depth.

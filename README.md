@@ -10,11 +10,11 @@ predictability, latency, and transaction costs (simulated, never live).
   features, purged chronological splits, non-overlapping evaluation.
 * Every published number is produced by the code in this repo; see
   [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md),
-  [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md), [phase 5](docs/results-phase5.md)
-  and [phase 6](docs/results-phase6.md),
+  [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md), [phase 5](docs/results-phase5.md),
+  [phase 6](docs/results-phase6.md) and [phase 7](docs/results-phase7.md),
   including the hypotheses that were **not** supported.
 
-**Status: Phase 6 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 7 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -30,6 +30,10 @@ Phase 6: spot vs perpetual. Which market's trades move first (exchange clocks,
 10 ms and 1 ms), whether spot trades help forecast the perpetual once their
 publication delay is accounted for, and whether spot flow tells a passive
 perpetual order which side to avoid.
+Phase 7: a simulated two-sided quoter at the touch, with an inventory limit,
+order and cancel latency and delayed own-fill feedback. Where its loss comes
+from, and whether withdrawing the quote that the 100 ms forecast says will be
+picked off reduces it.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -123,6 +127,19 @@ in our container: ≈ 48 min for the first run, ≈ 36 min when the per-day
 caches (≈ 530 MB in `data/processed/phase6/`) exist. Peak RAM 6.9 GB. Outputs
 go to `reports/phase6/`; re-running reproduces the CSV files byte for byte.
 
+### Phase 7
+
+```bash
+python scripts/run_phase7.py            # uses the Phase 4 raw files and grid cache; builds them if missing
+```
+
+No new downloads. Measured in our container: ≈ 50 min for the first run with
+the Phase 4 cache in place (up to 30 quoting runs and 6 exploratory ones per
+symbol-day, plus a schedule-mode check against the Phase 4 simulator on every
+symbol-day), ≈ 5 s when the per-day caches (≈ 630 MB in
+`data/processed/phase7/`) exist. Peak RAM 8.5 GB. Outputs go to
+`reports/phase7/`; re-running reproduces the CSV files byte for byte.
+
 ## Layout
 
 ```
@@ -149,12 +166,14 @@ src/qml/
   levels.py     new / revealed touch-level events (Phase 5)
   leadlag.py    binned previous-tick returns, cross-correlation, lead-lag ratio (Phase 6)
   spot.py       spot-trade features with an availability delay (Phase 6)
+  mm.py         two-sided quoting engine with latency, inventory limit and PnL decomposition (Phase 7)
 scripts/run_phase1.py   Phase 1 pipeline
 scripts/run_phase2.py   Phase 2 pipeline
 scripts/run_phase3.py   Phase 3 pipeline (10-day panel, walk-forward, passive-fill study)
 scripts/run_phase4.py   Phase 4 pipeline (9-symbol cross-section, markout regressions, trade-id gaps)
 scripts/run_phase5.py   Phase 5 pipeline (new / revealed levels vs random orders, latency race)
 scripts/run_phase6.py   Phase 6 pipeline (spot vs perpetual: lead-lag, spot features, maker filter)
+scripts/run_phase7.py   Phase 7 pipeline (two-sided quoting: PnL decomposition, forecast filter, latency)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -272,6 +291,30 @@ One of four pre-registered hypotheses held.
   length and imbalance are held fixed (exploratory).
 
 Details: [docs/results-phase6.md](docs/results-phase6.md).
+
+## Phase 7 headline (two-sided quoting, simulated)
+
+Four of five pre-registered hypotheses held. The one that failed is the one
+that would have helped.
+
+* A quoter that always sits at the touch on both sides (inventory limit 5
+  units, 5 ms latency) loses 0.58–1.09 bps per fill before fees on every
+  contract, under both queue models. It captures 0.02 (BTC) to 1.4 (ADA) bps of
+  spread per fill and gives back more than that to adverse selection within
+  one second. 67–100% of the loss happens in that first second.
+* Withdrawing the quote that the 100 ms forecast says will be picked off does
+  **not** improve PnL per fill on any contract. It is significantly worse on 6
+  of 9 (pessimistic queue model) and 4 of 9 (proportional). It loses less per
+  day only because it trades 39–64% less.
+* Exploratory: the damage comes from cancelling. If the filter only stops new
+  quotes and leaves resting orders in place, the deterioration disappears, but
+  the result is still no better than quoting all the time. A filter that knew
+  the realised move would gain 0.1–0.4 bps per fill and still lose.
+* Going from 1 to 50 ms latency costs 0.02–0.10 bps per fill and 20–41% of the
+  fills. Because fills are learnt one round trip late, inventory overshoots the
+  limit.
+
+Details: [docs/results-phase7.md](docs/results-phase7.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence
