@@ -13,6 +13,9 @@ Stages:
           the CNN (seeds 0, 1, 2), Phase 8's code and settings (run_phase8.fit_models)
   report  learning curves, paired comparisons, hypothesis checks, figures
   repro   refit two jobs and compare with the cache bit for bit (run on its own)
+  phase8-one-core
+          exploratory: refit Phase 8's two reproducibility symbol-days on one core and compare
+          with Phase 8's cache (computed with 4 XLA threads)
 
 Every fit process runs on one CPU core: THREAD_ENV pins BLAS, OpenMP and numba to
 one thread, and the process is pinned to one core (pin_one_core), because XLA sizes
@@ -74,7 +77,7 @@ def parse_args():
     p.add_argument("--data-root", default=str(ROOT / "data"))
     p.add_argument("--out", default=str(ROOT / "reports" / "phase9"))
     p.add_argument("--symbols", nargs="*", default=SYMBOLS)
-    p.add_argument("--stage", choices=["data", "fit", "report", "repro"], default="data")
+    p.add_argument("--stage", choices=["data", "fit", "report", "repro", "phase8-one-core"], default="data")
     p.add_argument("--days", nargs="*", default=None, help="ISO dates; default: every day the stage needs")
     p.add_argument("--windows", nargs="*", type=int, default=list(WINDOWS), help="training days (fit stage)")
     p.add_argument("--jobs", type=int, default=1, help="parallel processes, one symbol-day each")
@@ -223,6 +226,42 @@ def stage_repro(root: Path, out: Path) -> None:
     res = pd.DataFrame(res)
     res.to_csv(out / "reproducibility.csv", index=False)
     print(res.to_string(), flush=True)
+
+
+def stage_phase8_one_core(root: Path, out: Path) -> None:
+    """Exploratory (not in the Phase 9 plan): refit Phase 8's two reproducibility symbol-days on
+    one core and compare with Phase 8's cached results, which XLA computed with 4 threads.
+    Measures how much the MLP and CNN results depend on XLA's thread count."""
+    r2_rows, set_rows = [], []
+    for symbol, k in phase8.REPRO_CASES:
+        day = phase8.DAYS[k]
+        cache = root / "processed" / "phase8" / symbol
+        old = pd.read_parquet(cache / f"r2_{day}.parquet")
+        old_meta = json.loads((cache / f"fit_{day}.json").read_text())
+        print(f"[phase8 one core] {symbol} {day}", flush=True)
+        rows, meta, _ = phase8.fit_day(symbol, k, {d: phase8.load_grid(root, symbol, d)
+                                                   for d in phase8.DAYS[k - 2:k + 1]})
+        m = old.merge(pd.DataFrame(rows), on=["symbol", "test_date", "horizon_ms", "model"],
+                      suffixes=("_4_threads", "_1_core"), validate="one_to_one")
+        if len(m) != len(old) or len(m) != len(rows):
+            raise RuntimeError("Phase 8 refit rows do not match the cache")
+        m["diff"] = m["oos_r2_1_core"] - m["oos_r2_4_threads"]
+        r2_rows.append(m[["symbol", "test_date", "horizon_ms", "model", "oos_r2_4_threads", "oos_r2_1_core", "diff"]])
+        for key, v in old_meta["settings"].items():
+            set_rows.append({"symbol": symbol, "test_date": day.isoformat(), "setting": key,
+                             "value_4_threads": v, "value_1_core": meta["settings"].get(key)})
+        for key, v in old_meta["pred_sha256"].items():
+            set_rows.append({"symbol": symbol, "test_date": day.isoformat(), "setting": f"predictions {key}",
+                             "value_4_threads": v[:12], "value_1_core": meta["pred_sha256"].get(key, "")[:12]})
+        gc.collect()
+    out.mkdir(parents=True, exist_ok=True)
+    r2 = pd.concat(r2_rows, ignore_index=True)
+    r2.to_csv(out / "phase8_one_core_r2.csv", index=False, float_format="%.6g")
+    st = pd.DataFrame(set_rows)
+    st["identical"] = st["value_4_threads"] == st["value_1_core"]
+    st.to_csv(out / "phase8_one_core_settings.csv", index=False)
+    print(r2.to_string(), flush=True)
+    print(st[~st.identical].to_string(), flush=True)
 
 
 # ----------------------------------------------------------------------------- stage: report
@@ -380,6 +419,9 @@ def main():
     if a.stage == "repro":
         pin_one_core()
         stage_repro(root, out)
+    if a.stage == "phase8-one-core":
+        pin_one_core()
+        stage_phase8_one_core(root, out)
 
 
 if __name__ == "__main__":
