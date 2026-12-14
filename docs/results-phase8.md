@@ -214,10 +214,22 @@ Secondary:
 
 ## G. Reproducibility
 
-* Each process runs single-threaded (OpenMP, BLAS, numba and XLA pinned to one
-  thread; `thread_env` in `run_metadata.json`), so floating-point reductions do
-  not depend on the number of cores; parallel runs use separate processes, one
-  symbol-day each.
+* Each process pins OpenMP, BLAS and numba to one thread (`thread_env` in
+  `run_metadata.json`); parallel runs use separate processes, one symbol-day
+  each.
+* **Correction (found during Phase 9, 2026-12-14).** This section first said
+  that XLA was pinned to one thread too, so that results did not depend on the
+  number of cores. That was wrong. The XLA flags in `thread_env` did not limit
+  JAX: XLA's CPU backend sized its thread pool to the cores the process could
+  use (4 here), so the MLP and CNN ran with 4 threads per process.
+  * Their predictions are bit-identical on reruns on this 4-core machine (the
+    refit check below).
+  * A synthetic CNN fit gave three different outputs with 1, 2 and 4 visible
+    cores. On a machine with another core count, the MLP and CNN results will
+    therefore not be bit-identical. The size of the difference on the Phase 8
+    data was not measured.
+  * Ridge and trees are not affected.
+  * From Phase 9 on, every fit process is pinned to one core.
 * **Refit check (passed).** BTCUSDT 2023-08-01 and DOGEUSDT 2024-03-01 were
   refitted from scratch (all models, all seeds) after the full run, in a
   separate process while another stage was running. All 46 items are

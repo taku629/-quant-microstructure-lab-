@@ -14,8 +14,10 @@ Stages:
   report  learning curves, paired comparisons, hypothesis checks, figures
   repro   refit two jobs and compare with the cache bit for bit (run on its own)
 
-Every process runs single-threaded (see THREAD_ENV); use --jobs for parallel
-symbol-days.
+Every fit process runs on one CPU core: THREAD_ENV pins BLAS, OpenMP and numba to
+one thread, and the process is pinned to one core (pin_one_core), because XLA sizes
+its CPU thread pool to the cores the process may use, and the networks' floating-point
+results depend on that pool. Use --jobs for parallel jobs, each on its own core.
 
 Usage:
     python scripts/run_phase9.py --stage data --jobs 2
@@ -82,6 +84,22 @@ def parse_args():
     return p.parse_args()
 
 
+def pin_one_core(core: int | None = None) -> None:
+    """Restrict this process to one CPU core, before JAX loads (XLA then runs one thread)."""
+    if "jax" in sys.modules:
+        raise RuntimeError("pin_one_core must run before JAX is imported")
+    os.sched_setaffinity(0, {min(os.sched_getaffinity(0)) if core is None else core})
+
+
+def xla_threads() -> int | None:
+    """Number of XLA CPU worker threads in this process (Linux), for the record."""
+    try:
+        tasks = Path("/proc/self/task").iterdir()
+        return sum((t / "comm").read_text().startswith("tf_XLAEigen") for t in tasks)
+    except OSError:
+        return None
+
+
 def job_gb(job: tuple) -> float:
     """Planning estimate of a job's peak memory (GB): a fit job grows with its training days."""
     return 1.5 + 0.15 * job[2] if len(job) > 2 else 2.0  # measured: 3.55 GB at n = 15
@@ -90,12 +108,14 @@ def job_gb(job: tuple) -> float:
 def run_parallel(stage: str, a, jobs: list[tuple]) -> None:
     """Run one subprocess per (symbol, day[, training days]), at most ``a.jobs`` at a time and,
     for the fit stage, within the memory budget ``a.mem_gb``: the first pending job that fits
-    starts (one job always runs). Results do not depend on the schedule."""
+    starts (one job always runs). Each job runs on its own core while there are enough cores.
+    Results do not depend on the schedule."""
     todo = list(jobs)
     running = []
+    cores = sorted(os.sched_getaffinity(0))
     while todo or running:
         while todo and len(running) < a.jobs:
-            used = sum(job_gb(j) for j, _ in running)
+            used = sum(job_gb(j) for j, _, _ in running)
             fits = [j for j in todo if not running or used + job_gb(j) <= a.mem_gb]
             if not fits:
                 break
@@ -107,13 +127,16 @@ def run_parallel(stage: str, a, jobs: list[tuple]) -> None:
                   + f" ({len(todo)} pending)", flush=True)
             if len(job) > 2:
                 cmd += ["--windows", str(job[2])]
-            running.append((job, subprocess.Popen(cmd)))
+            busy = {c for _, _, c in running}
+            core = next((c for c in cores if c not in busy), cores[len(running) % len(cores)])
+            running.append((job, subprocess.Popen(cmd, preexec_fn=functools.partial(os.sched_setaffinity, 0, {core})),
+                            core))
         time.sleep(2)
         for item in list(running):
             if item[1].poll() is not None:
                 running.remove(item)
                 if item[1].returncode != 0:
-                    for _, p in running:
+                    for _, p, _ in running:
                         p.terminate()
                     raise RuntimeError(f"{stage} failed for {item[0]}")
 
@@ -149,11 +172,15 @@ def fit_job(root: Path, symbol: str, day: dt.date, n: int) -> tuple[list[dict], 
     if k - n < 0:
         raise ValueError(f"{day}: fewer than {n} days before it in the block")
     train = [functools.partial(load_grid, root, symbol, d) for d in BLOCK[k - n:k]]
+    if len(os.sched_getaffinity(0)) != 1:
+        raise RuntimeError("fit jobs must run on one core (pin_one_core)")
     t0 = time.perf_counter()
     rows, meta, _ = phase8.fit_models(symbol, day, train, load_grid(root, symbol, day), nets=("cnn",), wide=False,
                                       phase4_refit=False, signal=False, extra={"train_days": n})
     meta["fit_seconds"] = time.perf_counter() - t0
     meta["max_rss_gb"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6  # KiB on Linux
+    meta["cpu_cores"] = len(os.sched_getaffinity(0))
+    meta["xla_threads"] = xla_threads()
     return rows, meta
 
 
@@ -247,8 +274,11 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
     pr.to_csv(out / "paired.csv", index=False, float_format="%.6g")
 
     settings = pd.DataFrame([{"symbol": m["symbol"], "test_date": m["test_date"], "train_days": m["train_days"],
-                              "fit_seconds": m["fit_seconds"], "max_rss_gb": m["max_rss_gb"]} | m["settings"]
+                              "fit_seconds": m["fit_seconds"], "max_rss_gb": m["max_rss_gb"],
+                              "cpu_cores": m["cpu_cores"], "xla_threads": m["xla_threads"]} | m["settings"]
                              for m in metas])
+    if not ((settings.cpu_cores == 1) & (settings.xla_threads.isin([1]))).all():
+        raise RuntimeError("a fit job ran on more than one core or XLA thread")
     settings.to_csv(out / "chosen_settings.csv", index=False, float_format="%.6g")
     seeds = r2[r2.model.str.startswith("CNN seed ")]
     sp = seeds.groupby(["symbol", "test_date", "horizon_ms", "train_days"]).oos_r2.agg(["min", "max", "mean"])
@@ -308,7 +338,7 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
     import sklearn
 
     cfg = deep.NetConfig("cnn")
-    meta_out = {"version": __version__, "thread_env": THREAD_ENV, "python": platform.python_version(),
+    meta_out = {"version": __version__, "thread_env": THREAD_ENV, "fit_jobs_pinned_to_one_core": True, "python": platform.python_version(),
                 "numpy": np.__version__, "pandas": pd.__version__, "scikit-learn": sklearn.__version__,
                 "jax": jax.__version__, "jaxlib": jaxlib.__version__, "optax": optax.__version__,
                 "symbols": symbols, "block": [d.isoformat() for d in BLOCK],
@@ -337,6 +367,8 @@ def main():
                     build_grid(s, d, root, a.rebuild)
     if a.stage == "fit":
         days = given or TEST_DAYS
+        if a.jobs == 1:
+            pin_one_core()
         if a.jobs > 1:  # longest jobs first
             jobs = [(s, d, n) for n in sorted(a.windows, reverse=True) for d in days for s in a.symbols]
             jobs = [j for j in jobs if a.rebuild or not all(f.exists() for f in job_files(root, *j))]
@@ -346,6 +378,7 @@ def main():
     if a.stage == "report":
         report(root, out, a.symbols)
     if a.stage == "repro":
+        pin_one_core()
         stage_repro(root, out)
 
 

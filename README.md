@@ -154,9 +154,12 @@ python scripts/run_phase8.py --stage report            # checks, tables, hypothe
 python scripts/run_phase8.py --stage repro             # optional: refit two symbol-days, compare bit for bit
 ```
 
-No new downloads; uses the Phase 4 raw files and grid cache. Every process runs
-single-threaded, so results do not depend on the number of cores; `--jobs`
-runs symbol-days in parallel processes. Measured in our container (4 cores):
+No new downloads; uses the Phase 4 raw files and grid cache. Every process pins
+BLAS, OpenMP and numba to one thread, and `--jobs` runs symbol-days in parallel
+processes. JAX is not pinned: XLA uses one thread per core the process can use,
+so the MLP and CNN results are bit-identical only on a machine with the same
+number of cores (4 here; see the correction in
+[results-phase8.md](docs/results-phase8.md), Section G). Measured in our container (4 cores):
 the fit stage takes ≈ 5.7 min per symbol-day (≈ 2 h with `--jobs 4`, 2–3 GB RAM
 per process); the quoting stage 40–110 s per BTC symbol-day with up to 8.1 GB
 RAM (BTCUSDT 2024-03-01: run it alone); the report ≈ 3 min. Caches: ≈ 200 MB in

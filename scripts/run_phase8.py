@@ -14,7 +14,9 @@ Stages:
      ridge, GBM and CNN forecasts), L = 5 ms, N = 5, both queue models
   3  report: tables, hypothesis checks, figures
 
-Every process runs single-threaded (see THREAD_ENV); use --jobs for parallel symbol-days.
+Every process pins BLAS, OpenMP and numba to one thread (see THREAD_ENV); use --jobs for
+parallel symbol-days. XLA (JAX) still uses one thread per core the process may use, so the
+networks' results are bit-identical only with the same number of cores (Phase 8 used 4).
 
 Usage:
     python scripts/run_phase8.py --jobs 4                 # all stages, caches reused
@@ -26,8 +28,9 @@ from __future__ import annotations
 
 import os
 
-# One thread per process, set before numpy, numba, scikit-learn or JAX load: floating-point
-# reductions then do not depend on the number of cores. Parallel runs use separate processes
+# One thread per process for BLAS, OpenMP and numba, set before numpy, numba or scikit-learn
+# load. The XLA flags do not limit JAX's CPU thread pool, which follows the cores the process
+# may use (run_phase9 pins its fit processes to one core). Parallel runs use separate processes
 # (--jobs), one symbol-day each.
 THREAD_ENV = {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
               "NUMBA_NUM_THREADS": "1",
