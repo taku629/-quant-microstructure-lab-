@@ -162,25 +162,79 @@ def thresholds(pred_prev: np.ndarray) -> tuple[float, float]:
 
 
 def fit_day(symbol: str, k: int, grids: dict) -> tuple[list[dict], dict, pd.DataFrame]:
-    """All models for test day DAYS[k]. Returns R² rows, metadata (thresholds, chosen
-    settings) and the test day's 100 ms withdrawal flags per model."""
-    day = DAYS[k]
-    g1, g2, gt = grids[DAYS[k - 2]], grids[DAYS[k - 1]], grids[day]
+    """All Phase 8 models for test day DAYS[k], trained on days k-2 and k-1. Returns R² rows,
+    metadata (thresholds, chosen settings) and the test day's 100 ms withdrawal flags."""
+    return fit_models(symbol, DAYS[k], [grids[DAYS[k - 2]], grids[DAYS[k - 1]]], grids[DAYS[k]])
+
+
+def strided(idx: np.ndarray, offset: int, stride: int = TRAIN_STRIDE) -> np.ndarray:
+    """Rows of ``idx`` kept by ``concat(pieces)[::stride]`` when this piece starts at global
+    position ``offset`` of the concatenation."""
+    return idx[(-offset) % stride::stride]
+
+
+def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wide: bool = True,
+               phase4_refit: bool = True, signal: bool = True,
+               extra: dict | None = None) -> tuple[list[dict], dict, pd.DataFrame | None]:
+    """Fit every model on the training days ``train`` (oldest first; each a grid or a function
+    returning one, so that a long history is held one day at a time) and evaluate on ``gt``.
+
+    Training rows: all of every day but the last, plus the last day up to ``PURGE_US`` before
+    its validation slice (its last ``VAL_FRACTION``); every ``TRAIN_STRIDE``-th row of their
+    concatenation. Validation rows choose the ridge penalty, the boosting iterations and the
+    networks' stopping epoch. With two training days this is exactly Phase 8's protocol.
+    ``wide``: also the exploratory wide alpha grid. ``phase4_refit``: also ridge refitted on
+    both days (the Phase 4 check). ``signal``: 100 ms withdrawal flags for the quoter."""
+    extra = extra or {}
+    n = len(train)
+    get = [(t if isinstance(t, pd.DataFrame) else None, t) for t in train]
+    g2 = train[-1] if isinstance(train[-1], pd.DataFrame) else train[-1]()
     t2 = g2["t_us"].to_numpy()
     tt = gt["t_us"].to_numpy()
     v0 = t2[0] + (1 - VAL_FRACTION) * (t2[-1] - t2[0])
-    i1 = np.arange(len(g1))
     i2 = np.flatnonzero(t2 + PURGE_US < v0)
     iv = np.flatnonzero(t2 >= v0)
-    tr_part = pd.concat([g1, g2.iloc[i2]])[::TRAIN_STRIDE]  # as Phase 4
-    full = pd.concat([g1, g2])[::TRAIN_STRIDE]
+
+    # ---- one pass over the training days: strided rows and window features. The window
+    # features of all training days go into one array; the scaler's rows (all of every day,
+    # then the last day's prefix i2) are then a view of it, not a copy.
+    part, full, sel, bounds = [], [], [], []
+    cap = n * (86_400_000 // GRID_MS + 1)  # at most one grid point per 100 ms per day
+    S_all = np.empty((cap, len(STEP_COLS) + 1))
+    C_all = np.empty((cap, len(CTX_COLS)))
+    off_part = off_full = 0
+    for j, (g, src) in enumerate(get):
+        g = g2 if j == n - 1 else (g if g is not None else src())
+        idx = i2 if j == n - 1 else np.arange(len(g))
+        sj = strided(idx, off_part)
+        part.append(g.iloc[sj])
+        if phase4_refit:
+            full.append(g.iloc[strided(np.arange(len(g)), off_full)])
+        S_all[off_full:off_full + len(g)] = step_matrix(g)
+        C_all[off_full:off_full + len(g)] = g[CTX_COLS].to_numpy()
+        bounds.append((off_full, off_full + len(g)))
+        off_part += len(idx)
+        off_full += len(g)
+        sel.append((sj, g[Y_COLS].to_numpy()[sj]))
+        del g
+    if not np.array_equal(i2, np.arange(len(i2))):
+        raise RuntimeError("training rows of the last day are not a prefix")
+    n_scal = bounds[-1][0] + len(i2)
+    steps = [S_all[a:b] for a, b in bounds]
+    ctxs = [C_all[a:b] for a, b in bounds]
+    tr_part = pd.concat(part)
+    full = pd.concat(full) if phase4_refit else None
+    del part
+    gc.collect()
+
     val_pos = {h: np.flatnonzero((t2 >= v0) & analysis.nonoverlap_mask(t2, h, GRID_MS)) for h in HORIZONS}
     te_pos = {h: np.flatnonzero(analysis.nonoverlap_mask(tt, h, GRID_MS)) for h in HORIZONS}
     yt = {h: gt[f"ret_{h}ms"].to_numpy() for h in HORIZONS}
     rows, meta = [], {"symbol": symbol, "test_date": day.isoformat(), "settings": {}, "thresholds": {},
-                      "pred_sha256": {}}
+                      "pred_sha256": {}} | extra
     hashes = meta["pred_sha256"]
     sig100 = {}  # model -> (test-day 100 ms prediction at every grid point, previous-day prediction)
+    alphas = WIDE_ALPHAS if wide else ALPHAS
 
     # ---- ridge full (no refit) and the Phase 4 refit check
     for h in HORIZONS:
@@ -188,22 +242,26 @@ def fit_day(symbol: str, k: int, grids: dict) -> tuple[list[dict], dict, pd.Data
         fc = panel.feature_sets(h)["full"]
         val = g2.iloc[val_pos[h]]
         _, scores = models.select_alpha(tr_part[fc].to_numpy(), tr_part[y].to_numpy(), val[fc].to_numpy(),
-                                        val[y].to_numpy(), WIDE_ALPHAS, analysis.oos_r2)
-        alpha, alpha_w = best_alpha(scores, ALPHAS), best_alpha(scores, WIDE_ALPHAS)
-        mw = models.fit_ridge(tr_part[fc].to_numpy(), tr_part[y].to_numpy(), alpha_w)
-        rows.append(r2_row(symbol, day, h, "ridge full" + WIDE, yt[h][te_pos[h]],
-                           mw.predict(gt[fc].to_numpy())[te_pos[h]], alpha=alpha_w))
-        meta["settings"][f"ridge full{WIDE} alpha {h}ms"] = alpha_w
+                                        val[y].to_numpy(), alphas, analysis.oos_r2)
+        alpha = best_alpha(scores, ALPHAS)
+        if wide:
+            alpha_w = best_alpha(scores, WIDE_ALPHAS)
+            mw = models.fit_ridge(tr_part[fc].to_numpy(), tr_part[y].to_numpy(), alpha_w)
+            rows.append(r2_row(symbol, day, h, "ridge full" + WIDE, yt[h][te_pos[h]],
+                               mw.predict(gt[fc].to_numpy())[te_pos[h]], alpha=alpha_w, **extra))
+            meta["settings"][f"ridge full{WIDE} alpha {h}ms"] = alpha_w
         m = models.fit_ridge(tr_part[fc].to_numpy(), tr_part[y].to_numpy(), alpha)
         p_all = m.predict(gt[fc].to_numpy())
-        rows.append(r2_row(symbol, day, h, "ridge full", yt[h][te_pos[h]], p_all[te_pos[h]], alpha=alpha))
-        m4 = models.fit_ridge(full[fc].to_numpy(), full[y].to_numpy(), alpha)
-        rows.append(r2_row(symbol, day, h, "ridge full (Phase 4 refit)", yt[h][te_pos[h]],
-                           m4.predict(gt[fc].to_numpy())[te_pos[h]], alpha=alpha))
+        rows.append(r2_row(symbol, day, h, "ridge full", yt[h][te_pos[h]], p_all[te_pos[h]], alpha=alpha, **extra))
+        if phase4_refit:
+            m4 = models.fit_ridge(full[fc].to_numpy(), full[y].to_numpy(), alpha)
+            rows.append(r2_row(symbol, day, h, "ridge full (Phase 4 refit)", yt[h][te_pos[h]],
+                               m4.predict(gt[fc].to_numpy())[te_pos[h]], alpha=alpha, **extra))
         meta["settings"][f"ridge full alpha {h}ms"] = alpha
         hashes[f"ridge full {h}ms"] = digest(p_all)
-        if h == 100:
+        if h == 100 and signal:
             sig100["ridge"] = (p_all, m.predict(g2[fc].to_numpy()))
+    del full
 
     # ---- GBM full: iterations chosen on validation R² (staged predictions, no refit)
     from sklearn.ensemble import HistGradientBoostingRegressor
@@ -226,69 +284,81 @@ def fit_day(symbol: str, k: int, grids: dict) -> tuple[list[dict], dict, pd.Data
             raise RuntimeError("stage not reached")
 
         p_all = at_stage(gt[fc].to_numpy())
-        rows.append(r2_row(symbol, day, h, "GBM full", yt[h][te_pos[h]], p_all[te_pos[h]]))
+        rows.append(r2_row(symbol, day, h, "GBM full", yt[h][te_pos[h]], p_all[te_pos[h]], **extra))
         meta["settings"][f"GBM iterations {h}ms"] = n_best
         hashes[f"GBM full {h}ms"] = digest(p_all)
-        if h == 100:
+        if h == 100 and signal:
             sig100["gbm"] = (p_all, at_stage(g2[fc].to_numpy()))
-        del gbm
+        del gbm, X, yy
         gc.collect()
+    del tr_part
+    gc.collect()
 
     # ---- window data (scalers from training rows only)
-    s1, s2, st = step_matrix(g1), step_matrix(g2), step_matrix(gt)
-    c1, c2, ct = g1[CTX_COLS].to_numpy(), g2[CTX_COLS].to_numpy(), gt[CTX_COLS].to_numpy()
-    sc_s = deep.Scaler.fit(np.concatenate([s1[i1], s2[i2]]))
-    sc_c = deep.Scaler.fit(np.concatenate([c1[i1], c2[i2]]))
-    wd = deep.stack_days([s1, s2, st], [c1, c2, ct], sc_s, sc_c)
-    tr_rows = np.concatenate([wd.rows(0, i1), wd.rows(1, i2)])[::TRAIN_STRIDE]
-    Y_tr = np.concatenate([g1[Y_COLS].to_numpy()[i1], g2[Y_COLS].to_numpy()[i2]])[::TRAIN_STRIDE]
-    te_rows = wd.rows(2, np.arange(len(gt)))
-    prev_rows = wd.rows(1, np.arange(len(g2)))
+    st, ct = step_matrix(gt), gt[CTX_COLS].to_numpy()
+    sc_s = deep.Scaler.fit(S_all[:n_scal])
+    sc_c = deep.Scaler.fit(C_all[:n_scal])
+    wd = deep.stack_days(steps + [st], ctxs + [ct], sc_s, sc_c)
+    del steps, ctxs, S_all, C_all
+    gc.collect()
+    tr_rows = np.concatenate([wd.rows(j, sj) for j, (sj, _) in enumerate(sel)])
+    Y_tr = np.concatenate([yj for _, yj in sel])
+    del sel
+    te_rows = wd.rows(n, np.arange(len(gt)))
+    prev_rows = wd.rows(n - 1, np.arange(len(g2)))
 
     # ---- ridge on the window: one alpha path, alpha chosen per horizon on validation R²
     ok = np.all(np.isfinite(Y_tr), axis=1)
-    path = deep.ridge_window_path(wd, tr_rows[ok], Y_tr[ok], WIDE_ALPHAS)
-    val_pred = {a: path[a].predict(wd, wd.rows(1, iv)) for a in WIDE_ALPHAS}
+    path = deep.ridge_window_path(wd, tr_rows[ok], Y_tr[ok], alphas)
+    val_pred = {a: path[a].predict(wd, wd.rows(n - 1, iv)) for a in alphas}
     pos_in_iv = {h: np.searchsorted(iv, val_pos[h]) for h in HORIZONS}
     chosen, chosen_w = {}, {}
     for j, h in enumerate(HORIZONS):
         yv = g2[f"ret_{h}ms"].to_numpy()[val_pos[h]]
-        sc = {a: analysis.oos_r2(yv, val_pred[a][pos_in_iv[h], j]) for a in WIDE_ALPHAS}
-        chosen[h], chosen_w[h] = best_alpha(sc, ALPHAS), best_alpha(sc, WIDE_ALPHAS)
+        sc = {a: analysis.oos_r2(yv, val_pred[a][pos_in_iv[h], j]) for a in alphas}
+        chosen[h] = best_alpha(sc, ALPHAS)
         meta["settings"][f"ridge window alpha {h}ms"] = chosen[h]
-        meta["settings"][f"ridge window{WIDE} alpha {h}ms"] = chosen_w[h]
+        if wide:
+            chosen_w[h] = best_alpha(sc, WIDE_ALPHAS)
+            meta["settings"][f"ridge window{WIDE} alpha {h}ms"] = chosen_w[h]
     test_pred = {a: path[a].predict(wd, te_rows) for a in sorted(set(chosen.values()) | set(chosen_w.values()))}
     for j, h in enumerate(HORIZONS):
         p_all = test_pred[chosen[h]][:, j]
-        rows.append(r2_row(symbol, day, h, "ridge window", yt[h][te_pos[h]], p_all[te_pos[h]], alpha=chosen[h]))
+        rows.append(r2_row(symbol, day, h, "ridge window", yt[h][te_pos[h]], p_all[te_pos[h]], alpha=chosen[h],
+                           **extra))
         hashes[f"ridge window {h}ms"] = digest(p_all)
-        rows.append(r2_row(symbol, day, h, "ridge window" + WIDE, yt[h][te_pos[h]],
-                           test_pred[chosen_w[h]][te_pos[h], j], alpha=chosen_w[h]))
+        if wide:
+            rows.append(r2_row(symbol, day, h, "ridge window" + WIDE, yt[h][te_pos[h]],
+                               test_pred[chosen_w[h]][te_pos[h], j], alpha=chosen_w[h], **extra))
     del path, val_pred, test_pred
     gc.collect()
 
     # ---- neural networks, three seeds each; the ensemble is the mean prediction
-    va_rows = wd.rows(1, iv)
+    va_rows = wd.rows(n - 1, iv)
     Y_va = g2[Y_COLS].to_numpy()[iv]
-    for kind in NETS:
+    for kind in nets:
         preds, prevs = [], []
         for seed in SEEDS:
             fit = deep.fit_net(deep.NetConfig(kind), wd, tr_rows, Y_tr, va_rows, Y_va, seed=seed)
             p = deep.predict_net(fit, wd, te_rows)
             preds.append(p)
-            prevs.append(deep.predict_net(fit, wd, prev_rows)[:, 0])
+            if signal:
+                prevs.append(deep.predict_net(fit, wd, prev_rows)[:, 0])
             meta["settings"][f"{MODEL_NAMES[kind]} seed {seed} best epoch"] = fit.best_epoch + 1
             meta["settings"][f"{MODEL_NAMES[kind]} seed {seed} epochs run"] = len(fit.val_loss)
             hashes[f"{MODEL_NAMES[kind]} seed {seed}"] = digest(p)
             for j, h in enumerate(HORIZONS):
                 rows.append(r2_row(symbol, day, h, f"{MODEL_NAMES[kind]} seed {seed}", yt[h][te_pos[h]],
-                                   p[te_pos[h], j]))
+                                   p[te_pos[h], j], **extra))
             gc.collect()
         ens = np.mean(preds, axis=0)
         for j, h in enumerate(HORIZONS):
-            rows.append(r2_row(symbol, day, h, MODEL_NAMES[kind], yt[h][te_pos[h]], ens[te_pos[h], j]))
-        sig100[kind] = (ens[:, 0], np.mean(prevs, axis=0))
+            rows.append(r2_row(symbol, day, h, MODEL_NAMES[kind], yt[h][te_pos[h]], ens[te_pos[h], j], **extra))
+        if signal:
+            sig100[kind] = (ens[:, 0], np.mean(prevs, axis=0))
         hashes[MODEL_NAMES[kind]] = digest(ens)
+    if not signal:
+        return rows, meta, None
 
     # ---- 100 ms withdrawal flags (thresholds from the same model's previous-day predictions)
     sig = pd.DataFrame({"t_us": tt})
