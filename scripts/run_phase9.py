@@ -19,7 +19,7 @@ symbol-days.
 
 Usage:
     python scripts/run_phase9.py --stage data --jobs 2
-    python scripts/run_phase9.py --stage fit --jobs 4 --mem-gb 12.5
+    python scripts/run_phase9.py --stage fit --jobs 4 --mem-gb 13.5
     python scripts/run_phase9.py --stage report
 """
 
@@ -76,7 +76,7 @@ def parse_args():
     p.add_argument("--days", nargs="*", default=None, help="ISO dates; default: every day the stage needs")
     p.add_argument("--windows", nargs="*", type=int, default=list(WINDOWS), help="training days (fit stage)")
     p.add_argument("--jobs", type=int, default=1, help="parallel processes, one symbol-day each")
-    p.add_argument("--mem-gb", type=float, default=12.5,
+    p.add_argument("--mem-gb", type=float, default=13.5,
                    help="fit stage: memory budget for parallel jobs (estimated per job from n)")
     p.add_argument("--rebuild", action="store_true")
     return p.parse_args()
@@ -293,13 +293,14 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
         c = curve[(curve.horizon_ms == h) & curve.model.isin(lv)]
         plots.plot_latency_lines(c.rename(columns={"model": "group", "train_days": "latency_ms"}), order,
                                  [(m, m) for m in lv], out / name, f"OOS R², {h} ms", note,
-                                 zero_line=False, xlabel="training days, log", colors=[col[m] for m in lv])
+                                 zero_line=False, xlabel="training days, log", colors=[col[m] for m in lv], ncol=2,
+                                 dodge=0.025)
     g = pr[pr.comparison.str.startswith("CNN - GBM full, n=")].copy()
     g["latency_ms"] = g.comparison.str.extract(r"n=(\d+)")[0].astype(int)
     g["group"] = g.horizon_ms.map(lambda x: f"{x} ms")
     hz = [f"{x} ms" for x in HORIZONS]
     plots.plot_latency_lines(g, order, [(x, x) for x in hz], out / "fig2_cnn_minus_gbm_by_training_days.png",
-                             "OOS R²: CNN − GBM full", note, xlabel="training days, log")
+                             "OOS R²: CNN − GBM full", note, xlabel="training days, log", ncol=2, dodge=0.025)
 
     import jax
     import jaxlib

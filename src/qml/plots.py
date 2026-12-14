@@ -473,8 +473,7 @@ def plot_markout_curves_by_strategy(cells: pd.DataFrame, order: list[str], path:
 
 
 # ----------------------------------------------------------------------------- Phase 6
-def _grid3(n: int, height: float = 2.6):
-    ncol = 3
+def _grid3(n: int, height: float = 2.6, ncol: int = 3):
     nrow = int(np.ceil(n / ncol))
     fig, axes = plt.subplots(nrow, ncol, figsize=(11, height * nrow), squeeze=False)
     for ax in axes.ravel()[n:]:
@@ -608,16 +607,18 @@ def plot_dot_groups(cells: pd.DataFrame, order: list[str], groups: list[tuple[st
 
 def plot_latency_lines(cells: pd.DataFrame, order: list[str], groups: list[tuple[str, str]], path: Path, ylabel: str,
                        note: str, zero_line: bool = True, xlabel: str = "latency L (ms), log",
-                       colors: list[str] | None = None):
+                       colors: list[str] | None = None, ncol: int = 3, dodge: float = 0.0):
     """One panel per symbol: mean ± 1.96 s.e. vs latency (log), one line per group.
-    ``cells``: symbol, group, latency_ms, mean, se. ``colors``: one per group (default: series order)."""
+    ``cells``: symbol, group, latency_ms, mean, se. ``colors``: one per group (default: series order).
+    ``dodge``: horizontal offset between groups, in log10 units, so that intervals do not overlap."""
     colors = colors or SERIES
-    fig, axes = _grid3(len(order))
+    fig, axes = _grid3(len(order), ncol=ncol)
     lats = sorted(cells["latency_ms"].unique())
     for ax, sym in zip(axes.ravel(), order):
         for k, (g, label) in enumerate(groups):
             d = cells[(cells.symbol == sym) & (cells.group == g)].sort_values("latency_ms")
-            ax.errorbar(d["latency_ms"], d["mean"], yerr=1.96 * d["se"], marker="o", ms=3.5, color=colors[k], lw=1.5,
+            shift = 10 ** (dodge * (k - (len(groups) - 1) / 2))
+            ax.errorbar(d["latency_ms"] * shift, d["mean"], yerr=1.96 * d["se"], marker="o", ms=3.5, color=colors[k], lw=1.5,
                         elinewidth=1, capsize=0, label=label)
         if zero_line:
             ax.axhline(0, color=TEXT2, lw=0.8)
