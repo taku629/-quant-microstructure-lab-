@@ -261,5 +261,9 @@ Open items found during Phase 9
     changes. More seeds, or averaging over the order as well, are untested —
     `models`
 
-Phase 10+ (do **not** start without approval): multi-level depth (Tardis.dev
+Phase 10 (approved, in progress; plan and issue list in
+[phase10-plan.md](phase10-plan.md)): the age of the training data at a fixed
+amount (item 89), and Phase 8 refitted on one core (item 90).
+
+Phase 11+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

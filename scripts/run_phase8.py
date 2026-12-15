@@ -39,6 +39,7 @@ os.environ.update(THREAD_ENV)
 
 import argparse  # noqa: E402
 import datetime as dt  # noqa: E402
+import functools  # noqa: E402
 import gc  # noqa: E402
 import hashlib  # noqa: E402
 import importlib  # noqa: E402
@@ -95,6 +96,18 @@ SIGNAL_MODELS = ("ridge", "gbm", "mlp", "cnn")  # 100 ms withdrawal flags kept f
 ECON_MODELS = ("ridge", "gbm", "cnn")
 Q = 0.2  # withdrawal thresholds: 20th / 80th percentile of the previous day's predictions
 LAT_MS, LIMIT, MIN_FILLS = 5, 5, 20
+CACHE = "phase8"  # data/processed/<CACHE>/; "phase8_one_core" with --one-core (Phase 10)
+
+
+def cache_dir(root: Path, symbol: str) -> Path:
+    return root / "processed" / CACHE / symbol
+
+
+def pin_one_core(core: int | None = None) -> None:
+    """Restrict this process to one CPU core, before JAX loads (XLA then runs one thread)."""
+    if "jax" in sys.modules:
+        raise RuntimeError("pin_one_core must run before JAX is imported")
+    os.sched_setaffinity(0, {min(os.sched_getaffinity(0)) if core is None else core})
 
 
 def parse_args():
@@ -106,25 +119,38 @@ def parse_args():
     p.add_argument("--test-days", nargs="*", default=None, help="ISO dates; default: all test days")
     p.add_argument("--jobs", type=int, default=1, help="parallel processes for the fit and econ stages")
     p.add_argument("--rebuild", action="store_true")
+    p.add_argument("--one-core", action="store_true",
+                   help="Phase 10: pin every fit process to one core (XLA then runs one thread) and use the "
+                        "separate cache data/processed/phase8_one_core/")
     return p.parse_args()
 
 
 def run_parallel(stage: str, a, symbols: list[str], days: list) -> None:
-    """Run one subprocess per symbol-day, at most ``a.jobs`` at a time."""
+    """Run one subprocess per symbol-day, at most ``a.jobs`` at a time; with ``--one-core``,
+    each on its own core."""
     todo = [(s, d) for s in symbols for d in days]
     running = []
+    cores = sorted(os.sched_getaffinity(0))
     while todo or running:
         while todo and len(running) < a.jobs:
             s, d = todo.pop(0)
             cmd = [sys.executable, __file__, "--stage", stage, "--symbols", s, "--test-days", d.isoformat(),
                    "--data-root", a.data_root, "--out", a.out] + (["--rebuild"] if a.rebuild else [])
-            running.append(((s, d), subprocess.Popen(cmd)))
+            pin = None
+            if a.one_core:
+                cmd.append("--one-core")
+                busy = {c for _, _, c in running}
+                core = next((c for c in cores if c not in busy), cores[len(running) % len(cores)])
+                pin = functools.partial(os.sched_setaffinity, 0, {core})
+            else:
+                core = None
+            running.append(((s, d), subprocess.Popen(cmd, preexec_fn=pin), core))
         time.sleep(2)
         for item in list(running):
             if item[1].poll() is not None:
                 running.remove(item)
                 if item[1].returncode != 0:
-                    for _, p in running:
+                    for _, p, _ in running:
                         p.terminate()
                     raise RuntimeError(f"{stage} failed for {item[0]}")
 
@@ -177,8 +203,8 @@ def strided(idx: np.ndarray, offset: int, stride: int = TRAIN_STRIDE) -> np.ndar
 
 
 def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wide: bool = True,
-               phase4_refit: bool = True, signal: bool = True,
-               extra: dict | None = None) -> tuple[list[dict], dict, pd.DataFrame | None]:
+               phase4_refit: bool = True, signal: bool = True, extra: dict | None = None,
+               val_day: pd.DataFrame | None = None) -> tuple[list[dict], dict, pd.DataFrame | None]:
     """Fit every model on the training days ``train`` (oldest first; each a grid or a function
     returning one, so that a long history is held one day at a time) and evaluate on ``gt``.
 
@@ -187,7 +213,10 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     concatenation. Validation rows choose the ridge penalty, the boosting iterations and the
     networks' stopping epoch. With two training days this is exactly Phase 8's protocol.
     ``wide``: also the exploratory wide alpha grid. ``phase4_refit``: also ridge refitted on
-    both days (the Phase 4 check). ``signal``: 100 ms withdrawal flags for the quoter."""
+    both days (the Phase 4 check). ``signal``: 100 ms withdrawal flags for the quoter.
+    ``val_day``: take the validation slice (and the previous-day predictions) from this day
+    instead of the last training day, whose training rows are cut as above; for training
+    blocks that end before the day before the test day (Phase 10)."""
     extra = extra or {}
     n = len(train)
     get = [(t if isinstance(t, pd.DataFrame) else None, t) for t in train]
@@ -196,7 +225,14 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     tt = gt["t_us"].to_numpy()
     v0 = t2[0] + (1 - VAL_FRACTION) * (t2[-1] - t2[0])
     i2 = np.flatnonzero(t2 + PURGE_US < v0)
-    iv = np.flatnonzero(t2 >= v0)
+    gv = g2 if val_day is None else val_day  # the validation day
+    tv = gv["t_us"].to_numpy()
+    v0v = tv[0] + (1 - VAL_FRACTION) * (tv[-1] - tv[0])
+    iv = np.flatnonzero(tv >= v0v)
+    if val_day is not None and not (tv[0] > t2[-1] or np.array_equal(tv, t2)):
+        raise ValueError("the validation day must be the last training day or come after it")
+    jv = n - 1 if val_day is None else n  # position of the validation day and of the test day
+    jt = jv + 1                           # in the stacked window data
 
     # ---- one pass over the training days: strided rows and window features. The window
     # features of all training days go into one array; the scaler's rows (all of every day,
@@ -230,7 +266,7 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     del part
     gc.collect()
 
-    val_pos = {h: np.flatnonzero((t2 >= v0) & analysis.nonoverlap_mask(t2, h, GRID_MS)) for h in HORIZONS}
+    val_pos = {h: np.flatnonzero((tv >= v0v) & analysis.nonoverlap_mask(tv, h, GRID_MS)) for h in HORIZONS}
     te_pos = {h: np.flatnonzero(analysis.nonoverlap_mask(tt, h, GRID_MS)) for h in HORIZONS}
     yt = {h: gt[f"ret_{h}ms"].to_numpy() for h in HORIZONS}
     rows, meta = [], {"symbol": symbol, "test_date": day.isoformat(), "settings": {}, "thresholds": {},
@@ -243,7 +279,7 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     for h in HORIZONS:
         y = f"ret_{h}ms"
         fc = panel.feature_sets(h)["full"]
-        val = g2.iloc[val_pos[h]]
+        val = gv.iloc[val_pos[h]]
         _, scores = models.select_alpha(tr_part[fc].to_numpy(), tr_part[y].to_numpy(), val[fc].to_numpy(),
                                         val[y].to_numpy(), alphas, analysis.oos_r2)
         alpha = best_alpha(scores, ALPHAS)
@@ -263,7 +299,7 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
         meta["settings"][f"ridge full alpha {h}ms"] = alpha
         hashes[f"ridge full {h}ms"] = digest(p_all)
         if h == 100 and signal:
-            sig100["ridge"] = (p_all, m.predict(g2[fc].to_numpy()))
+            sig100["ridge"] = (p_all, m.predict(gv[fc].to_numpy()))
     del full
 
     # ---- GBM full: iterations chosen on validation R² (staged predictions, no refit)
@@ -275,7 +311,7 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
         X, yy = tr_part[fc].to_numpy(), tr_part[y].to_numpy()
         ok = np.isfinite(yy)
         gbm = HistGradientBoostingRegressor(**GBM_PARAMS).fit(X[ok], yy[ok])
-        val = g2.iloc[val_pos[h]]
+        val = gv.iloc[val_pos[h]]
         yv = val[y].to_numpy()
         scores = [analysis.oos_r2(yv, p) for p in gbm.staged_predict(val[fc].to_numpy())]
         n_best = int(np.argmax(np.nan_to_num(scores, nan=-np.inf))) + 1  # first maximum: fewest iterations
@@ -291,7 +327,7 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
         meta["settings"][f"GBM iterations {h}ms"] = n_best
         hashes[f"GBM full {h}ms"] = digest(p_all)
         if h == 100 and signal:
-            sig100["gbm"] = (p_all, at_stage(g2[fc].to_numpy()))
+            sig100["gbm"] = (p_all, at_stage(gv[fc].to_numpy()))
         del gbm, X, yy
         gc.collect()
     del tr_part
@@ -301,23 +337,25 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     st, ct = step_matrix(gt), gt[CTX_COLS].to_numpy()
     sc_s = deep.Scaler.fit(S_all[:n_scal])
     sc_c = deep.Scaler.fit(C_all[:n_scal])
+    if val_day is not None:
+        steps, ctxs = steps + [step_matrix(gv)], ctxs + [gv[CTX_COLS].to_numpy()]
     wd = deep.stack_days(steps + [st], ctxs + [ct], sc_s, sc_c)
     del steps, ctxs, S_all, C_all
     gc.collect()
     tr_rows = np.concatenate([wd.rows(j, sj) for j, (sj, _) in enumerate(sel)])
     Y_tr = np.concatenate([yj for _, yj in sel])
     del sel
-    te_rows = wd.rows(n, np.arange(len(gt)))
-    prev_rows = wd.rows(n - 1, np.arange(len(g2)))
+    te_rows = wd.rows(jt, np.arange(len(gt)))
+    prev_rows = wd.rows(jv, np.arange(len(gv)))
 
     # ---- ridge on the window: one alpha path, alpha chosen per horizon on validation R²
     ok = np.all(np.isfinite(Y_tr), axis=1)
     path = deep.ridge_window_path(wd, tr_rows[ok], Y_tr[ok], alphas)
-    val_pred = {a: path[a].predict(wd, wd.rows(n - 1, iv)) for a in alphas}
+    val_pred = {a: path[a].predict(wd, wd.rows(jv, iv)) for a in alphas}
     pos_in_iv = {h: np.searchsorted(iv, val_pos[h]) for h in HORIZONS}
     chosen, chosen_w = {}, {}
     for j, h in enumerate(HORIZONS):
-        yv = g2[f"ret_{h}ms"].to_numpy()[val_pos[h]]
+        yv = gv[f"ret_{h}ms"].to_numpy()[val_pos[h]]
         sc = {a: analysis.oos_r2(yv, val_pred[a][pos_in_iv[h], j]) for a in alphas}
         chosen[h] = best_alpha(sc, ALPHAS)
         meta["settings"][f"ridge window alpha {h}ms"] = chosen[h]
@@ -337,8 +375,8 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     gc.collect()
 
     # ---- neural networks, three seeds each; the ensemble is the mean prediction
-    va_rows = wd.rows(n - 1, iv)
-    Y_va = g2[Y_COLS].to_numpy()[iv]
+    va_rows = wd.rows(jv, iv)
+    Y_va = gv[Y_COLS].to_numpy()[iv]
     for kind in nets:
         preds, prevs = [], []
         for seed in SEEDS:
@@ -376,7 +414,7 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
 
 def stage_fit(root: Path, symbols: list[str], days: list, rebuild: bool) -> None:
     for symbol in symbols:
-        cache = root / "processed" / "phase8" / symbol
+        cache = cache_dir(root, symbol)
         cache.mkdir(parents=True, exist_ok=True)
         grids = {}
         for k in range(2, len(DAYS)):
@@ -393,6 +431,10 @@ def stage_fit(root: Path, symbols: list[str], days: list, rebuild: bool) -> None
                 del grids[d]
             print(f"[{symbol} {day}] fitting", flush=True)
             rows, meta, sig = fit_day(symbol, k, grids)
+            if CACHE != "phase8":  # one-core run (Phase 10): record what the process ran on
+                meta["cpu_cores"] = len(os.sched_getaffinity(0))
+                meta["xla_threads"] = sum((t / "comm").read_text().startswith("tf_XLAEigen")
+                                          for t in Path("/proc/self/task").iterdir())
             data.write_parquet(pd.DataFrame(rows), f_r2)
             data.write_parquet(sig, f_sig)
             f_meta.write_text(json.dumps(meta, indent=1))
@@ -408,7 +450,7 @@ def stage_repro(root: Path, out: Path) -> None:
     res = []
     for symbol, k in REPRO_CASES:
         day = DAYS[k]
-        cache = root / "processed" / "phase8" / symbol
+        cache = cache_dir(root, symbol)
         old_meta = json.loads((cache / f"fit_{day}.json").read_text())
         old_r2 = pd.read_parquet(cache / f"r2_{day}.parquet")
         old_sig = pd.read_parquet(cache / f"signal_{day}.parquet")
@@ -450,7 +492,7 @@ def econ_day(symbol: str, day, root: Path) -> list[dict]:
     p0 = float(mid[np.searchsorted(mkt.book_t, g0, side="right") - 1])
     del book, tr
     gc.collect()
-    sig = pd.read_parquet(root / "processed" / "phase8" / symbol / f"signal_{day}.parquet")
+    sig = pd.read_parquet(cache_dir(root, symbol) / f"signal_{day}.parquet")
     sig_t = sig["t_us"].to_numpy()
     runs = [("S0", None, {})]
     for name in ECON_MODELS:
@@ -473,7 +515,7 @@ def econ_day(symbol: str, day, root: Path) -> list[dict]:
 
 def stage_econ(root: Path, symbols: list[str], days: list, rebuild: bool) -> None:
     for symbol in symbols:
-        cache = root / "processed" / "phase8" / symbol
+        cache = cache_dir(root, symbol)
         for day in days:
             f = cache / f"econ_{day}.parquet"
             f_sig = cache / f"signal_{day}.parquet"
@@ -535,7 +577,7 @@ def paired_r2(r2: pd.DataFrame, a: str, b: str) -> pd.DataFrame:
 
 
 def load_r2(root: Path, symbols: list[str]) -> pd.DataFrame:
-    return pd.concat([pd.read_parquet(root / "processed" / "phase8" / s / f"r2_{d}.parquet") for s in symbols
+    return pd.concat([pd.read_parquet(cache_dir(root, s) / f"r2_{d}.parquet") for s in symbols
                       for d in TEST_DAYS], ignore_index=True)
 
 
@@ -545,7 +587,7 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
             f"{TEST_DAYS[0]:%Y-%m} … {TEST_DAYS[-1]:%Y-%m}.")
     rel = pd.read_csv(ROOT / "reports" / "phase4" / "symbol_summary.csv").set_index("symbol")["rel_tick_bps"]
     order = rel.reindex(symbols).sort_values().index.tolist()
-    cache = {s: root / "processed" / "phase8" / s for s in symbols}
+    cache = {s: cache_dir(root, s) for s in symbols}
     r2 = load_r2(root, symbols)
     check_phase4(root, out, symbols, r2)  # nothing else is written unless this passes
     r2.to_csv(out / "r2_daily.csv", index=False, float_format="%.6g")
@@ -696,8 +738,16 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
 
 
 def main():
+    global CACHE
     a = parse_args()
     root, out = Path(a.data_root), Path(a.out)
+    if a.one_core:
+        CACHE = "phase8_one_core"
+        if Path(a.out) == ROOT / "reports" / "phase8":  # never overwrite the published Phase 8 tables
+            a.out = str(ROOT / "reports" / "phase10" / "phase8_one_core")
+            out = Path(a.out)
+        if a.jobs == 1:
+            pin_one_core()
     days = TEST_DAYS if a.test_days is None else [dt.date.fromisoformat(d) for d in a.test_days]
     if a.stage in ("all", "fit"):
         phase4.stage1(root, a.symbols, False)

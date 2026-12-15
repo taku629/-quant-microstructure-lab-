@@ -110,28 +110,31 @@ def job_gb(job: tuple) -> float:
     return 1.5 + 0.15 * job[2] if len(job) > 2 else 2.0  # measured: 3.55 GB at n = 15
 
 
-def run_parallel(stage: str, a, jobs: list[tuple]) -> None:
+def run_parallel(stage: str, a, jobs: list[tuple], script: str = __file__, flag: str = "--windows",
+                 label: str = "n", gb=None) -> None:
     """Run one subprocess per (symbol, day[, training days]), at most ``a.jobs`` at a time and,
     for the fit stage, within the memory budget ``a.mem_gb``: the first pending job that fits
     starts (one job always runs). Each job runs on its own core while there are enough cores.
-    Results do not depend on the schedule."""
+    Results do not depend on the schedule. ``script``, ``flag``, ``label`` and ``gb`` (the
+    memory estimate) let Phase 10 run its own jobs (third element: block age) the same way."""
+    gb = gb or job_gb
     todo = list(jobs)
     running = []
     cores = sorted(os.sched_getaffinity(0))
     while todo or running:
         while todo and len(running) < a.jobs:
-            used = sum(job_gb(j) for j, _, _ in running)
-            fits = [j for j in todo if not running or used + job_gb(j) <= a.mem_gb]
+            used = sum(gb(j) for j, _, _ in running)
+            fits = [j for j in todo if not running or used + gb(j) <= a.mem_gb]
             if not fits:
                 break
             job = fits[0]
             todo.remove(job)
-            cmd = [sys.executable, __file__, "--stage", stage, "--symbols", job[0], "--days", job[1].isoformat(),
+            cmd = [sys.executable, script, "--stage", stage, "--symbols", job[0], "--days", job[1].isoformat(),
                    "--data-root", a.data_root, "--out", a.out] + (["--rebuild"] if a.rebuild else [])
-            print(f"[{stage}] start {job[0]} {job[1]}" + (f" n={job[2]}" if len(job) > 2 else "")
+            print(f"[{stage}] start {job[0]} {job[1]}" + (f" {label}={job[2]}" if len(job) > 2 else "")
                   + f" ({len(todo)} pending)", flush=True)
             if len(job) > 2:
-                cmd += ["--windows", str(job[2])]
+                cmd += [flag, str(job[2])]
             busy = {c for _, _, c in running}
             core = next((c for c in cores if c not in busy), cores[len(running) % len(cores)])
             running.append((job, subprocess.Popen(cmd, preexec_fn=functools.partial(os.sched_setaffinity, 0, {core})),
