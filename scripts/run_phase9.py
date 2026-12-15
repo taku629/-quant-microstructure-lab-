@@ -206,10 +206,10 @@ def stage_fit(root: Path, symbols: list[str], days: list, windows: list[int], re
                 gc.collect()
 
 
-def stage_repro(root: Path, out: Path) -> None:
+def stage_repro(root: Path, out: Path, cases=REPRO_CASES, name: str = "reproducibility.csv") -> None:
     """Refit cached jobs from scratch; compare prediction digests, R² and settings bit for bit."""
     res = []
-    for symbol, day, n in REPRO_CASES:
+    for symbol, day, n in cases:
         f_r2, f_meta = job_files(root, symbol, day, n)
         old_meta, old_r2 = json.loads(f_meta.read_text()), pd.read_parquet(f_r2)
         print(f"[repro] {symbol} {day} n={n}", flush=True)
@@ -224,7 +224,7 @@ def stage_repro(root: Path, out: Path) -> None:
         gc.collect()
     out.mkdir(parents=True, exist_ok=True)
     res = pd.DataFrame(res)
-    res.to_csv(out / "reproducibility.csv", index=False)
+    res.to_csv(out / name, index=False)
     print(res.to_string(), flush=True)
 
 
@@ -418,7 +418,11 @@ def main():
         report(root, out, a.symbols)
     if a.stage == "repro":
         pin_one_core()
-        stage_repro(root, out)
+        if given is None:
+            stage_repro(root, out)
+        else:  # other cached jobs, e.g. to check a restarted run: --symbols, --days and --windows
+            stage_repro(root, out, [(s, d, n) for s in a.symbols for d in given for n in a.windows],
+                        "reproducibility_extra.csv")
     if a.stage == "phase8-one-core":
         pin_one_core()
         stage_phase8_one_core(root, out)
