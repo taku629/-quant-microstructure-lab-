@@ -1,7 +1,9 @@
 # Phase 8 results
 
 Produced by `python scripts/run_phase8.py` (stages `fit`, `econ`, `report`,
-`repro`). Plan and pre-registered hypotheses: [phase8-plan.md](phase8-plan.md),
+`repro`). **Addendum (Phase 10):** the whole run was repeated with every
+process on one core; H36 does not survive it and is marked *fragile*
+(Section I). Plan and pre-registered hypotheses: [phase8-plan.md](phase8-plan.md),
 committed before any Phase 8 out-of-sample statistic was computed. All tables
 are in [`reports/phase8/`](../reports/phase8/); the run configuration, library
 versions and thread settings are in `run_metadata.json`. Rows and files marked
@@ -78,9 +80,11 @@ R². This extends Phase 3's BTC-only result (+1.6–1.9 pp at ≤ 1 s) to the
 cross-section. The gain is largest in pp on ETH and ADA and smallest on LINK and
 SOL. It is not ordered by relative tick size.
 
-**H36 — supported (7 of 9, the threshold).** The CNN beats ridge on 7
+**H36 — supported (7 of 9, the threshold); fragile.** The CNN beats ridge on 7
 contracts, by 0.7–1.6 pp. On BTC (+0.48) and SOL (+0.09) the interval
-includes zero.
+includes zero. Refitted on one core (Phase 10, Section I below), ADA's
+interval includes zero as well (+1.42 [−0.09, +2.93]), and H36 is not
+supported (6 of 9).
 
 **H37 — supported (0 of 9).** The CNN beats the trees nowhere. It is
 significantly **worse** on 7 of 9 contracts (by 0.7–1.6 pp); only BNB and LINK
@@ -234,8 +238,9 @@ Secondary:
       its R² moved by at most 0.06 pp. On BTCUSDT 2023-08-01, where one seed
       was already unstable, it moved by −1.0 pp at 100 ms and +1.0 pp at 5 s.
     * Whether the CNN conclusions (H36, H37, H39) hold on one core was not
-      checked: that would need all 72 symbol-days to be rerun. See
-      [results-phase9.md](results-phase9.md), Section F.
+      checked here: that needed all 72 symbol-days to be rerun. See
+      [results-phase9.md](results-phase9.md), Section F. Phase 10 reran them:
+      see Section I.
   * Ridge and trees are not affected.
   * From Phase 9 on, every fit process is pinned to one core.
 * **Refit check (passed).** BTCUSDT 2023-08-01 and DOGEUSDT 2024-03-01 were
@@ -290,3 +295,64 @@ Secondary:
   multiplicity correction, as in earlier phases.
 * Simulated quoting at L1 with unit size, no fees, the Phase 3 matching rules
   and the Phase 7 engine's assumptions.
+
+## I. Addendum (Phase 10): the whole run on one core
+
+Pre-registered in [phase10-plan.md](phase10-plan.md) (Part B); full results in
+[results-phase10.md](results-phase10.md), Section F. All 72 symbol-days were
+refitted with every process on one core, so XLA ran one thread, with the same
+code, data, settings and seeds. The quoting stage and this report were rerun on
+the new forecasts (`reports/phase10/phase8_one_core/`). The run published
+above stays as it is: it was run as pre-registered and is one valid draw. The
+one-core run is another.
+
+* **Only the CNN changes.** The predictions of ridge full, ridge window, the
+  trees and the MLP are bit-identical on all 72 symbol-days, and so are their
+  chosen settings and quote-filter thresholds. The CNN's predictions differ on
+  every symbol-day; its stopping epochs differ on 53 of 72.
+
+Verdicts with 4 XLA threads (published) and on one core:
+
+| hypothesis | 4 threads | one core |
+|---|---|---|
+| H35 (trees vs ridge) | 9 of 9, supported | 9 of 9, supported |
+| **H36 (CNN vs ridge)** | **7 of 9, supported** | **6 of 9, not supported: fragile** |
+| H37 (CNN vs trees, at most 2 of 9) | 0 of 9, supported | 0 of 9, supported |
+| H38 (window ridge vs ridge) | 0 of 9, not supported | 0 of 9, not supported |
+| H39, trees | 9 of 9, supported | 9 of 9, supported |
+| H39, CNN | 9 of 9, supported | 8 of 9, supported |
+| H40, pessimistic (at most 2 of 9) | 0 of 9, supported | 0 of 9, supported |
+| H40, proportional (at most 2 of 9) | 0 of 9, supported | 0 of 9, supported |
+
+Per contract, CNN − ridge full at 100 ms, pp of R² (✓ CI > 0):
+
+| symbol | 4 threads | one core | change |
+|---|---|---|---|
+| BTCUSDT | +0.48 [−0.94, +1.90] | +0.38 [−1.20, +1.95] | −0.11 |
+| ETHUSDT | +1.25 [+0.44, +2.07] ✓ | +1.24 [+0.51, +1.98] ✓ | −0.01 |
+| SOLUSDT | +0.09 [−1.06, +1.24] | +0.07 [−1.02, +1.17] | −0.02 |
+| BNBUSDT | +0.96 [+0.09, +1.83] ✓ | +0.97 [+0.09, +1.85] ✓ | +0.01 |
+| LINKUSDT | +0.79 [+0.55, +1.04] ✓ | +0.74 [+0.52, +0.96] ✓ | −0.05 |
+| LTCUSDT | +0.74 [+0.25, +1.23] ✓ | +0.76 [+0.23, +1.29] ✓ | +0.02 |
+| DOGEUSDT | +1.06 [+0.57, +1.55] ✓ | +1.07 [+0.59, +1.55] ✓ | +0.01 |
+| XRPUSDT | +1.27 [+0.57, +1.98] ✓ | +1.25 [+0.54, +1.97] ✓ | −0.02 |
+| ADAUSDT | +1.58 [+0.10, +3.06] ✓ | +1.42 [−0.09, +2.93] | −0.16 |
+
+(The change is the CNN's own change: ridge full is identical in both runs.)
+
+* **H36** rested on 7 contracts against a threshold of 7, and on one core
+  ADA's lower bound falls from +0.10 to −0.09 pp. What survives is "the CNN
+  beats ridge on 6–7 of 9 contracts at 100 ms".
+* **H39 (CNN):** on one core the CNN's gain over ridge on BTC is larger at
+  5 s (+0.69 pp) than at 100 ms (+0.38 pp), so 8 of 9 instead of 9.
+* **H37 and H40 are unchanged,** with the same counts: the CNN is worse than
+  the trees on the same 7 contracts at 100 ms, and the quote filter with the
+  CNN forecast is better than S0 on no contract. With the CNN forecast S1 is
+  significantly worse than S0 on 3 of 9 contracts under the pessimistic queue
+  model (6 above) and on 4 under the proportional one (4 above).
+* The CNN's mean R² per contract moves by at most 0.16 pp at 100 ms and
+  0.34 pp at 5 s. Per symbol-day the change is usually small (a median of
+  0.07 pp, against a median range of 0.7 pp across the three seeds) but reaches
+  2.5 pp on a day with an unstable seed. This is training noise that the
+  day-to-day confidence intervals above do not include.
+

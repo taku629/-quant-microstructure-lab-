@@ -1,0 +1,7 @@
+model,identical,of
+CNN,0,288
+GBM full,288,288
+MLP,288,288
+ridge full,288,288
+ridge window,288,288
+settings,19,72

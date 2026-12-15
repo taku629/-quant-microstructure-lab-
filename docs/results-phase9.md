@@ -250,6 +250,10 @@ Phase 8's CNN conclusions would change on one core. All 72 symbol-days were not
 rerun. The same holds for Phase 9's CNN on a machine whose floating-point order
 differs, such as another CPU type or other library versions.
 
+*Update (Phase 10):* all 72 symbol-days were rerun on one core. Only the CNN
+changed, and one of its verdicts, H36, did not hold (7 → 6 of 9). See
+[results-phase10.md](results-phase10.md), Section F.
+
 ## G. Deviations from the plan
 
 1. **Thread pinning.** The plan says "Every process runs single-threaded, as in

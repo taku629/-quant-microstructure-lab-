@@ -123,5 +123,10 @@ pipeline; it is **not** enough for general conclusions.
   Learning curves: ridge, gradient-boosted trees and the Phase 8 CNN trained on
   1, 2, 4, 8 and 16 days before each test day, on 24 consecutive days of four
   perpetuals, at 100 ms to 5 s.
+* **Phase 10 (done, see [phase10-plan.md](phase10-plan.md), [results-phase10.md](results-phase10.md)).**
+  The age of the training data at a fixed amount: the same models trained on
+  four consecutive days ending 1, 5, 9 or 13 days before the test day, on the
+  Phase 9 panel. And Phase 8 refitted with every process on one core, to test
+  whether its conclusions depend on the thread count.
 * **Later phases (not started; need approval).** Depth beyond L1, other
   venues, larger models. No live trading, ever.

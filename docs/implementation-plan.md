@@ -261,9 +261,43 @@ Open items found during Phase 9
     changes. More seeds, or averaging over the order as well, are untested —
     `models`
 
-Phase 10 (approved, in progress; plan and issue list in
-[phase10-plan.md](phase10-plan.md)): the age of the training data at a fixed
-amount (item 89), and Phase 8 refitted on one core (item 90).
+Phase 10 (implemented; plan and issue list in [phase10-plan.md](phase10-plan.md),
+results in [results-phase10.md](results-phase10.md)): the age of the training
+data at a fixed amount (item 89), and Phase 8 refitted on one core (item 90)
+
+92. `fit_models` takes a validation day separate from the training block,
+    with tests (equivalence when it is the last training day, unused rows,
+    order) — **done** (P10-1).
+93. Part A runner (block ages 4, 8, 12, one core per job) and the code-path
+    check against Phase 9 (18 of 18 identical) — **done** (P10-2).
+94. `run_phase8.py --one-core`: separate cache and report folder, one core
+    per process, core and XLA thread counts recorded — **done** (P10-3).
+95. Paired comparisons, hypothesis checks, figures, refit checks — **done**
+    (P10-4).
+96. Phase 8 one-core comparison (digests, verdicts) and the addendum to
+    results-phase8.md — **done** (P10-5).
+97. Results write-up — **done** (P10-6).
+
+Open items found during Phase 10
+
+89 (updated). **research: age vs amount of training data** — with the amount
+    fixed, older days are worse for the trees and the CNN, not for ridge
+    (Phase 10). Weighting the training days by recency is untested —
+    `research`, `models`
+90 (closed). **infra: thread pinning in Phase 8** — rerun on one core in
+    Phase 10: only the CNN changes, and H36 is fragile (7 → 6 of 9).
+91 (updated). **models: CNN sensitivity to floating-point order** — on all
+    72 Phase 8 symbol-days the CNN's daily R² moved by a median of 0.07 pp and
+    up to 2.5 pp, enough to flip one count-based verdict. More seeds, and
+    verdicts that state how many draws they hold in, are untested — `models`,
+    `eval`
+98. **research: why old data hurt the flexible models** — which part of what
+    the trees and the CNN learn goes stale (the features' distributions, the
+    relationship to the label, or the volatility level) is not measured; the
+    design also mixes age with calendar effects — `research`
+99. **eval: validation on the day before the test day** — for older blocks it
+    chooses iterations and epochs on newer data. A validation slice inside the
+    block would show how much this helps the older blocks — `eval`
 
 Phase 11+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

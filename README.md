@@ -11,11 +11,11 @@ predictability, latency, and transaction costs (simulated, never live).
 * Every published number is produced by the code in this repo; see
   [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md),
   [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md), [phase 5](docs/results-phase5.md),
-  [phase 6](docs/results-phase6.md), [phase 7](docs/results-phase7.md), [phase 8](docs/results-phase8.md)
-  and [phase 9](docs/results-phase9.md),
+  [phase 6](docs/results-phase6.md), [phase 7](docs/results-phase7.md), [phase 8](docs/results-phase8.md),
+  [phase 9](docs/results-phase9.md) and [phase 10](docs/results-phase10.md),
   including the hypotheses that were **not** supported.
 
-**Status: Phase 9 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 10 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -41,6 +41,9 @@ trees on hand-built features, and whether a more accurate forecast changes the
 Phase 7 result.
 Phase 9: learning curves. The same models trained on 1 to 16 days before each
 test day, on 24 consecutive days of four perpetuals.
+Phase 10: the age of the training data, with its amount fixed (four days
+ending 1 to 13 days before the test day), and Phase 8 refitted with every
+process on one core.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -161,11 +164,12 @@ No new downloads; uses the Phase 4 raw files and grid cache. Every process pins
 BLAS, OpenMP and numba to one thread, and `--jobs` runs symbol-days in parallel
 processes. JAX is not pinned: XLA uses one thread per core the process can use,
 so the CNN results are bit-identical only on a machine with the same number of
-cores (4 here). On one of two symbol-days refitted on one core, the CNN's R²
-moved by 1 pp. See the correction in
-[results-phase8.md](docs/results-phase8.md), Section G. Measured in our container (4 cores):
-the fit stage takes ≈ 5.7 min per symbol-day (≈ 2 h with `--jobs 4`, 2–3 GB RAM
-per process); the quoting stage 40–110 s per BTC symbol-day with up to 8.1 GB
+cores (4 here). `--one-core` (Phase 10) pins every process to one core and
+writes to a separate cache and `reports/phase10/phase8_one_core/`. Refitted
+that way, only the CNN changes, and H36 is no longer supported (6 of 9). See
+[results-phase8.md](docs/results-phase8.md), Sections G and I. Measured in
+our container (4 cores): the fit stage takes ≈ 5.7 min per symbol-day (≈ 2 h
+with `--jobs 4`, 2–3 GB RAM per process); the quoting stage 40–110 s per BTC symbol-day with up to 8.1 GB
 RAM (BTCUSDT 2024-03-01: run it alone); the report ≈ 3 min. Caches: ≈ 200 MB in
 `data/processed/phase8/`. Outputs go to `reports/phase8/`; re-running the
 report reproduces the CSV files byte for byte, and the `repro` stage
@@ -198,6 +202,36 @@ Measured in our container (4 cores, 16 GB):
 Each job is cached when it finishes, so an interrupted fit stage resumes where
 it stopped. `phase8-one-core` needs the Phase 4 grids and Phase 8's cached
 results. Outputs go to `reports/phase9/`.
+
+### Phase 10
+
+```bash
+pip install -e ".[deep]"
+python scripts/run_phase9.py --stage data --jobs 2               # Phase 9 panel, if not present
+python scripts/run_phase9.py --stage fit --windows 4 --jobs 4    # g = 0 (Phase 9's n = 4), if not cached
+python scripts/run_phase10.py --stage check                      # new code path = Phase 9 n = 4, bit for bit
+python scripts/run_phase10.py --stage fit --jobs 4               # Part A: 96 jobs, one core each
+python scripts/run_phase8.py --one-core --stage fit --jobs 4     # Part B: Phase 8 on one core
+python scripts/run_phase8.py --one-core --stage econ
+python scripts/run_phase8.py --one-core --stage report
+python scripts/run_phase10.py --stage report                     # tables, hypotheses, figures, Part B comparison
+python scripts/run_phase10.py --stage repro                      # optional: refit two jobs, compare bit for bit
+python scripts/run_phase8.py --one-core --stage repro            # optional: Phase 8's refit check on one core
+```
+
+No new downloads: Part A uses the Phase 9 panel, Part B the Phase 4 files.
+Every fit process is pinned to one CPU core. Measured in our container
+(4 cores, 16 GB):
+
+* Part A takes 9.6 CPU-hours (≈ 2.5 h with `--jobs 4`), at most 2.5 GB per
+  job;
+* Part B's fit stage takes at most 6.6 CPU-hours (≈ 1.7 h with `--jobs 4`),
+  its quoting stage 29 min in one process, and its report 4 min;
+* the Phase 10 report takes a few seconds and reproduces its files byte for
+  byte.
+
+The Phase 10 report compares the one-core run with the published Phase 8 run
+if `reports/phase10/phase8_one_core/` exists. Outputs go to `reports/phase10/`.
 
 ## Layout
 
@@ -236,6 +270,7 @@ scripts/run_phase6.py   Phase 6 pipeline (spot vs perpetual: lead-lag, spot feat
 scripts/run_phase7.py   Phase 7 pipeline (two-sided quoting: PnL decomposition, forecast filter, latency)
 scripts/run_phase8.py   Phase 8 pipeline (neural networks vs ridge and trees, forecast filter by model)
 scripts/run_phase9.py   Phase 9 pipeline (learning curves over 1-16 training days)
+scripts/run_phase10.py  Phase 10 pipeline (age of the training data; Phase 8 on one core)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -387,8 +422,9 @@ saying a linear model gains from seeing the history.
   contracts, by 1.0–2.9 percentage points of out-of-sample R² (1.5–3.0 times
   ridge's R²).
 * A small causal CNN on the last 3.2 s of the book (32 steps of 100 ms,
-  three seeds averaged) beats ridge on 7 of 9 contracts. It beats the trees on
-  none and is significantly worse on 7. An MLP on the same inputs beats ridge on
+  three seeds averaged) beats ridge on 7 of 9 contracts. This is fragile:
+  refitted with XLA on one thread instead of four (Phase 10), it does so on 6.
+  It beats the trees on none and is significantly worse on 7. An MLP on the same inputs beats ridge on
   1 of 9. Ridge on the same 258 history inputs beats ridge on the 8 summary
   features on none, with the pre-registered penalty grid or a wider one.
 * All gains fade with the horizon: at 5 s the trees beat ridge on 1 of 9
@@ -428,6 +464,34 @@ before the test day.
   ([results-phase8.md](docs/results-phase8.md), Section G).
 
 Details: [docs/results-phase9.md](docs/results-phase9.md).
+
+## Phase 10 headline (older training data, and Phase 8 on one core)
+
+Part A: all three pre-registered hypotheses held. Same four contracts and
+8 test days as Phase 9. Each model was trained on four consecutive days,
+ending 1, 5, 9 or 13 days before the test day; validation and test rows were
+the same for every age.
+
+* Older data are worse data for the non-linear models. Trained on days 13–16
+  before the test day instead of days 1–4, the trees lose 0.3–1.2 percentage
+  points of R² on 3 of 4 contracts (8–24% of their R²) and the CNN 1.0–1.4 pp
+  on 4 of 4 (21–48%). Ridge on 8 summary features shows no significant loss
+  on any (0 of 4).
+* The loss grows with age (days 13–16 are worse than days 5–8 on 4 of 4 for
+  both models), and it is not limited to 100 ms.
+* The CNN's edge over the trees at 500 ms and 5 s on fresh data (3 of 4
+  contracts) shrinks to 1 of 4 on old data. Trees fitted on older data stop
+  after far fewer boosting iterations (median 123 → 24.5).
+
+Part B: Phase 8 refitted with every process on one core.
+
+* Ridge, trees and the MLP are bit-identical on all 72 symbol-days. The CNN
+  changes on every one, by a median of 0.07 pp of R² per day.
+* That is enough to flip one verdict. **H36 (the CNN beats ridge on ≥ 7 of 9
+  contracts) drops to 6 of 9 and is now marked fragile.** H37 (the CNN does not
+  beat the trees) and H40 (no forecast rescues the quote filter) are unchanged.
+
+Details: [docs/results-phase10.md](docs/results-phase10.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence
