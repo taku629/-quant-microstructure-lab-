@@ -299,5 +299,8 @@ Open items found during Phase 10
     chooses iterations and epochs on newer data. A validation slice inside the
     block would show how much this helps the older blocks — `eval`
 
-Phase 11+ (do **not** start without approval): multi-level depth (Tardis.dev
+Phase 11 (approved, in progress; plan and issue list in
+[phase11-plan.md](phase11-plan.md)): recency-weighted training days (item 89).
+
+Phase 12+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

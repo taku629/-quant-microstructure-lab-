@@ -204,7 +204,8 @@ def strided(idx: np.ndarray, offset: int, stride: int = TRAIN_STRIDE) -> np.ndar
 
 def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wide: bool = True,
                phase4_refit: bool = True, signal: bool = True, extra: dict | None = None,
-               val_day: pd.DataFrame | None = None) -> tuple[list[dict], dict, pd.DataFrame | None]:
+               val_day: pd.DataFrame | None = None, day_weights: list[float] | None = None,
+               val_scores: bool = False) -> tuple[list[dict], dict, pd.DataFrame | None]:
     """Fit every model on the training days ``train`` (oldest first; each a grid or a function
     returning one, so that a long history is held one day at a time) and evaluate on ``gt``.
 
@@ -216,9 +217,17 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     both days (the Phase 4 check). ``signal``: 100 ms withdrawal flags for the quoter.
     ``val_day``: take the validation slice (and the previous-day predictions) from this day
     instead of the last training day, whose training rows are cut as above; for training
-    blocks that end before the day before the test day (Phase 10)."""
+    blocks that end before the day before the test day (Phase 10).
+    ``day_weights``: one weight per training day, oldest first (Phase 11). Every training row of
+    a day gets its day's weight, rescaled so that the training rows' weights average 1, and
+    every model is fitted with these row weights (ridge: weighted estimator; trees:
+    ``sample_weight``; networks: weighted loss). Validation and test are unweighted, and the
+    input and target scaling of the networks is unchanged. Without it nothing is weighted.
+    ``val_scores``: record each model's validation R² at its chosen setting (``meta["val_r2"]``)."""
     extra = extra or {}
     n = len(train)
+    if day_weights is not None and (len(day_weights) != n or phase4_refit):
+        raise ValueError("day_weights needs one weight per training day and phase4_refit=False")
     get = [(t if isinstance(t, pd.DataFrame) else None, t) for t in train]
     g2 = train[-1] if isinstance(train[-1], pd.DataFrame) else train[-1]()
     t2 = g2["t_us"].to_numpy()
@@ -258,6 +267,12 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
         del g
     if not np.array_equal(i2, np.arange(len(i2))):
         raise RuntimeError("training rows of the last day are not a prefix")
+    w_rows = None  # training row weights, in the order of tr_part, tr_rows and Y_tr
+    if day_weights is not None:
+        w_rows = np.concatenate([np.full(len(sj), float(day_weights[j])) for j, (sj, _) in enumerate(sel)])
+        if np.any(w_rows < 0) or not np.all(np.isfinite(w_rows)) or w_rows.sum() <= 0:
+            raise ValueError("day weights must be finite, non-negative and not all zero")
+        w_rows = w_rows / w_rows.mean()
     n_scal = bounds[-1][0] + len(i2)
     steps = [S_all[a:b] for a, b in bounds]
     ctxs = [C_all[a:b] for a, b in bounds]
@@ -271,6 +286,8 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     yt = {h: gt[f"ret_{h}ms"].to_numpy() for h in HORIZONS}
     rows, meta = [], {"symbol": symbol, "test_date": day.isoformat(), "settings": {}, "thresholds": {},
                       "pred_sha256": {}} | extra
+    if val_scores:
+        meta["val_r2"] = {}
     hashes = meta["pred_sha256"]
     sig100 = {}  # model -> (test-day 100 ms prediction at every grid point, previous-day prediction)
     alphas = WIDE_ALPHAS if wide else ALPHAS
@@ -281,15 +298,18 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
         fc = panel.feature_sets(h)["full"]
         val = gv.iloc[val_pos[h]]
         _, scores = models.select_alpha(tr_part[fc].to_numpy(), tr_part[y].to_numpy(), val[fc].to_numpy(),
-                                        val[y].to_numpy(), alphas, analysis.oos_r2)
+                                        val[y].to_numpy(), alphas, analysis.oos_r2, w_tr=w_rows)
         alpha = best_alpha(scores, ALPHAS)
+        if val_scores:
+            meta["val_r2"][f"ridge full {h}ms"] = float(scores[alpha])
+        wkw = {} if w_rows is None else {"w": w_rows}
         if wide:
             alpha_w = best_alpha(scores, WIDE_ALPHAS)
-            mw = models.fit_ridge(tr_part[fc].to_numpy(), tr_part[y].to_numpy(), alpha_w)
+            mw = models.fit_ridge(tr_part[fc].to_numpy(), tr_part[y].to_numpy(), alpha_w, **wkw)
             rows.append(r2_row(symbol, day, h, "ridge full" + WIDE, yt[h][te_pos[h]],
                                mw.predict(gt[fc].to_numpy())[te_pos[h]], alpha=alpha_w, **extra))
             meta["settings"][f"ridge full{WIDE} alpha {h}ms"] = alpha_w
-        m = models.fit_ridge(tr_part[fc].to_numpy(), tr_part[y].to_numpy(), alpha)
+        m = models.fit_ridge(tr_part[fc].to_numpy(), tr_part[y].to_numpy(), alpha, **wkw)
         p_all = m.predict(gt[fc].to_numpy())
         rows.append(r2_row(symbol, day, h, "ridge full", yt[h][te_pos[h]], p_all[te_pos[h]], alpha=alpha, **extra))
         if phase4_refit:
@@ -310,11 +330,16 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
         fc = panel.feature_sets(h)["full"]
         X, yy = tr_part[fc].to_numpy(), tr_part[y].to_numpy()
         ok = np.isfinite(yy)
-        gbm = HistGradientBoostingRegressor(**GBM_PARAMS).fit(X[ok], yy[ok])
+        if w_rows is None:
+            gbm = HistGradientBoostingRegressor(**GBM_PARAMS).fit(X[ok], yy[ok])
+        else:
+            gbm = HistGradientBoostingRegressor(**GBM_PARAMS).fit(X[ok], yy[ok], sample_weight=w_rows[ok])
         val = gv.iloc[val_pos[h]]
         yv = val[y].to_numpy()
         scores = [analysis.oos_r2(yv, p) for p in gbm.staged_predict(val[fc].to_numpy())]
         n_best = int(np.argmax(np.nan_to_num(scores, nan=-np.inf))) + 1  # first maximum: fewest iterations
+        if val_scores:
+            meta["val_r2"][f"GBM full {h}ms"] = float(scores[n_best - 1])
 
         def at_stage(Xp, n=n_best, model=gbm):
             for i, p in enumerate(model.staged_predict(Xp), start=1):
@@ -350,7 +375,10 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
 
     # ---- ridge on the window: one alpha path, alpha chosen per horizon on validation R²
     ok = np.all(np.isfinite(Y_tr), axis=1)
-    path = deep.ridge_window_path(wd, tr_rows[ok], Y_tr[ok], alphas)
+    if w_rows is None:
+        path = deep.ridge_window_path(wd, tr_rows[ok], Y_tr[ok], alphas)
+    else:
+        path = deep.ridge_window_path(wd, tr_rows[ok], Y_tr[ok], alphas, w=w_rows[ok])
     val_pred = {a: path[a].predict(wd, wd.rows(jv, iv)) for a in alphas}
     pos_in_iv = {h: np.searchsorted(iv, val_pos[h]) for h in HORIZONS}
     chosen, chosen_w = {}, {}
@@ -359,6 +387,8 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
         sc = {a: analysis.oos_r2(yv, val_pred[a][pos_in_iv[h], j]) for a in alphas}
         chosen[h] = best_alpha(sc, ALPHAS)
         meta["settings"][f"ridge window alpha {h}ms"] = chosen[h]
+        if val_scores:
+            meta["val_r2"][f"ridge window {h}ms"] = float(sc[chosen[h]])
         if wide:
             chosen_w[h] = best_alpha(sc, WIDE_ALPHAS)
             meta["settings"][f"ridge window{WIDE} alpha {h}ms"] = chosen_w[h]
@@ -378,11 +408,16 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     va_rows = wd.rows(jv, iv)
     Y_va = gv[Y_COLS].to_numpy()[iv]
     for kind in nets:
-        preds, prevs = [], []
+        preds, prevs, vals = [], [], []
         for seed in SEEDS:
-            fit = deep.fit_net(deep.NetConfig(kind), wd, tr_rows, Y_tr, va_rows, Y_va, seed=seed)
+            if w_rows is None:
+                fit = deep.fit_net(deep.NetConfig(kind), wd, tr_rows, Y_tr, va_rows, Y_va, seed=seed)
+            else:
+                fit = deep.fit_net(deep.NetConfig(kind), wd, tr_rows, Y_tr, va_rows, Y_va, seed=seed, w_tr=w_rows)
             p = deep.predict_net(fit, wd, te_rows)
             preds.append(p)
+            if val_scores:
+                vals.append(deep.predict_net(fit, wd, va_rows))
             if signal:
                 prevs.append(deep.predict_net(fit, wd, prev_rows)[:, 0])
             meta["settings"][f"{MODEL_NAMES[kind]} seed {seed} best epoch"] = fit.best_epoch + 1
@@ -395,6 +430,11 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
         ens = np.mean(preds, axis=0)
         for j, h in enumerate(HORIZONS):
             rows.append(r2_row(symbol, day, h, MODEL_NAMES[kind], yt[h][te_pos[h]], ens[te_pos[h], j], **extra))
+        if val_scores:
+            ev = np.mean(vals, axis=0)
+            for j, h in enumerate(HORIZONS):
+                meta["val_r2"][f"{MODEL_NAMES[kind]} {h}ms"] = float(analysis.oos_r2(
+                    gv[f"ret_{h}ms"].to_numpy()[val_pos[h]], ev[pos_in_iv[h], j]))
         if signal:
             sig100[kind] = (ens[:, 0], np.mean(prevs, axis=0))
         hashes[MODEL_NAMES[kind]] = digest(ens)

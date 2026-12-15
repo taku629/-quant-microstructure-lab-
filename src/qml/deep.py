@@ -113,7 +113,14 @@ class _Moments:
     extra: dict = field(default_factory=dict)
 
 
-def _moments(data: WindowData, rows: np.ndarray, Y: np.ndarray, chunk: int = 50_000) -> _Moments:
+def _moments(data: WindowData, rows: np.ndarray, Y: np.ndarray, chunk: int = 50_000,
+             w: np.ndarray | None = None) -> _Moments:
+    """Sums for the ridge solve. ``w``: row weights; ``n`` is then the sum of the weights and
+    every moment is weighted, so the solve is the weighted estimator (see qml.models)."""
+    if w is not None:
+        w = np.asarray(w, dtype=np.float64)
+        if np.any(w < 0) or not np.all(np.isfinite(w)) or w.sum() <= 0:
+            raise ValueError("weights must be finite, non-negative and not all zero")
     m = _Moments()
     for i in range(0, len(rows), chunk):
         X = flat_inputs(data, rows[i:i + chunk]).astype(np.float64)
@@ -121,11 +128,20 @@ def _moments(data: WindowData, rows: np.ndarray, Y: np.ndarray, chunk: int = 50_
         if m.s1 is None:
             p, h = X.shape[1], y.shape[1]
             m.s1, m.s2, m.sy, m.sxy = np.zeros(p), np.zeros((p, p)), np.zeros(h), np.zeros((p, h))
-        m.n += len(X)
-        m.s1 += X.sum(0)
-        m.s2 += X.T @ X
-        m.sy += y.sum(0)
-        m.sxy += X.T @ y
+        if w is None:
+            m.n += len(X)
+            m.s1 += X.sum(0)
+            m.s2 += X.T @ X
+            m.sy += y.sum(0)
+            m.sxy += X.T @ y
+        else:
+            wc = w[i:i + chunk]
+            Xw = X * wc[:, None]
+            m.n += wc.sum()
+            m.s1 += Xw.sum(0)
+            m.s2 += Xw.T @ X
+            m.sy += wc @ y
+            m.sxy += Xw.T @ y
     return m
 
 
@@ -149,8 +165,8 @@ def fit_ridge_window(data: WindowData, rows: np.ndarray, Y: np.ndarray, alpha: f
 
 
 def ridge_window_path(data: WindowData, rows: np.ndarray, Y: np.ndarray,
-                      alphas: list[float]) -> dict[float, RidgeWindow]:
-    m = _moments(data, rows, Y)
+                      alphas: list[float], w: np.ndarray | None = None) -> dict[float, RidgeWindow]:
+    m = _moments(data, rows, Y) if w is None else _moments(data, rows, Y, w=w)
     return {a: _solve(m, a) for a in alphas}
 
 
@@ -241,14 +257,24 @@ def _gather_jax(step, ctx, rows, w):
 
 
 def fit_net(cfg: NetConfig, data: WindowData, tr_rows: np.ndarray, Y_tr: np.ndarray, va_rows: np.ndarray,
-            Y_va: np.ndarray, seed: int) -> NetFit:
+            Y_va: np.ndarray, seed: int, w_tr: np.ndarray | None = None) -> NetFit:
     """Adam(W) on MSE of standardised targets (mean over horizons). Each epoch is one pass
     over the training rows in a seeded random order; the parameters of the epoch with the
     lowest validation loss are kept (patience ``cfg.patience``). Rows with a non-finite
-    target are dropped."""
+    target are dropped.
+
+    ``w_tr``: training row weights. The training loss of a batch is then the mean of the
+    weighted squared errors, with the weights rescaled to mean 1 over the training rows that
+    are kept. The order of the rows, the target scale and the validation loss are unchanged
+    (unweighted). Without ``w_tr`` the computation is exactly the unweighted one."""
     jax, jnp, optax = _jax()
     ok_tr = np.all(np.isfinite(Y_tr), axis=1)
     ok_va = np.all(np.isfinite(Y_va), axis=1)
+    if w_tr is not None:
+        w_tr = np.asarray(w_tr, dtype=np.float64)[ok_tr]
+        if np.any(w_tr < 0) or not np.all(np.isfinite(w_tr)) or w_tr.sum() <= 0:
+            raise ValueError("weights must be finite, non-negative and not all zero")
+        wtr = jnp.asarray((w_tr / w_tr.mean()).astype(np.float32))
     tr_rows, Y_tr = tr_rows[ok_tr], Y_tr[ok_tr]
     va_rows, Y_va = va_rows[ok_va], Y_va[ok_va]
     y_sd = Y_tr.std(0)
@@ -274,6 +300,16 @@ def fit_net(cfg: NetConfig, data: WindowData, tr_rows: np.ndarray, Y_tr: np.ndar
         upd, s = opt.update(g, s, p)
         return optax.apply_updates(p, upd), s, loss
 
+    def loss_fn_w(p, rows, y, wb):
+        win, c = _gather_jax(step, ctx, rows, data.w)
+        return jnp.mean(wb[:, None] * (apply(cfg.kind, p, win, c) - y) ** 2)
+
+    @jax.jit
+    def train_step_w(p, s, rows, y, wb):
+        loss, g = jax.value_and_grad(loss_fn_w)(p, rows, y, wb)
+        upd, s = opt.update(g, s, p)
+        return optax.apply_updates(p, upd), s, loss
+
     @jax.jit
     def batch_sse(p, rows, y):
         win, c = _gather_jax(step, ctx, rows, data.w)
@@ -294,7 +330,10 @@ def fit_net(cfg: NetConfig, data: WindowData, tr_rows: np.ndarray, Y_tr: np.ndar
         perm = jnp.asarray(rng.permutation(n)[:nb * cfg.batch].reshape(nb, cfg.batch))
         for b in range(nb):
             idx = perm[b]
-            params, state, _ = train_step(params, state, rtr[idx], ytr[idx])
+            if w_tr is None:
+                params, state, _ = train_step(params, state, rtr[idx], ytr[idx])
+            else:
+                params, state, _ = train_step_w(params, state, rtr[idx], ytr[idx], wtr[idx])
         v = val_loss(params)
         hist.append(v)
         if v < best:

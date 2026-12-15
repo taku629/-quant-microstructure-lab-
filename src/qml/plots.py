@@ -607,10 +607,12 @@ def plot_dot_groups(cells: pd.DataFrame, order: list[str], groups: list[tuple[st
 
 def plot_latency_lines(cells: pd.DataFrame, order: list[str], groups: list[tuple[str, str]], path: Path, ylabel: str,
                        note: str, zero_line: bool = True, xlabel: str = "latency L (ms), log",
-                       colors: list[str] | None = None, ncol: int = 3, dodge: float = 0.0):
+                       colors: list[str] | None = None, ncol: int = 3, dodge: float = 0.0,
+                       ticklabels: dict | None = None):
     """One panel per symbol: mean ± 1.96 s.e. vs latency (log), one line per group.
     ``cells``: symbol, group, latency_ms, mean, se. ``colors``: one per group (default: series order).
-    ``dodge``: horizontal offset between groups, in log10 units, so that intervals do not overlap."""
+    ``dodge``: horizontal offset between groups, in log10 units, so that intervals do not overlap.
+    ``ticklabels``: x value -> tick label, for ticks that are not shown as their value."""
     colors = colors or SERIES
     fig, axes = _grid3(len(order), ncol=ncol)
     lats = sorted(cells["latency_ms"].unique())
@@ -623,7 +625,7 @@ def plot_latency_lines(cells: pd.DataFrame, order: list[str], groups: list[tuple
         if zero_line:
             ax.axhline(0, color=TEXT2, lw=0.8)
         ax.set_xscale("log")
-        ax.set_xticks(lats, [str(int(v)) for v in lats])
+        ax.set_xticks(lats, [(ticklabels or {}).get(v, str(int(v))) for v in lats])
         ax.minorticks_off()
         ax.set_title(_short(sym), fontsize=9.5)
     for ax in axes.ravel()[len(order):]:
