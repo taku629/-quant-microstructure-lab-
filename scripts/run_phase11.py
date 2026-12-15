@@ -297,7 +297,9 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
                               "half_life_days": m["half_life_days"], "fit_seconds": m["fit_seconds"],
                               "max_rss_gb": m["max_rss_gb"], "cpu_cores": m["cpu_cores"],
                               "xla_threads": m["xla_threads"]} | m["settings"] for m in metas])
-    if not ((settings.cpu_cores == 1) & (settings.xla_threads == 1)).all():
+    # equal-weight jobs fit no network, so XLA starts no thread there (0)
+    xla_ok = np.where(settings.half_life_days == EQUAL, settings.xla_threads.isin([0, 1]), settings.xla_threads == 1)
+    if not ((settings.cpu_cores == 1) & xla_ok).all():
         raise RuntimeError("a fit job ran on more than one core or XLA thread")
     settings.to_csv(out / "chosen_settings.csv", index=False, float_format="%.6g")
     cnt = vr.groupby(["symbol", "test_date", "model", "horizon_ms"], sort=False).head(1)
