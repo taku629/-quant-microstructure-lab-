@@ -225,9 +225,17 @@ Secondary:
   * Their predictions are bit-identical on reruns on this 4-core machine (the
     refit check below).
   * A synthetic CNN fit gave three different outputs with 1, 2 and 4 visible
-    cores. On a machine with another core count, the MLP and CNN results will
-    therefore not be bit-identical. The size of the difference on the Phase 8
-    data was not measured.
+    cores. On a machine with another core count, the CNN results will
+    therefore not be bit-identical.
+  * Measured afterwards (Phase 9, exploratory), on the two symbol-days of the
+    refit check below, refitted on one core:
+    * The MLP's predictions were bit-identical, as were all chosen settings.
+    * The CNN's predictions differed for every seed. On DOGEUSDT 2024-03-01
+      its R² moved by at most 0.06 pp. On BTCUSDT 2023-08-01, where one seed
+      was already unstable, it moved by −1.0 pp at 100 ms and +1.0 pp at 5 s.
+    * Whether the CNN conclusions (H36, H37, H39) hold on one core was not
+      checked: that would need all 72 symbol-days to be rerun. See
+      [results-phase9.md](results-phase9.md), Section F.
   * Ridge and trees are not affected.
   * From Phase 9 on, every fit process is pinned to one core.
 * **Refit check (passed).** BTCUSDT 2023-08-01 and DOGEUSDT 2024-03-01 were

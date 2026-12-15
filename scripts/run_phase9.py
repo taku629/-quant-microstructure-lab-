@@ -26,6 +26,8 @@ Usage:
     python scripts/run_phase9.py --stage data --jobs 2
     python scripts/run_phase9.py --stage fit --jobs 4 --mem-gb 13.5
     python scripts/run_phase9.py --stage report
+    python scripts/run_phase9.py --stage repro
+    python scripts/run_phase9.py --stage phase8-one-core
 """
 
 from __future__ import annotations
@@ -309,6 +311,8 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
     pr += [paired(r2, ("GBM full", n), ("ridge full", n), f"GBM full - ridge full, n={n}") for n in WINDOWS]
     pr += [paired(r2, ("CNN", n), ("ridge full", n), f"CNN - ridge full, n={n}") for n in WINDOWS]
     pr += [gap_change(r2, n, 2) for n in WINDOWS if n != 2]
+    # exploratory (not in the plan): does history beyond 8 days help?
+    pr += [paired(r2, (m, 16), (m, 8), f"{m} n=16 - n=8 (exploratory)") for m in MODELS]
     pr = pd.concat(pr, ignore_index=True)
     pr.to_csv(out / "paired.csv", index=False, float_format="%.6g")
 

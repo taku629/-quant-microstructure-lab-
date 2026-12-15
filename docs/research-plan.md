@@ -119,5 +119,9 @@ pipeline; it is **not** enough for general conclusions.
   CNN, JAX on CPU) against ridge regression and gradient-boosted trees on
   hand-built features, at 100 ms to 5 s, and the Phase 7 quote filter driven by
   each model's forecast.
+* **Phase 9 (done, see [phase9-plan.md](phase9-plan.md), [results-phase9.md](results-phase9.md)).**
+  Learning curves: ridge, gradient-boosted trees and the Phase 8 CNN trained on
+  1, 2, 4, 8 and 16 days before each test day, on 24 consecutive days of four
+  perpetuals, at 100 ms to 5 s.
 * **Later phases (not started; need approval).** Depth beyond L1, other
   venues, larger models. No live trading, ever.

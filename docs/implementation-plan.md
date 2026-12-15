@@ -223,5 +223,43 @@ Open items found during Phase 8
     of a forecast matters for the filter (calibration in the tails, timing,
     side) is not measured — `research`, `sim`
 
-Phase 9+ (do **not** start without approval): multi-level depth (Tardis.dev
+Phase 9 (implemented; plan and issue list in [phase9-plan.md](phase9-plan.md),
+results in [results-phase9.md](results-phase9.md))
+
+82. Data: 4 symbols × 24 consecutive days from data.binance.vision, grid per
+    symbol-day with input digests — **done** (P9-1).
+83. `run_phase8.fit_models` takes n training days, loaded one at a time;
+    Phase 8's reproducibility check re-run (46 of 46 identical) — **done**
+    (P9-2).
+84. Learning-curve runner with a memory-budgeted scheduler, one core per job,
+    cached per job — **done** (P9-3).
+85. Paired comparisons, hypothesis checks, figures, reproducibility check on
+    two jobs — **done** (P9-4).
+86. Results write-up — **done** (P9-5).
+
+Open items found during Phase 9
+
+78 (updated). **research: why the CNN loses to trees** — with 8–16 training days
+    it no longer does at 100 ms (Phase 9). Trees on the window and the CNN with
+    the summary features as extra inputs are still untested — `research`,
+    `models`
+87. **models: seed failures** — one CNN seed gave a near-zero forecast on 4 of 8
+    SOL test days at n = 16. Choosing or dropping seeds on validation loss, or
+    restarting a collapsed seed, is untested — `models`
+88. **models: settings per training length** — the boosting cap (300) was
+    reached on 6 of 128 job-horizons at n = 16, and the ridge grid's largest α
+    was chosen more often with more data. Tuning per n is untested — `models`
+89. **research: age vs amount of training data** — 16 days were no better than 8
+    and sometimes worse. Weighting recent days more, or a fixed amount of data at
+    different ages, would separate the two — `research`
+90. **infra: thread pinning in Phase 8** — Phase 8's CNN ran with 4 XLA
+    threads. On one of two symbol-days refitted on one core, its R² moved by
+    1 pp. A one-core rerun of all 72 Phase 8 symbol-days would show whether
+    H36, H37 and H39 hold — `infra`, `eval`
+91. **models: CNN sensitivity to floating-point order** — the CNN's result on
+    a day can change by as much as the seed spread when only the summation order
+    changes. More seeds, or averaging over the order as well, are untested —
+    `models`
+
+Phase 10+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

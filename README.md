@@ -11,10 +11,11 @@ predictability, latency, and transaction costs (simulated, never live).
 * Every published number is produced by the code in this repo; see
   [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md),
   [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md), [phase 5](docs/results-phase5.md),
-  [phase 6](docs/results-phase6.md), [phase 7](docs/results-phase7.md) and [phase 8](docs/results-phase8.md),
+  [phase 6](docs/results-phase6.md), [phase 7](docs/results-phase7.md), [phase 8](docs/results-phase8.md)
+  and [phase 9](docs/results-phase9.md),
   including the hypotheses that were **not** supported.
 
-**Status: Phase 8 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 9 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -38,6 +39,8 @@ Phase 8: neural networks on the recent history of the book (an MLP and a causal
 temporal CNN, in JAX on CPU) against ridge regression and gradient-boosted
 trees on hand-built features, and whether a more accurate forecast changes the
 Phase 7 result.
+Phase 9: learning curves. The same models trained on 1 to 16 days before each
+test day, on 24 consecutive days of four perpetuals.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -157,15 +160,44 @@ python scripts/run_phase8.py --stage repro             # optional: refit two sym
 No new downloads; uses the Phase 4 raw files and grid cache. Every process pins
 BLAS, OpenMP and numba to one thread, and `--jobs` runs symbol-days in parallel
 processes. JAX is not pinned: XLA uses one thread per core the process can use,
-so the MLP and CNN results are bit-identical only on a machine with the same
-number of cores (4 here; see the correction in
-[results-phase8.md](docs/results-phase8.md), Section G). Measured in our container (4 cores):
+so the CNN results are bit-identical only on a machine with the same number of
+cores (4 here). On one of two symbol-days refitted on one core, the CNN's R²
+moved by 1 pp. See the correction in
+[results-phase8.md](docs/results-phase8.md), Section G. Measured in our container (4 cores):
 the fit stage takes ≈ 5.7 min per symbol-day (≈ 2 h with `--jobs 4`, 2–3 GB RAM
 per process); the quoting stage 40–110 s per BTC symbol-day with up to 8.1 GB
 RAM (BTCUSDT 2024-03-01: run it alone); the report ≈ 3 min. Caches: ≈ 200 MB in
 `data/processed/phase8/`. Outputs go to `reports/phase8/`; re-running the
 report reproduces the CSV files byte for byte, and the `repro` stage
 reproduces the cached predictions bit for bit.
+
+### Phase 9
+
+```bash
+pip install -e ".[deep]"
+python scripts/run_phase9.py --stage data --jobs 2               # 4 symbols x 24 days, download + grid
+python scripts/run_phase9.py --stage fit --jobs 4 --mem-gb 13.5  # 160 jobs, one core each
+python scripts/run_phase9.py --stage report                      # learning curves, hypotheses, figures
+python scripts/run_phase9.py --stage repro                       # optional: refit two jobs, compare bit for bit
+python scripts/run_phase9.py --stage phase8-one-core             # optional, exploratory: Phase 8 on one core
+```
+
+Downloads 192 files (8.3 GB) from data.binance.vision (no API key, checksums
+verified) into the git-ignored `data/`. The grid cache takes another 4.6 GB in
+`data/processed/phase9/`. Every fit process is pinned to one CPU core before JAX
+loads, so XLA runs one thread. The results therefore do not depend on the
+machine's core count, given the same library versions and CPU type. `--jobs`
+runs jobs in parallel, one per core, within the memory budget `--mem-gb`.
+Measured in our container (4 cores, 16 GB):
+
+* the fit stage takes 25 CPU-hours (≈ 6.5 h with `--jobs 4`);
+* a job takes a median of 3 min (1 training day) to 21 min (16 days), with
+  at most 3.9 GB RAM;
+* the report takes 15 s.
+
+Each job is cached when it finishes, so an interrupted fit stage resumes where
+it stopped. `phase8-one-core` needs the Phase 4 grids and Phase 8's cached
+results. Outputs go to `reports/phase9/`.
 
 ## Layout
 
@@ -203,6 +235,7 @@ scripts/run_phase5.py   Phase 5 pipeline (new / revealed levels vs random orders
 scripts/run_phase6.py   Phase 6 pipeline (spot vs perpetual: lead-lag, spot features, maker filter)
 scripts/run_phase7.py   Phase 7 pipeline (two-sided quoting: PnL decomposition, forecast filter, latency)
 scripts/run_phase8.py   Phase 8 pipeline (neural networks vs ridge and trees, forecast filter by model)
+scripts/run_phase9.py   Phase 9 pipeline (learning curves over 1-16 training days)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -368,6 +401,33 @@ saying a linear model gains from seeing the history.
   82–99% of them.
 
 Details: [docs/results-phase8.md](docs/results-phase8.md).
+
+## Phase 9 headline (how much history the forecasters need, 100 ms)
+
+All five pre-registered hypotheses held. Four contracts, 8 test days each
+(2023-11-23 … 2023-11-30), each model trained on the n = 1, 2, 4, 8 or 16 days
+before the test day.
+
+* Going from 2 to 16 training days helps the trees on 4 of 4 contracts
+  (+0.2 to +1.5 percentage points of R²). It helps the CNN on 3 of 4
+  (+0.8 to +2.4 pp). It helps ridge on 1 of 4.
+* The CNN gains 1.6–2.2 times as much as the trees. With 2 days it is
+  significantly worse than the trees on all four contracts. With 16 days the
+  two are indistinguishable everywhere (−0.3 to +0.15 pp). It does not overtake
+  them.
+* Most of the gain comes by 8 days. From 8 to 16 days nothing improves at
+  100 ms except the trees on BTC. At 500 ms to 1 s, 16 days are worse than 8 on
+  several contracts. One day of history is worse than two for both non-linear
+  models.
+* History matters mainly at 100 ms. At 500 ms to 5 s the learning curves are
+  flat.
+* Found on the way: Phase 8's networks had run with 4 XLA threads, not 1.
+  Refitted on one core, Phase 8's MLP is bit-identical. Its CNN is not: on one
+  of two symbol-days its R² moved by 1 pp. Phase 9 pins every fit to one core,
+  and Phase 8's documentation is corrected
+  ([results-phase8.md](docs/results-phase8.md), Section G).
+
+Details: [docs/results-phase9.md](docs/results-phase9.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence
