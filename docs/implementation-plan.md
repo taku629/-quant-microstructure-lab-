@@ -299,8 +299,46 @@ Open items found during Phase 10
     chooses iterations and epochs on newer data. A validation slice inside the
     block would show how much this helps the older blocks — `eval`
 
-Phase 11 (approved, in progress; plan and issue list in
-[phase11-plan.md](phase11-plan.md)): recency-weighted training days (item 89).
+Phase 11 (implemented; plan and issue list in [phase11-plan.md](phase11-plan.md),
+results in [results-phase11.md](results-phase11.md)): recency-weighted training
+days (item 89)
+
+100. Row weights in ridge, window ridge and the networks' loss;
+     `sample_weight` for the trees; day weights and validation R² in
+     `fit_models`; tests (duplicated rows, equal weights, zero weight, unit
+     weights in the networks) — **done** (P11-1).
+101. Runner (half-lives 2, 4, 8 and equal-weight baseline jobs, one core per
+     job), equal-weight code-path check, unchanged-path checks — **done**
+     (P11-2).
+102. Paired comparisons, hypothesis checks, figures, validation choice
+     (exploratory), leave-one-day-out and single-seed counts (exploratory),
+     refit check — **done** (P11-3).
+103. Results write-up — **done** (P11-4).
+
+Open items found during Phase 11
+
+89 (closed). **research: age vs amount of training data** — recency weights
+    with a half-life of 4 days beat equal weights for the trees (3 of 4,
+    robust) and the CNN (3 of 4, fragile), and beat the most recent days
+    alone (Phase 11).
+104. **models: tune for the weights** — the trees run more boosting
+    iterations under recency weights, and no setting was re-tuned. Tuning the
+    half-life jointly with the iteration cap and the learning rate, on a
+    validation slice that is not the most heavily weighted day, is untested
+    — `models`, `eval`
+105. **research: what goes stale** — ridge on the raw 32-step window gains
+    from recency weights and ridge on 8 summary features does not. Which
+    window features' relationship to the label drifts is not measured (see
+    also item 98) — `research`
+106. **eval: robustness of count-based verdicts** — H36 (Phase 10) and H51
+    (Phase 11) pass the pre-registered count but fail when single days or
+    seeds are left out. A pre-registered robustness rule (for example, the
+    count must hold with any one day left out) would make such verdicts
+    comparable — `eval`
+107. **models: ridge full on outlier days** — with weight on the recent days,
+    ridge full loses up to 10 pp of R² on one test day (BTC 2023-11-25, 1 s),
+    as do the most recent days alone. A robust loss or clipped features are
+    untested — `models`
 
 Phase 12+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

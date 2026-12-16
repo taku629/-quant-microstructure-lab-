@@ -12,10 +12,11 @@ predictability, latency, and transaction costs (simulated, never live).
   [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md),
   [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md), [phase 5](docs/results-phase5.md),
   [phase 6](docs/results-phase6.md), [phase 7](docs/results-phase7.md), [phase 8](docs/results-phase8.md),
-  [phase 9](docs/results-phase9.md) and [phase 10](docs/results-phase10.md),
-  including the hypotheses that were **not** supported.
+  [phase 9](docs/results-phase9.md), [phase 10](docs/results-phase10.md) and
+  [phase 11](docs/results-phase11.md), including the hypotheses that were
+  **not** supported.
 
-**Status: Phase 10 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 11 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -44,6 +45,9 @@ test day, on 24 consecutive days of four perpetuals.
 Phase 10: the age of the training data, with its amount fixed (four days
 ending 1 to 13 days before the test day), and Phase 8 refitted with every
 process on one core.
+Phase 11: the same 16 training days with each day weighted by recency
+(half-lives of 2, 4 and 8 days), against equal weights and against the most
+recent days alone.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -233,6 +237,30 @@ Every fit process is pinned to one CPU core. Measured in our container
 The Phase 10 report compares the one-core run with the published Phase 8 run
 if `reports/phase10/phase8_one_core/` exists. Outputs go to `reports/phase10/`.
 
+### Phase 11
+
+```bash
+pip install -e ".[deep]"
+python scripts/run_phase9.py --stage data --jobs 2                        # Phase 9 panel, if not present
+python scripts/run_phase9.py --stage fit --windows 4 8 16 --jobs 3        # n = 4, 8, 16, if not cached
+python scripts/run_phase11.py --stage check                               # equal weights through the weighted path
+python scripts/run_phase11.py --stage fit --jobs 4 --mem-gb 13.5          # 128 jobs, one core each
+python scripts/run_phase11.py --stage report                              # tables, hypotheses, figures
+python scripts/run_phase11.py --stage repro                               # optional: refit two jobs, compare bit for bit
+```
+
+No new downloads: it uses the Phase 9 panel and Phase 9's cached n = 4, 8 and
+16 jobs. Every fit process is pinned to one CPU core. Measured in our
+container (4 cores, 16 GB):
+
+* the fit stage takes 39.6 CPU-hours (≈ 13.7 h with three jobs at a time,
+  which is what `--mem-gb 13.5` allows): 32 equal-weight jobs without the CNN
+  (a median of 4 min each) and 96 weighted jobs (a median of 22 min each), at
+  most 3.9 GB per job;
+* the report takes 5 s and reproduces its files byte for byte.
+
+Outputs go to `reports/phase11/`.
+
 ## Layout
 
 ```
@@ -271,6 +299,7 @@ scripts/run_phase7.py   Phase 7 pipeline (two-sided quoting: PnL decomposition, 
 scripts/run_phase8.py   Phase 8 pipeline (neural networks vs ridge and trees, forecast filter by model)
 scripts/run_phase9.py   Phase 9 pipeline (learning curves over 1-16 training days)
 scripts/run_phase10.py  Phase 10 pipeline (age of the training data; Phase 8 on one core)
+scripts/run_phase11.py  Phase 11 pipeline (recency-weighted training days)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -492,6 +521,26 @@ Part B: Phase 8 refitted with every process on one core.
   beat the trees) and H40 (no forecast rescues the quote filter) are unchanged.
 
 Details: [docs/results-phase10.md](docs/results-phase10.md).
+
+## Phase 11 headline (recency-weighted training days, 100 ms)
+
+All three pre-registered hypotheses held; one of them is fragile. Same four
+contracts, 8 test days and 16 training days as Phase 9, with each training day
+weighted 2^(−age/H) and compared with equal weights through the same code path.
+
+* With a half-life of 4 days, the trees gain 0.19–0.42 percentage points of
+  R² on 3 of 4 contracts (5–7% of their R²), whichever test day is left out.
+* The CNN gains 0.28–0.52 pp on 3 of 4 (5–15%). Its point estimate is
+  positive on all 4 contracts at all four horizons, but the count of 3 of 4
+  drops to 1–2 when any test day but the first is left out, so it is marked
+  fragile.
+* Ridge on 8 summary features gains on none (0 of 4). Ridge on the raw
+  32-step window gains a little on 1–3 of 4 at every horizon.
+* Keeping the old days at a low weight also beats dropping them: at 100 ms,
+  H = 4 beats the 8 most recent days alone on 4 of 4 contracts for the trees
+  and 3 of 4 for the CNN. The CNN's gap to the trees is unchanged.
+
+Details: [docs/results-phase11.md](docs/results-phase11.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence

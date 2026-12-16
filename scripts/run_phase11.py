@@ -336,6 +336,22 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
     hyp.to_csv(out / "hypotheses.csv", index=False)
     print(hyp.to_string(), flush=True)
 
+    # ---- exploratory (not pre-registered): the hypotheses' counts with one test day left out, and for
+    # each CNN seed on its own (100 ms, H = 4 against equal weights)
+    rob = []
+    for m in ("GBM full", "CNN", "ridge full"):
+        for day in sorted(r2.test_date.unique()):
+            d = paired(r2[r2.test_date != day], (m, p), (m, eq), "")
+            d = d[d.horizon_ms == 100]
+            rob.append({"check": "drop one test day", "model": m, "left_out": day,
+                        "ci_above_0": int((d.lo > 0).sum()), "ci_below_0": int((d.hi < 0).sum()), "of": len(d)})
+    for m in sorted(r2.model[r2.model.str.startswith("CNN seed ")].unique()):
+        d = paired(r2, (m, p), (m, eq), "")
+        d = d[d.horizon_ms == 100]
+        rob.append({"check": "single seed", "model": m, "left_out": "",
+                    "ci_above_0": int((d.lo > 0).sum()), "ci_below_0": int((d.hi < 0).sum()), "of": len(d)})
+    pd.DataFrame(rob).to_csv(out / "robustness_exploratory.csv", index=False)
+
     # ---- figures: R² by half-life; equal weights drawn at 32 and labelled "none"
     col = {"GBM full": plots.SERIES[1], "CNN": plots.SERIES[3], "ridge full": plots.SERIES[5]}
     order = [s for s in SYMBOLS if s in symbols]

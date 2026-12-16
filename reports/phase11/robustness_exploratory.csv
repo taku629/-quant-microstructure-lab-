@@ -1,0 +1,28 @@
+check,model,left_out,ci_above_0,ci_below_0,of
+drop one test day,GBM full,2023-11-23,3,0,4
+drop one test day,GBM full,2023-11-24,3,0,4
+drop one test day,GBM full,2023-11-25,3,0,4
+drop one test day,GBM full,2023-11-26,3,0,4
+drop one test day,GBM full,2023-11-27,3,0,4
+drop one test day,GBM full,2023-11-28,3,0,4
+drop one test day,GBM full,2023-11-29,3,0,4
+drop one test day,GBM full,2023-11-30,3,0,4
+drop one test day,CNN,2023-11-23,3,0,4
+drop one test day,CNN,2023-11-24,2,0,4
+drop one test day,CNN,2023-11-25,1,0,4
+drop one test day,CNN,2023-11-26,2,0,4
+drop one test day,CNN,2023-11-27,1,0,4
+drop one test day,CNN,2023-11-28,1,0,4
+drop one test day,CNN,2023-11-29,2,0,4
+drop one test day,CNN,2023-11-30,2,0,4
+drop one test day,ridge full,2023-11-23,0,0,4
+drop one test day,ridge full,2023-11-24,0,0,4
+drop one test day,ridge full,2023-11-25,0,0,4
+drop one test day,ridge full,2023-11-26,0,0,4
+drop one test day,ridge full,2023-11-27,1,0,4
+drop one test day,ridge full,2023-11-28,0,0,4
+drop one test day,ridge full,2023-11-29,0,0,4
+drop one test day,ridge full,2023-11-30,0,0,4
+single seed,CNN seed 0,,3,0,4
+single seed,CNN seed 1,,2,0,4
+single seed,CNN seed 2,,1,0,4

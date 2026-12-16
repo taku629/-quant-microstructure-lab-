@@ -128,5 +128,10 @@ pipeline; it is **not** enough for general conclusions.
   four consecutive days ending 1, 5, 9 or 13 days before the test day, on the
   Phase 9 panel. And Phase 8 refitted with every process on one core, to test
   whether its conclusions depend on the thread count.
+* **Phase 11 (done, see [phase11-plan.md](phase11-plan.md), [results-phase11.md](results-phase11.md)).**
+  Recency-weighted training days: the Phase 9 models trained on the 16 days
+  before each test day, with each day weighted 2^(−age/H) for half-lives of
+  2, 4 and 8 days, against equal weights through the same code path and
+  against the most recent 4 and 8 days alone.
 * **Later phases (not started; need approval).** Depth beyond L1, other
   venues, larger models. No live trading, ever.

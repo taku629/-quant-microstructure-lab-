@@ -294,6 +294,10 @@ changed, and one of its verdicts, H36, did not hold (7 → 6 of 9). See
 * **Beyond 8 days, little or nothing.** Whether extra data stops helping, or
   older days start to hurt, cannot be separated here. Both the amount and the
   age of the data change with n.
+  *Follow-up:* Phase 10 found that older days are worth less per day, and
+  Phase 11 that weighting the 16 days by recency (half-life 4 days) beats both
+  16 equal days and the 8 most recent days for the trees, and less robustly
+  for the CNN ([results-phase11.md](results-phase11.md)).
 * **One month, four contracts.** All test days are in late November 2023.
   Consecutive test days are serially correlated, so the ±1.96 s.e. intervals
   may be too narrow. "≥ 3 of 4" is a weak cross-sectional test. Five

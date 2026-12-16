@@ -298,6 +298,11 @@ high; this changes nothing in the analysis.
   less, per day, than the newest. More data helps despite their age, not
   because old data are as good as new. Weighting the training days by recency
   was not tried.
+
+  *Follow-up (Phase 11):* with each of the 16 days weighted by a half-life of
+  4 days, the trees beat equal weights on 3 of 4 contracts at 100 ms and the
+  CNN on 3 of 4 (fragile); both also beat the 8 most recent days alone. See
+  [results-phase11.md](results-phase11.md).
 * **The CNN's advantage is the most perishable.** On fresh data it beats the
   trees at 500 ms and at 5 s on 3 of 4 contracts. On data 13–16 days old it does
   so on 1. Its single seeds also fail more often on old data.

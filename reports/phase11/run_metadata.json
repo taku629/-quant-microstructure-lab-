@@ -1,0 +1,68 @@
+{
+ "version": "0.1.0",
+ "thread_env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMBA_NUM_THREADS": "1",
+  "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
+ },
+ "fit_jobs_pinned_to_one_core": true,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "scikit-learn": "1.10.0",
+ "jax": "0.12.1",
+ "jaxlib": "0.12.1",
+ "optax": "0.2.9",
+ "symbols": [
+  "BTCUSDT",
+  "SOLUSDT",
+  "LTCUSDT",
+  "ADAUSDT"
+ ],
+ "block": [
+  "2023-11-07",
+  "2023-11-08",
+  "2023-11-09",
+  "2023-11-10",
+  "2023-11-11",
+  "2023-11-12",
+  "2023-11-13",
+  "2023-11-14",
+  "2023-11-15",
+  "2023-11-16",
+  "2023-11-17",
+  "2023-11-18",
+  "2023-11-19",
+  "2023-11-20",
+  "2023-11-21",
+  "2023-11-22",
+  "2023-11-23",
+  "2023-11-24",
+  "2023-11-25",
+  "2023-11-26",
+  "2023-11-27",
+  "2023-11-28",
+  "2023-11-29",
+  "2023-11-30"
+ ],
+ "test_days": [
+  "2023-11-23",
+  "2023-11-24",
+  "2023-11-25",
+  "2023-11-26",
+  "2023-11-27",
+  "2023-11-28",
+  "2023-11-29",
+  "2023-11-30"
+ ],
+ "train_days": 16,
+ "half_lives_days": [
+  2,
+  4,
+  8
+ ],
+ "primary_half_life_days": 4,
+ "models": "as Phase 9 (run_phase9.MODELS, run_phase8 settings), fitted with day weights"
+}
