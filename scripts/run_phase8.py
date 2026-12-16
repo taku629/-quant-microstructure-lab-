@@ -205,7 +205,8 @@ def strided(idx: np.ndarray, offset: int, stride: int = TRAIN_STRIDE) -> np.ndar
 def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wide: bool = True,
                phase4_refit: bool = True, signal: bool = True, extra: dict | None = None,
                val_day: pd.DataFrame | None = None, day_weights: list[float] | None = None,
-               val_scores: bool = False) -> tuple[list[dict], dict, pd.DataFrame | None]:
+               val_scores: bool = False, seeds: tuple = SEEDS, nets_only: bool = False,
+               keep_preds: dict | None = None) -> tuple[list[dict], dict, pd.DataFrame | None]:
     """Fit every model on the training days ``train`` (oldest first; each a grid or a function
     returning one, so that a long history is held one day at a time) and evaluate on ``gt``.
 
@@ -223,8 +224,16 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     every model is fitted with these row weights (ridge: weighted estimator; trees:
     ``sample_weight``; networks: weighted loss). Validation and test are unweighted, and the
     input and target scaling of the networks is unchanged. Without it nothing is weighted.
-    ``val_scores``: record each model's validation R² at its chosen setting (``meta["val_r2"]``)."""
+    ``val_scores``: record each model's validation R² at its chosen setting (``meta["val_r2"]``).
+    ``seeds``: the networks' seeds; the ensemble is their mean (Phase 12). ``nets_only``: fit
+    only the networks, not ridge, window ridge or the trees (needs ``signal`` and
+    ``phase4_refit`` off). ``keep_preds``: a dict that receives the test labels and every
+    network seed's test predictions on the non-overlapping test samples of each horizon
+    (keys ``y {h}ms`` and ``{net} seed {s} {h}ms``). The defaults compute exactly what they
+    did before."""
     extra = extra or {}
+    if nets_only and (signal or phase4_refit):
+        raise ValueError("nets_only needs signal=False and phase4_refit=False")
     n = len(train)
     if day_weights is not None and (len(day_weights) != n or phase4_refit):
         raise ValueError("day_weights needs one weight per training day and phase4_refit=False")
@@ -293,7 +302,7 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     alphas = WIDE_ALPHAS if wide else ALPHAS
 
     # ---- ridge full (no refit) and the Phase 4 refit check
-    for h in HORIZONS:
+    for h in (() if nets_only else HORIZONS):
         y = f"ret_{h}ms"
         fc = panel.feature_sets(h)["full"]
         val = gv.iloc[val_pos[h]]
@@ -325,7 +334,7 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     # ---- GBM full: iterations chosen on validation R² (staged predictions, no refit)
     from sklearn.ensemble import HistGradientBoostingRegressor
 
-    for h in HORIZONS:
+    for h in (() if nets_only else HORIZONS):
         y = f"ret_{h}ms"
         fc = panel.feature_sets(h)["full"]
         X, yy = tr_part[fc].to_numpy(), tr_part[y].to_numpy()
@@ -374,42 +383,43 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
     prev_rows = wd.rows(jv, np.arange(len(gv)))
 
     # ---- ridge on the window: one alpha path, alpha chosen per horizon on validation R²
-    ok = np.all(np.isfinite(Y_tr), axis=1)
-    if w_rows is None:
-        path = deep.ridge_window_path(wd, tr_rows[ok], Y_tr[ok], alphas)
-    else:
-        path = deep.ridge_window_path(wd, tr_rows[ok], Y_tr[ok], alphas, w=w_rows[ok])
-    val_pred = {a: path[a].predict(wd, wd.rows(jv, iv)) for a in alphas}
     pos_in_iv = {h: np.searchsorted(iv, val_pos[h]) for h in HORIZONS}
-    chosen, chosen_w = {}, {}
-    for j, h in enumerate(HORIZONS):
-        yv = gv[f"ret_{h}ms"].to_numpy()[val_pos[h]]
-        sc = {a: analysis.oos_r2(yv, val_pred[a][pos_in_iv[h], j]) for a in alphas}
-        chosen[h] = best_alpha(sc, ALPHAS)
-        meta["settings"][f"ridge window alpha {h}ms"] = chosen[h]
-        if val_scores:
-            meta["val_r2"][f"ridge window {h}ms"] = float(sc[chosen[h]])
-        if wide:
-            chosen_w[h] = best_alpha(sc, WIDE_ALPHAS)
-            meta["settings"][f"ridge window{WIDE} alpha {h}ms"] = chosen_w[h]
-    test_pred = {a: path[a].predict(wd, te_rows) for a in sorted(set(chosen.values()) | set(chosen_w.values()))}
-    for j, h in enumerate(HORIZONS):
-        p_all = test_pred[chosen[h]][:, j]
-        rows.append(r2_row(symbol, day, h, "ridge window", yt[h][te_pos[h]], p_all[te_pos[h]], alpha=chosen[h],
-                           **extra))
-        hashes[f"ridge window {h}ms"] = digest(p_all)
-        if wide:
-            rows.append(r2_row(symbol, day, h, "ridge window" + WIDE, yt[h][te_pos[h]],
-                               test_pred[chosen_w[h]][te_pos[h], j], alpha=chosen_w[h], **extra))
-    del path, val_pred, test_pred
-    gc.collect()
+    if not nets_only:
+        ok = np.all(np.isfinite(Y_tr), axis=1)
+        if w_rows is None:
+            path = deep.ridge_window_path(wd, tr_rows[ok], Y_tr[ok], alphas)
+        else:
+            path = deep.ridge_window_path(wd, tr_rows[ok], Y_tr[ok], alphas, w=w_rows[ok])
+        val_pred = {a: path[a].predict(wd, wd.rows(jv, iv)) for a in alphas}
+        chosen, chosen_w = {}, {}
+        for j, h in enumerate(HORIZONS):
+            yv = gv[f"ret_{h}ms"].to_numpy()[val_pos[h]]
+            sc = {a: analysis.oos_r2(yv, val_pred[a][pos_in_iv[h], j]) for a in alphas}
+            chosen[h] = best_alpha(sc, ALPHAS)
+            meta["settings"][f"ridge window alpha {h}ms"] = chosen[h]
+            if val_scores:
+                meta["val_r2"][f"ridge window {h}ms"] = float(sc[chosen[h]])
+            if wide:
+                chosen_w[h] = best_alpha(sc, WIDE_ALPHAS)
+                meta["settings"][f"ridge window{WIDE} alpha {h}ms"] = chosen_w[h]
+        test_pred = {a: path[a].predict(wd, te_rows) for a in sorted(set(chosen.values()) | set(chosen_w.values()))}
+        for j, h in enumerate(HORIZONS):
+            p_all = test_pred[chosen[h]][:, j]
+            rows.append(r2_row(symbol, day, h, "ridge window", yt[h][te_pos[h]], p_all[te_pos[h]], alpha=chosen[h],
+                               **extra))
+            hashes[f"ridge window {h}ms"] = digest(p_all)
+            if wide:
+                rows.append(r2_row(symbol, day, h, "ridge window" + WIDE, yt[h][te_pos[h]],
+                                   test_pred[chosen_w[h]][te_pos[h], j], alpha=chosen_w[h], **extra))
+        del path, val_pred, test_pred
+        gc.collect()
 
     # ---- neural networks, three seeds each; the ensemble is the mean prediction
     va_rows = wd.rows(jv, iv)
     Y_va = gv[Y_COLS].to_numpy()[iv]
     for kind in nets:
         preds, prevs, vals = [], [], []
-        for seed in SEEDS:
+        for seed in seeds:
             if w_rows is None:
                 fit = deep.fit_net(deep.NetConfig(kind), wd, tr_rows, Y_tr, va_rows, Y_va, seed=seed)
             else:
@@ -423,6 +433,10 @@ def fit_models(symbol: str, day, train: list, gt: pd.DataFrame, *, nets=NETS, wi
             meta["settings"][f"{MODEL_NAMES[kind]} seed {seed} best epoch"] = fit.best_epoch + 1
             meta["settings"][f"{MODEL_NAMES[kind]} seed {seed} epochs run"] = len(fit.val_loss)
             hashes[f"{MODEL_NAMES[kind]} seed {seed}"] = digest(p)
+            if keep_preds is not None:
+                for j, h in enumerate(HORIZONS):
+                    keep_preds[f"y {h}ms"] = yt[h][te_pos[h]]
+                    keep_preds[f"{MODEL_NAMES[kind]} seed {seed} {h}ms"] = p[te_pos[h], j]
             for j, h in enumerate(HORIZONS):
                 rows.append(r2_row(symbol, day, h, f"{MODEL_NAMES[kind]} seed {seed}", yt[h][te_pos[h]],
                                    p[te_pos[h], j], **extra))

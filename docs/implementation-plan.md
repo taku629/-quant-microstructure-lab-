@@ -340,5 +340,9 @@ Open items found during Phase 11
     as do the most recent days alone. A robust loss or clipped features are
     untested — `models`
 
-Phase 12+ (do **not** start without approval): multi-level depth (Tardis.dev
+Phase 12 (approved, in progress; plan and issue list in
+[phase12-plan.md](phase12-plan.md)): how much of the CNN's verdicts is the seed
+draw (item 106).
+
+Phase 13+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

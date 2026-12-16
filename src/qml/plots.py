@@ -636,3 +636,25 @@ def plot_latency_lines(cells: pd.DataFrame, order: list[str], groups: list[tuple
         ax.set_ylabel(ylabel)
     _figure_legend(fig, axes[0, 0])
     _save(fig, path, note, top=0.965)
+
+
+def plot_intervals(cells: pd.DataFrame, order: list[str], labels: list[str], path: Path, ylabel: str, note: str,
+                   color: str | None = None, highlight: dict | None = None, ncol: int = 2):
+    """One panel per symbol: mean ± 1.96 s.e. for each category in ``labels`` (x axis, in that
+    order), as points with intervals, not joined. ``cells``: symbol, label, mean, se.
+    ``highlight``: label -> colour, for categories drawn in another colour."""
+    color = color or SERIES[0]
+    fig, axes = _grid3(len(order), height=3.0, ncol=ncol)
+    x = np.arange(len(labels))
+    for ax, sym in zip(axes.ravel(), order):
+        d = cells[cells.symbol == sym].set_index("label").reindex(labels)
+        for i, lab in enumerate(labels):
+            c = (highlight or {}).get(lab, color)
+            ax.errorbar(x[i], d.loc[lab, "mean"], yerr=1.96 * d.loc[lab, "se"], marker="o", ms=3.5, color=c,
+                        elinewidth=1, capsize=0, lw=0)
+        ax.axhline(0, color=TEXT2, lw=0.8)
+        ax.set_xticks(x, labels, rotation=60, ha="right", fontsize=7)
+        ax.set_title(_short(sym), fontsize=9.5)
+    for ax in axes[:, 0]:
+        ax.set_ylabel(ylabel)
+    _save(fig, path, note)
