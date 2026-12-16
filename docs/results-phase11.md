@@ -274,9 +274,12 @@ CNN's equal-weight jobs are Phase 9's, which did not record a validation R²).
 ## H. Reproducibility and compute
 
 * **Refit check (`reproducibility.csv`).** SOLUSDT 2023-11-25 with H = 4 and
-  LTCUSDT 2023-11-28 with H = 2 were refitted from scratch after the main run.
-  The check was still running when this section was first committed; its
-  result is added here when it finishes (`reproducibility.csv`).
+  LTCUSDT 2023-11-28 with H = 2 were refitted from scratch after the main run
+  (45 min in one process).
+  All 38 items are bit-identical: the prediction digests of every model,
+  horizon and CNN seed, all R² values, the chosen settings and the
+  validation R². The SOL job was first fitted before the container restart
+  (Section I) and the LTC job after it.
 * **Report.** Rerunning the report stage reproduces every table and figure
   byte for byte (5 s).
 * **Compute.** 128 jobs, 39.6 CPU-hours:
