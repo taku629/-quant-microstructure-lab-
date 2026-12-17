@@ -176,9 +176,13 @@ The stopping epoch is chosen on validation for each seed separately
 ## F. Reproducibility and compute
 
 * **Refit check (`reproducibility.csv`).** ADAUSDT 2023-11-27 with equal
-  weights was refitted from scratch after the main run.
-  (Running at the time of this commit; the result is added in the next
-  commit.)
+  weights was refitted from scratch after the main run (about 1 hour in one
+  process). All 13 items are bit-identical: the prediction digests of all
+  nine seeds and of the ensemble, all R² values, the chosen settings and the
+  stored test predictions. The job was first fitted after the third container
+  restart, in a fresh container. The first run of this check reported the stored
+  predictions as different because of a bug in the comparison (Section G);
+  the table is from the second run.
 * **Report.** Rerunning the report stage reproduces every pre-registered
   table and the figure byte for byte (Section G).
 * **Compute.** 64 jobs, 67.2 CPU-hours (the plan estimated about 60): a median
@@ -197,6 +201,13 @@ The stopping epoch is chosen on validation for each seed separately
   scratch on the next run; the finished jobs were kept, as the plan allows
   (each job is cached when it finishes). Seeds 0-2 of every job, including
   the refitted ones, are bit-identical to the published jobs (Section A).
+* **Refit check run twice.** The first run reported 12 of 13 items
+  identical and "stored test predictions" as different. The stored labels
+  hold one missing value (NaN) per horizon, for the last sample of the day,
+  which every R² skips; an exact array comparison counts NaN as unequal to
+  itself. The comparison was changed to treat NaN as equal to NaN (commit
+  `4b00d97`) and the check was rerun from scratch: 13 of 13 identical. All
+  prediction digests matched in both runs.
 * **Exploratory additions.** The per-contract counts over the 84 three-seed
   ensembles and their leave-one-day-out counts
   (`three_seed_by_symbol_exploratory.csv`,
