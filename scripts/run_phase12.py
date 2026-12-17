@@ -207,7 +207,7 @@ def stage_repro(root: Path, out: Path) -> None:
     res.append(key | {"item": "chosen settings", "identical": meta["settings"] == old_meta["settings"]})
     old = np.load(f_pred)
     res.append(key | {"item": "stored test predictions", "identical": set(old.files) == set(preds) and all(
-        np.array_equal(old[k], preds[k]) for k in preds)})
+        np.array_equal(old[k], preds[k], equal_nan=True) for k in preds)})
     out.mkdir(parents=True, exist_ok=True)
     res = pd.DataFrame(res)
     res.to_csv(out / "reproducibility.csv", index=False)

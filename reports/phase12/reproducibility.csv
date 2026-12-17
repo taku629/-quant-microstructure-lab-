@@ -1,0 +1,14 @@
+symbol,test_date,half_life_days,item,identical
+ADAUSDT,2023-11-27,0,predictions CNN seed 0,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 1,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 2,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 3,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 4,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 5,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 6,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 7,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 8,True
+ADAUSDT,2023-11-27,0,predictions CNN,True
+ADAUSDT,2023-11-27,0,all R² values,True
+ADAUSDT,2023-11-27,0,chosen settings,True
+ADAUSDT,2023-11-27,0,stored test predictions,False
