@@ -138,6 +138,14 @@ So H51 is supported by the pre-registered rule, but it does not survive
 leaving out most single days. It is marked fragile, as H36 was in Phase 10.
 H50 does not depend on any single day.
 
+*Follow-up (Phase 12, [results-phase12.md](results-phase12.md)).* Refitted
+with nine seeds, the CNN's gain replicates on two new three-seed ensembles
+(seeds 3-5 and 6-8: 3 of 4 each, on the same contracts) and on the nine-seed
+ensemble, which keeps 3 of 4 whichever test day is left out. Of the 84
+three-seed ensembles from the nine seeds, 80 give 3 of 4; the published
+seeds 0-2 is the least robust of them. The fragility above was the seed
+draw, not the effect.
+
 ## C. The shape over H, and other horizons (secondary)
 
 Number of contracts with CI > 0 / CI < 0, weighted minus equal weights

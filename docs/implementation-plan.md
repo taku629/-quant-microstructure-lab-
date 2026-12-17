@@ -340,9 +340,33 @@ Open items found during Phase 11
     as do the most recent days alone. A robust loss or clipped features are
     untested — `models`
 
-Phase 12 (approved, in progress; plan and issue list in
-[phase12-plan.md](phase12-plan.md)): how much of the CNN's verdicts is the seed
-draw (item 106).
+Phase 12 (implemented; plan and issue list in [phase12-plan.md](phase12-plan.md),
+results in [results-phase12.md](results-phase12.md)): how much of the CNN's
+verdicts is the seed draw (item 106)
+
+108. `fit_models`: seed list, networks-only path, stored test predictions;
+     tests — **done** (P12-1).
+109. Runner (nine seeds, H = 4 and equal weights, one core per job),
+     code-path check, check of seeds 0-2 against the published jobs —
+     **done** (P12-2).
+110. Ensembles, paired comparisons, leave-one-day-out, three-seed
+     distribution, seed spread, exploratory per-contract counts, refit check
+     — **done** (P12-3).
+111. Results write-up — **done** (P12-4).
+
+Open items found during Phase 12
+
+106 (closed for H51). **eval: robustness of count-based verdicts** — with
+     nine seeds H51 holds with any one test day left out; the fragility was
+     the published seed draw (Phase 12). H36 (Phase 8, CNN against ridge) has
+     not been rechecked with more seeds.
+112. **eval: refit earlier CNN verdicts with more seeds** — a nine-seed CNN
+     is about 0.2 pp of R² above a three-seed one at 100 ms. The CNN against
+     ridge (H36) and against the trees (H37, Phase 11's gap) were judged with
+     three seeds and are not refitted — `eval`, `models`
+113. **eval: seed noise in the intervals** — the confidence intervals measure
+     day-to-day variation of one fitted ensemble. A seed-aware interval (for
+     example, resampling seeds and days together) is untested — `eval`
 
 Phase 13+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

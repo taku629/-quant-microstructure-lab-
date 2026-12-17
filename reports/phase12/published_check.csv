@@ -1,0 +1,833 @@
+symbol,test_date,half_life_days,item,identical
+BTCUSDT,2023-11-23,4,predictions CNN seed 0,True
+BTCUSDT,2023-11-23,4,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-23,4,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-23,4,R² CNN seed 0,True
+BTCUSDT,2023-11-23,4,predictions CNN seed 1,True
+BTCUSDT,2023-11-23,4,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-23,4,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-23,4,R² CNN seed 1,True
+BTCUSDT,2023-11-23,4,predictions CNN seed 2,True
+BTCUSDT,2023-11-23,4,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-23,4,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-23,4,R² CNN seed 2,True
+BTCUSDT,2023-11-23,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-23,0,predictions CNN seed 0,True
+BTCUSDT,2023-11-23,0,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-23,0,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-23,0,R² CNN seed 0,True
+BTCUSDT,2023-11-23,0,predictions CNN seed 1,True
+BTCUSDT,2023-11-23,0,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-23,0,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-23,0,R² CNN seed 1,True
+BTCUSDT,2023-11-23,0,predictions CNN seed 2,True
+BTCUSDT,2023-11-23,0,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-23,0,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-23,0,R² CNN seed 2,True
+BTCUSDT,2023-11-23,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-24,4,predictions CNN seed 0,True
+BTCUSDT,2023-11-24,4,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-24,4,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-24,4,R² CNN seed 0,True
+BTCUSDT,2023-11-24,4,predictions CNN seed 1,True
+BTCUSDT,2023-11-24,4,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-24,4,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-24,4,R² CNN seed 1,True
+BTCUSDT,2023-11-24,4,predictions CNN seed 2,True
+BTCUSDT,2023-11-24,4,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-24,4,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-24,4,R² CNN seed 2,True
+BTCUSDT,2023-11-24,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-24,0,predictions CNN seed 0,True
+BTCUSDT,2023-11-24,0,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-24,0,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-24,0,R² CNN seed 0,True
+BTCUSDT,2023-11-24,0,predictions CNN seed 1,True
+BTCUSDT,2023-11-24,0,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-24,0,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-24,0,R² CNN seed 1,True
+BTCUSDT,2023-11-24,0,predictions CNN seed 2,True
+BTCUSDT,2023-11-24,0,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-24,0,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-24,0,R² CNN seed 2,True
+BTCUSDT,2023-11-24,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-25,4,predictions CNN seed 0,True
+BTCUSDT,2023-11-25,4,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-25,4,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-25,4,R² CNN seed 0,True
+BTCUSDT,2023-11-25,4,predictions CNN seed 1,True
+BTCUSDT,2023-11-25,4,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-25,4,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-25,4,R² CNN seed 1,True
+BTCUSDT,2023-11-25,4,predictions CNN seed 2,True
+BTCUSDT,2023-11-25,4,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-25,4,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-25,4,R² CNN seed 2,True
+BTCUSDT,2023-11-25,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-25,0,predictions CNN seed 0,True
+BTCUSDT,2023-11-25,0,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-25,0,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-25,0,R² CNN seed 0,True
+BTCUSDT,2023-11-25,0,predictions CNN seed 1,True
+BTCUSDT,2023-11-25,0,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-25,0,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-25,0,R² CNN seed 1,True
+BTCUSDT,2023-11-25,0,predictions CNN seed 2,True
+BTCUSDT,2023-11-25,0,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-25,0,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-25,0,R² CNN seed 2,True
+BTCUSDT,2023-11-25,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-26,4,predictions CNN seed 0,True
+BTCUSDT,2023-11-26,4,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-26,4,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-26,4,R² CNN seed 0,True
+BTCUSDT,2023-11-26,4,predictions CNN seed 1,True
+BTCUSDT,2023-11-26,4,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-26,4,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-26,4,R² CNN seed 1,True
+BTCUSDT,2023-11-26,4,predictions CNN seed 2,True
+BTCUSDT,2023-11-26,4,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-26,4,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-26,4,R² CNN seed 2,True
+BTCUSDT,2023-11-26,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-26,0,predictions CNN seed 0,True
+BTCUSDT,2023-11-26,0,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-26,0,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-26,0,R² CNN seed 0,True
+BTCUSDT,2023-11-26,0,predictions CNN seed 1,True
+BTCUSDT,2023-11-26,0,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-26,0,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-26,0,R² CNN seed 1,True
+BTCUSDT,2023-11-26,0,predictions CNN seed 2,True
+BTCUSDT,2023-11-26,0,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-26,0,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-26,0,R² CNN seed 2,True
+BTCUSDT,2023-11-26,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-27,4,predictions CNN seed 0,True
+BTCUSDT,2023-11-27,4,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-27,4,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-27,4,R² CNN seed 0,True
+BTCUSDT,2023-11-27,4,predictions CNN seed 1,True
+BTCUSDT,2023-11-27,4,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-27,4,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-27,4,R² CNN seed 1,True
+BTCUSDT,2023-11-27,4,predictions CNN seed 2,True
+BTCUSDT,2023-11-27,4,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-27,4,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-27,4,R² CNN seed 2,True
+BTCUSDT,2023-11-27,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-27,0,predictions CNN seed 0,True
+BTCUSDT,2023-11-27,0,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-27,0,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-27,0,R² CNN seed 0,True
+BTCUSDT,2023-11-27,0,predictions CNN seed 1,True
+BTCUSDT,2023-11-27,0,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-27,0,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-27,0,R² CNN seed 1,True
+BTCUSDT,2023-11-27,0,predictions CNN seed 2,True
+BTCUSDT,2023-11-27,0,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-27,0,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-27,0,R² CNN seed 2,True
+BTCUSDT,2023-11-27,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-28,4,predictions CNN seed 0,True
+BTCUSDT,2023-11-28,4,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-28,4,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-28,4,R² CNN seed 0,True
+BTCUSDT,2023-11-28,4,predictions CNN seed 1,True
+BTCUSDT,2023-11-28,4,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-28,4,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-28,4,R² CNN seed 1,True
+BTCUSDT,2023-11-28,4,predictions CNN seed 2,True
+BTCUSDT,2023-11-28,4,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-28,4,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-28,4,R² CNN seed 2,True
+BTCUSDT,2023-11-28,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-28,0,predictions CNN seed 0,True
+BTCUSDT,2023-11-28,0,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-28,0,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-28,0,R² CNN seed 0,True
+BTCUSDT,2023-11-28,0,predictions CNN seed 1,True
+BTCUSDT,2023-11-28,0,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-28,0,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-28,0,R² CNN seed 1,True
+BTCUSDT,2023-11-28,0,predictions CNN seed 2,True
+BTCUSDT,2023-11-28,0,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-28,0,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-28,0,R² CNN seed 2,True
+BTCUSDT,2023-11-28,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-29,4,predictions CNN seed 0,True
+BTCUSDT,2023-11-29,4,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-29,4,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-29,4,R² CNN seed 0,True
+BTCUSDT,2023-11-29,4,predictions CNN seed 1,True
+BTCUSDT,2023-11-29,4,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-29,4,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-29,4,R² CNN seed 1,True
+BTCUSDT,2023-11-29,4,predictions CNN seed 2,True
+BTCUSDT,2023-11-29,4,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-29,4,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-29,4,R² CNN seed 2,True
+BTCUSDT,2023-11-29,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-29,0,predictions CNN seed 0,True
+BTCUSDT,2023-11-29,0,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-29,0,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-29,0,R² CNN seed 0,True
+BTCUSDT,2023-11-29,0,predictions CNN seed 1,True
+BTCUSDT,2023-11-29,0,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-29,0,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-29,0,R² CNN seed 1,True
+BTCUSDT,2023-11-29,0,predictions CNN seed 2,True
+BTCUSDT,2023-11-29,0,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-29,0,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-29,0,R² CNN seed 2,True
+BTCUSDT,2023-11-29,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-30,4,predictions CNN seed 0,True
+BTCUSDT,2023-11-30,4,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-30,4,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-30,4,R² CNN seed 0,True
+BTCUSDT,2023-11-30,4,predictions CNN seed 1,True
+BTCUSDT,2023-11-30,4,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-30,4,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-30,4,R² CNN seed 1,True
+BTCUSDT,2023-11-30,4,predictions CNN seed 2,True
+BTCUSDT,2023-11-30,4,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-30,4,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-30,4,R² CNN seed 2,True
+BTCUSDT,2023-11-30,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+BTCUSDT,2023-11-30,0,predictions CNN seed 0,True
+BTCUSDT,2023-11-30,0,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-30,0,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-30,0,R² CNN seed 0,True
+BTCUSDT,2023-11-30,0,predictions CNN seed 1,True
+BTCUSDT,2023-11-30,0,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-30,0,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-30,0,R² CNN seed 1,True
+BTCUSDT,2023-11-30,0,predictions CNN seed 2,True
+BTCUSDT,2023-11-30,0,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-30,0,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-30,0,R² CNN seed 2,True
+BTCUSDT,2023-11-30,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-23,4,predictions CNN seed 0,True
+SOLUSDT,2023-11-23,4,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-23,4,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-23,4,R² CNN seed 0,True
+SOLUSDT,2023-11-23,4,predictions CNN seed 1,True
+SOLUSDT,2023-11-23,4,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-23,4,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-23,4,R² CNN seed 1,True
+SOLUSDT,2023-11-23,4,predictions CNN seed 2,True
+SOLUSDT,2023-11-23,4,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-23,4,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-23,4,R² CNN seed 2,True
+SOLUSDT,2023-11-23,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-23,0,predictions CNN seed 0,True
+SOLUSDT,2023-11-23,0,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-23,0,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-23,0,R² CNN seed 0,True
+SOLUSDT,2023-11-23,0,predictions CNN seed 1,True
+SOLUSDT,2023-11-23,0,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-23,0,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-23,0,R² CNN seed 1,True
+SOLUSDT,2023-11-23,0,predictions CNN seed 2,True
+SOLUSDT,2023-11-23,0,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-23,0,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-23,0,R² CNN seed 2,True
+SOLUSDT,2023-11-23,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-24,4,predictions CNN seed 0,True
+SOLUSDT,2023-11-24,4,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-24,4,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-24,4,R² CNN seed 0,True
+SOLUSDT,2023-11-24,4,predictions CNN seed 1,True
+SOLUSDT,2023-11-24,4,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-24,4,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-24,4,R² CNN seed 1,True
+SOLUSDT,2023-11-24,4,predictions CNN seed 2,True
+SOLUSDT,2023-11-24,4,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-24,4,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-24,4,R² CNN seed 2,True
+SOLUSDT,2023-11-24,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-24,0,predictions CNN seed 0,True
+SOLUSDT,2023-11-24,0,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-24,0,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-24,0,R² CNN seed 0,True
+SOLUSDT,2023-11-24,0,predictions CNN seed 1,True
+SOLUSDT,2023-11-24,0,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-24,0,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-24,0,R² CNN seed 1,True
+SOLUSDT,2023-11-24,0,predictions CNN seed 2,True
+SOLUSDT,2023-11-24,0,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-24,0,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-24,0,R² CNN seed 2,True
+SOLUSDT,2023-11-24,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-25,4,predictions CNN seed 0,True
+SOLUSDT,2023-11-25,4,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-25,4,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-25,4,R² CNN seed 0,True
+SOLUSDT,2023-11-25,4,predictions CNN seed 1,True
+SOLUSDT,2023-11-25,4,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-25,4,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-25,4,R² CNN seed 1,True
+SOLUSDT,2023-11-25,4,predictions CNN seed 2,True
+SOLUSDT,2023-11-25,4,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-25,4,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-25,4,R² CNN seed 2,True
+SOLUSDT,2023-11-25,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-25,0,predictions CNN seed 0,True
+SOLUSDT,2023-11-25,0,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-25,0,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-25,0,R² CNN seed 0,True
+SOLUSDT,2023-11-25,0,predictions CNN seed 1,True
+SOLUSDT,2023-11-25,0,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-25,0,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-25,0,R² CNN seed 1,True
+SOLUSDT,2023-11-25,0,predictions CNN seed 2,True
+SOLUSDT,2023-11-25,0,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-25,0,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-25,0,R² CNN seed 2,True
+SOLUSDT,2023-11-25,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-26,4,predictions CNN seed 0,True
+SOLUSDT,2023-11-26,4,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-26,4,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-26,4,R² CNN seed 0,True
+SOLUSDT,2023-11-26,4,predictions CNN seed 1,True
+SOLUSDT,2023-11-26,4,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-26,4,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-26,4,R² CNN seed 1,True
+SOLUSDT,2023-11-26,4,predictions CNN seed 2,True
+SOLUSDT,2023-11-26,4,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-26,4,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-26,4,R² CNN seed 2,True
+SOLUSDT,2023-11-26,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-26,0,predictions CNN seed 0,True
+SOLUSDT,2023-11-26,0,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-26,0,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-26,0,R² CNN seed 0,True
+SOLUSDT,2023-11-26,0,predictions CNN seed 1,True
+SOLUSDT,2023-11-26,0,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-26,0,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-26,0,R² CNN seed 1,True
+SOLUSDT,2023-11-26,0,predictions CNN seed 2,True
+SOLUSDT,2023-11-26,0,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-26,0,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-26,0,R² CNN seed 2,True
+SOLUSDT,2023-11-26,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-27,4,predictions CNN seed 0,True
+SOLUSDT,2023-11-27,4,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-27,4,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-27,4,R² CNN seed 0,True
+SOLUSDT,2023-11-27,4,predictions CNN seed 1,True
+SOLUSDT,2023-11-27,4,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-27,4,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-27,4,R² CNN seed 1,True
+SOLUSDT,2023-11-27,4,predictions CNN seed 2,True
+SOLUSDT,2023-11-27,4,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-27,4,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-27,4,R² CNN seed 2,True
+SOLUSDT,2023-11-27,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-27,0,predictions CNN seed 0,True
+SOLUSDT,2023-11-27,0,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-27,0,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-27,0,R² CNN seed 0,True
+SOLUSDT,2023-11-27,0,predictions CNN seed 1,True
+SOLUSDT,2023-11-27,0,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-27,0,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-27,0,R² CNN seed 1,True
+SOLUSDT,2023-11-27,0,predictions CNN seed 2,True
+SOLUSDT,2023-11-27,0,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-27,0,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-27,0,R² CNN seed 2,True
+SOLUSDT,2023-11-27,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-28,4,predictions CNN seed 0,True
+SOLUSDT,2023-11-28,4,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-28,4,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-28,4,R² CNN seed 0,True
+SOLUSDT,2023-11-28,4,predictions CNN seed 1,True
+SOLUSDT,2023-11-28,4,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-28,4,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-28,4,R² CNN seed 1,True
+SOLUSDT,2023-11-28,4,predictions CNN seed 2,True
+SOLUSDT,2023-11-28,4,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-28,4,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-28,4,R² CNN seed 2,True
+SOLUSDT,2023-11-28,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-28,0,predictions CNN seed 0,True
+SOLUSDT,2023-11-28,0,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-28,0,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-28,0,R² CNN seed 0,True
+SOLUSDT,2023-11-28,0,predictions CNN seed 1,True
+SOLUSDT,2023-11-28,0,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-28,0,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-28,0,R² CNN seed 1,True
+SOLUSDT,2023-11-28,0,predictions CNN seed 2,True
+SOLUSDT,2023-11-28,0,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-28,0,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-28,0,R² CNN seed 2,True
+SOLUSDT,2023-11-28,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-29,4,predictions CNN seed 0,True
+SOLUSDT,2023-11-29,4,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-29,4,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-29,4,R² CNN seed 0,True
+SOLUSDT,2023-11-29,4,predictions CNN seed 1,True
+SOLUSDT,2023-11-29,4,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-29,4,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-29,4,R² CNN seed 1,True
+SOLUSDT,2023-11-29,4,predictions CNN seed 2,True
+SOLUSDT,2023-11-29,4,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-29,4,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-29,4,R² CNN seed 2,True
+SOLUSDT,2023-11-29,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-29,0,predictions CNN seed 0,True
+SOLUSDT,2023-11-29,0,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-29,0,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-29,0,R² CNN seed 0,True
+SOLUSDT,2023-11-29,0,predictions CNN seed 1,True
+SOLUSDT,2023-11-29,0,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-29,0,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-29,0,R² CNN seed 1,True
+SOLUSDT,2023-11-29,0,predictions CNN seed 2,True
+SOLUSDT,2023-11-29,0,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-29,0,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-29,0,R² CNN seed 2,True
+SOLUSDT,2023-11-29,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-30,4,predictions CNN seed 0,True
+SOLUSDT,2023-11-30,4,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-30,4,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-30,4,R² CNN seed 0,True
+SOLUSDT,2023-11-30,4,predictions CNN seed 1,True
+SOLUSDT,2023-11-30,4,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-30,4,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-30,4,R² CNN seed 1,True
+SOLUSDT,2023-11-30,4,predictions CNN seed 2,True
+SOLUSDT,2023-11-30,4,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-30,4,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-30,4,R² CNN seed 2,True
+SOLUSDT,2023-11-30,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+SOLUSDT,2023-11-30,0,predictions CNN seed 0,True
+SOLUSDT,2023-11-30,0,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-30,0,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-30,0,R² CNN seed 0,True
+SOLUSDT,2023-11-30,0,predictions CNN seed 1,True
+SOLUSDT,2023-11-30,0,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-30,0,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-30,0,R² CNN seed 1,True
+SOLUSDT,2023-11-30,0,predictions CNN seed 2,True
+SOLUSDT,2023-11-30,0,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-30,0,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-30,0,R² CNN seed 2,True
+SOLUSDT,2023-11-30,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-23,4,predictions CNN seed 0,True
+LTCUSDT,2023-11-23,4,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-23,4,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-23,4,R² CNN seed 0,True
+LTCUSDT,2023-11-23,4,predictions CNN seed 1,True
+LTCUSDT,2023-11-23,4,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-23,4,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-23,4,R² CNN seed 1,True
+LTCUSDT,2023-11-23,4,predictions CNN seed 2,True
+LTCUSDT,2023-11-23,4,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-23,4,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-23,4,R² CNN seed 2,True
+LTCUSDT,2023-11-23,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-23,0,predictions CNN seed 0,True
+LTCUSDT,2023-11-23,0,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-23,0,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-23,0,R² CNN seed 0,True
+LTCUSDT,2023-11-23,0,predictions CNN seed 1,True
+LTCUSDT,2023-11-23,0,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-23,0,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-23,0,R² CNN seed 1,True
+LTCUSDT,2023-11-23,0,predictions CNN seed 2,True
+LTCUSDT,2023-11-23,0,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-23,0,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-23,0,R² CNN seed 2,True
+LTCUSDT,2023-11-23,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-24,4,predictions CNN seed 0,True
+LTCUSDT,2023-11-24,4,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-24,4,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-24,4,R² CNN seed 0,True
+LTCUSDT,2023-11-24,4,predictions CNN seed 1,True
+LTCUSDT,2023-11-24,4,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-24,4,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-24,4,R² CNN seed 1,True
+LTCUSDT,2023-11-24,4,predictions CNN seed 2,True
+LTCUSDT,2023-11-24,4,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-24,4,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-24,4,R² CNN seed 2,True
+LTCUSDT,2023-11-24,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-24,0,predictions CNN seed 0,True
+LTCUSDT,2023-11-24,0,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-24,0,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-24,0,R² CNN seed 0,True
+LTCUSDT,2023-11-24,0,predictions CNN seed 1,True
+LTCUSDT,2023-11-24,0,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-24,0,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-24,0,R² CNN seed 1,True
+LTCUSDT,2023-11-24,0,predictions CNN seed 2,True
+LTCUSDT,2023-11-24,0,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-24,0,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-24,0,R² CNN seed 2,True
+LTCUSDT,2023-11-24,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-25,4,predictions CNN seed 0,True
+LTCUSDT,2023-11-25,4,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-25,4,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-25,4,R² CNN seed 0,True
+LTCUSDT,2023-11-25,4,predictions CNN seed 1,True
+LTCUSDT,2023-11-25,4,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-25,4,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-25,4,R² CNN seed 1,True
+LTCUSDT,2023-11-25,4,predictions CNN seed 2,True
+LTCUSDT,2023-11-25,4,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-25,4,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-25,4,R² CNN seed 2,True
+LTCUSDT,2023-11-25,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-25,0,predictions CNN seed 0,True
+LTCUSDT,2023-11-25,0,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-25,0,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-25,0,R² CNN seed 0,True
+LTCUSDT,2023-11-25,0,predictions CNN seed 1,True
+LTCUSDT,2023-11-25,0,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-25,0,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-25,0,R² CNN seed 1,True
+LTCUSDT,2023-11-25,0,predictions CNN seed 2,True
+LTCUSDT,2023-11-25,0,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-25,0,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-25,0,R² CNN seed 2,True
+LTCUSDT,2023-11-25,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-26,4,predictions CNN seed 0,True
+LTCUSDT,2023-11-26,4,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-26,4,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-26,4,R² CNN seed 0,True
+LTCUSDT,2023-11-26,4,predictions CNN seed 1,True
+LTCUSDT,2023-11-26,4,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-26,4,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-26,4,R² CNN seed 1,True
+LTCUSDT,2023-11-26,4,predictions CNN seed 2,True
+LTCUSDT,2023-11-26,4,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-26,4,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-26,4,R² CNN seed 2,True
+LTCUSDT,2023-11-26,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-26,0,predictions CNN seed 0,True
+LTCUSDT,2023-11-26,0,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-26,0,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-26,0,R² CNN seed 0,True
+LTCUSDT,2023-11-26,0,predictions CNN seed 1,True
+LTCUSDT,2023-11-26,0,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-26,0,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-26,0,R² CNN seed 1,True
+LTCUSDT,2023-11-26,0,predictions CNN seed 2,True
+LTCUSDT,2023-11-26,0,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-26,0,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-26,0,R² CNN seed 2,True
+LTCUSDT,2023-11-26,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-27,4,predictions CNN seed 0,True
+LTCUSDT,2023-11-27,4,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-27,4,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-27,4,R² CNN seed 0,True
+LTCUSDT,2023-11-27,4,predictions CNN seed 1,True
+LTCUSDT,2023-11-27,4,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-27,4,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-27,4,R² CNN seed 1,True
+LTCUSDT,2023-11-27,4,predictions CNN seed 2,True
+LTCUSDT,2023-11-27,4,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-27,4,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-27,4,R² CNN seed 2,True
+LTCUSDT,2023-11-27,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-27,0,predictions CNN seed 0,True
+LTCUSDT,2023-11-27,0,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-27,0,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-27,0,R² CNN seed 0,True
+LTCUSDT,2023-11-27,0,predictions CNN seed 1,True
+LTCUSDT,2023-11-27,0,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-27,0,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-27,0,R² CNN seed 1,True
+LTCUSDT,2023-11-27,0,predictions CNN seed 2,True
+LTCUSDT,2023-11-27,0,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-27,0,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-27,0,R² CNN seed 2,True
+LTCUSDT,2023-11-27,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-28,4,predictions CNN seed 0,True
+LTCUSDT,2023-11-28,4,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-28,4,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-28,4,R² CNN seed 0,True
+LTCUSDT,2023-11-28,4,predictions CNN seed 1,True
+LTCUSDT,2023-11-28,4,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-28,4,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-28,4,R² CNN seed 1,True
+LTCUSDT,2023-11-28,4,predictions CNN seed 2,True
+LTCUSDT,2023-11-28,4,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-28,4,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-28,4,R² CNN seed 2,True
+LTCUSDT,2023-11-28,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-28,0,predictions CNN seed 0,True
+LTCUSDT,2023-11-28,0,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-28,0,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-28,0,R² CNN seed 0,True
+LTCUSDT,2023-11-28,0,predictions CNN seed 1,True
+LTCUSDT,2023-11-28,0,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-28,0,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-28,0,R² CNN seed 1,True
+LTCUSDT,2023-11-28,0,predictions CNN seed 2,True
+LTCUSDT,2023-11-28,0,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-28,0,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-28,0,R² CNN seed 2,True
+LTCUSDT,2023-11-28,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-29,4,predictions CNN seed 0,True
+LTCUSDT,2023-11-29,4,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-29,4,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-29,4,R² CNN seed 0,True
+LTCUSDT,2023-11-29,4,predictions CNN seed 1,True
+LTCUSDT,2023-11-29,4,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-29,4,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-29,4,R² CNN seed 1,True
+LTCUSDT,2023-11-29,4,predictions CNN seed 2,True
+LTCUSDT,2023-11-29,4,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-29,4,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-29,4,R² CNN seed 2,True
+LTCUSDT,2023-11-29,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-29,0,predictions CNN seed 0,True
+LTCUSDT,2023-11-29,0,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-29,0,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-29,0,R² CNN seed 0,True
+LTCUSDT,2023-11-29,0,predictions CNN seed 1,True
+LTCUSDT,2023-11-29,0,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-29,0,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-29,0,R² CNN seed 1,True
+LTCUSDT,2023-11-29,0,predictions CNN seed 2,True
+LTCUSDT,2023-11-29,0,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-29,0,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-29,0,R² CNN seed 2,True
+LTCUSDT,2023-11-29,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-30,4,predictions CNN seed 0,True
+LTCUSDT,2023-11-30,4,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-30,4,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-30,4,R² CNN seed 0,True
+LTCUSDT,2023-11-30,4,predictions CNN seed 1,True
+LTCUSDT,2023-11-30,4,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-30,4,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-30,4,R² CNN seed 1,True
+LTCUSDT,2023-11-30,4,predictions CNN seed 2,True
+LTCUSDT,2023-11-30,4,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-30,4,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-30,4,R² CNN seed 2,True
+LTCUSDT,2023-11-30,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+LTCUSDT,2023-11-30,0,predictions CNN seed 0,True
+LTCUSDT,2023-11-30,0,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-30,0,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-30,0,R² CNN seed 0,True
+LTCUSDT,2023-11-30,0,predictions CNN seed 1,True
+LTCUSDT,2023-11-30,0,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-30,0,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-30,0,R² CNN seed 1,True
+LTCUSDT,2023-11-30,0,predictions CNN seed 2,True
+LTCUSDT,2023-11-30,0,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-30,0,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-30,0,R² CNN seed 2,True
+LTCUSDT,2023-11-30,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-23,4,predictions CNN seed 0,True
+ADAUSDT,2023-11-23,4,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-23,4,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-23,4,R² CNN seed 0,True
+ADAUSDT,2023-11-23,4,predictions CNN seed 1,True
+ADAUSDT,2023-11-23,4,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-23,4,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-23,4,R² CNN seed 1,True
+ADAUSDT,2023-11-23,4,predictions CNN seed 2,True
+ADAUSDT,2023-11-23,4,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-23,4,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-23,4,R² CNN seed 2,True
+ADAUSDT,2023-11-23,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-23,0,predictions CNN seed 0,True
+ADAUSDT,2023-11-23,0,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-23,0,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-23,0,R² CNN seed 0,True
+ADAUSDT,2023-11-23,0,predictions CNN seed 1,True
+ADAUSDT,2023-11-23,0,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-23,0,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-23,0,R² CNN seed 1,True
+ADAUSDT,2023-11-23,0,predictions CNN seed 2,True
+ADAUSDT,2023-11-23,0,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-23,0,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-23,0,R² CNN seed 2,True
+ADAUSDT,2023-11-23,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-24,4,predictions CNN seed 0,True
+ADAUSDT,2023-11-24,4,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-24,4,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-24,4,R² CNN seed 0,True
+ADAUSDT,2023-11-24,4,predictions CNN seed 1,True
+ADAUSDT,2023-11-24,4,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-24,4,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-24,4,R² CNN seed 1,True
+ADAUSDT,2023-11-24,4,predictions CNN seed 2,True
+ADAUSDT,2023-11-24,4,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-24,4,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-24,4,R² CNN seed 2,True
+ADAUSDT,2023-11-24,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-24,0,predictions CNN seed 0,True
+ADAUSDT,2023-11-24,0,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-24,0,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-24,0,R² CNN seed 0,True
+ADAUSDT,2023-11-24,0,predictions CNN seed 1,True
+ADAUSDT,2023-11-24,0,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-24,0,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-24,0,R² CNN seed 1,True
+ADAUSDT,2023-11-24,0,predictions CNN seed 2,True
+ADAUSDT,2023-11-24,0,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-24,0,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-24,0,R² CNN seed 2,True
+ADAUSDT,2023-11-24,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-25,4,predictions CNN seed 0,True
+ADAUSDT,2023-11-25,4,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-25,4,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-25,4,R² CNN seed 0,True
+ADAUSDT,2023-11-25,4,predictions CNN seed 1,True
+ADAUSDT,2023-11-25,4,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-25,4,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-25,4,R² CNN seed 1,True
+ADAUSDT,2023-11-25,4,predictions CNN seed 2,True
+ADAUSDT,2023-11-25,4,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-25,4,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-25,4,R² CNN seed 2,True
+ADAUSDT,2023-11-25,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-25,0,predictions CNN seed 0,True
+ADAUSDT,2023-11-25,0,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-25,0,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-25,0,R² CNN seed 0,True
+ADAUSDT,2023-11-25,0,predictions CNN seed 1,True
+ADAUSDT,2023-11-25,0,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-25,0,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-25,0,R² CNN seed 1,True
+ADAUSDT,2023-11-25,0,predictions CNN seed 2,True
+ADAUSDT,2023-11-25,0,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-25,0,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-25,0,R² CNN seed 2,True
+ADAUSDT,2023-11-25,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-26,4,predictions CNN seed 0,True
+ADAUSDT,2023-11-26,4,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-26,4,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-26,4,R² CNN seed 0,True
+ADAUSDT,2023-11-26,4,predictions CNN seed 1,True
+ADAUSDT,2023-11-26,4,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-26,4,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-26,4,R² CNN seed 1,True
+ADAUSDT,2023-11-26,4,predictions CNN seed 2,True
+ADAUSDT,2023-11-26,4,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-26,4,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-26,4,R² CNN seed 2,True
+ADAUSDT,2023-11-26,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-26,0,predictions CNN seed 0,True
+ADAUSDT,2023-11-26,0,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-26,0,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-26,0,R² CNN seed 0,True
+ADAUSDT,2023-11-26,0,predictions CNN seed 1,True
+ADAUSDT,2023-11-26,0,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-26,0,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-26,0,R² CNN seed 1,True
+ADAUSDT,2023-11-26,0,predictions CNN seed 2,True
+ADAUSDT,2023-11-26,0,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-26,0,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-26,0,R² CNN seed 2,True
+ADAUSDT,2023-11-26,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-27,4,predictions CNN seed 0,True
+ADAUSDT,2023-11-27,4,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-27,4,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-27,4,R² CNN seed 0,True
+ADAUSDT,2023-11-27,4,predictions CNN seed 1,True
+ADAUSDT,2023-11-27,4,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-27,4,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-27,4,R² CNN seed 1,True
+ADAUSDT,2023-11-27,4,predictions CNN seed 2,True
+ADAUSDT,2023-11-27,4,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-27,4,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-27,4,R² CNN seed 2,True
+ADAUSDT,2023-11-27,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 0,True
+ADAUSDT,2023-11-27,0,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-27,0,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-27,0,R² CNN seed 0,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 1,True
+ADAUSDT,2023-11-27,0,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-27,0,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-27,0,R² CNN seed 1,True
+ADAUSDT,2023-11-27,0,predictions CNN seed 2,True
+ADAUSDT,2023-11-27,0,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-27,0,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-27,0,R² CNN seed 2,True
+ADAUSDT,2023-11-27,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-28,4,predictions CNN seed 0,True
+ADAUSDT,2023-11-28,4,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-28,4,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-28,4,R² CNN seed 0,True
+ADAUSDT,2023-11-28,4,predictions CNN seed 1,True
+ADAUSDT,2023-11-28,4,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-28,4,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-28,4,R² CNN seed 1,True
+ADAUSDT,2023-11-28,4,predictions CNN seed 2,True
+ADAUSDT,2023-11-28,4,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-28,4,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-28,4,R² CNN seed 2,True
+ADAUSDT,2023-11-28,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-28,0,predictions CNN seed 0,True
+ADAUSDT,2023-11-28,0,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-28,0,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-28,0,R² CNN seed 0,True
+ADAUSDT,2023-11-28,0,predictions CNN seed 1,True
+ADAUSDT,2023-11-28,0,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-28,0,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-28,0,R² CNN seed 1,True
+ADAUSDT,2023-11-28,0,predictions CNN seed 2,True
+ADAUSDT,2023-11-28,0,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-28,0,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-28,0,R² CNN seed 2,True
+ADAUSDT,2023-11-28,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-29,4,predictions CNN seed 0,True
+ADAUSDT,2023-11-29,4,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-29,4,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-29,4,R² CNN seed 0,True
+ADAUSDT,2023-11-29,4,predictions CNN seed 1,True
+ADAUSDT,2023-11-29,4,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-29,4,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-29,4,R² CNN seed 1,True
+ADAUSDT,2023-11-29,4,predictions CNN seed 2,True
+ADAUSDT,2023-11-29,4,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-29,4,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-29,4,R² CNN seed 2,True
+ADAUSDT,2023-11-29,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-29,0,predictions CNN seed 0,True
+ADAUSDT,2023-11-29,0,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-29,0,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-29,0,R² CNN seed 0,True
+ADAUSDT,2023-11-29,0,predictions CNN seed 1,True
+ADAUSDT,2023-11-29,0,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-29,0,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-29,0,R² CNN seed 1,True
+ADAUSDT,2023-11-29,0,predictions CNN seed 2,True
+ADAUSDT,2023-11-29,0,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-29,0,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-29,0,R² CNN seed 2,True
+ADAUSDT,2023-11-29,0,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-30,4,predictions CNN seed 0,True
+ADAUSDT,2023-11-30,4,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-30,4,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-30,4,R² CNN seed 0,True
+ADAUSDT,2023-11-30,4,predictions CNN seed 1,True
+ADAUSDT,2023-11-30,4,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-30,4,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-30,4,R² CNN seed 1,True
+ADAUSDT,2023-11-30,4,predictions CNN seed 2,True
+ADAUSDT,2023-11-30,4,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-30,4,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-30,4,R² CNN seed 2,True
+ADAUSDT,2023-11-30,4,R² CNN ensemble (seeds 0-2) from stored predictions,True
+ADAUSDT,2023-11-30,0,predictions CNN seed 0,True
+ADAUSDT,2023-11-30,0,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-30,0,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-30,0,R² CNN seed 0,True
+ADAUSDT,2023-11-30,0,predictions CNN seed 1,True
+ADAUSDT,2023-11-30,0,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-30,0,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-30,0,R² CNN seed 1,True
+ADAUSDT,2023-11-30,0,predictions CNN seed 2,True
+ADAUSDT,2023-11-30,0,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-30,0,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-30,0,R² CNN seed 2,True
+ADAUSDT,2023-11-30,0,R² CNN ensemble (seeds 0-2) from stored predictions,True

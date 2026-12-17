@@ -327,6 +327,23 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
     dist = tri.groupby(["horizon_ms", "ci_above_0"]).size().unstack(fill_value=0)
     dist.to_csv(out / "three_seed_count_distribution.csv")
 
+    # ---- exploratory (added after the results above were seen): which contracts carry the counts
+    # over the 84 three-seed ensembles, and each ensemble's worst leave-one-day-out count at 100 ms
+    exp = []
+    for ens in sorted(r[r.kind == "three seeds"].ensemble.unique()):
+        s = paired_h4(r, ens)
+        worst = min(counts(paired_h4(r, ens, d.isoformat()))[0] for d in TEST_DAYS)
+        for row in s.itertuples():
+            exp.append({"ensemble": ens, "symbol": row.symbol, "horizon_ms": row.horizon_ms,
+                        "ci_above_0": bool(row.lo > 0), "ci_below_0": bool(row.hi < 0),
+                        "worst_leave_one_day_out_100ms": worst})
+    exp = pd.DataFrame(exp)
+    by_sym = exp.groupby(["horizon_ms", "symbol"])[["ci_above_0", "ci_below_0"]].sum().reset_index()
+    lodo = (exp.drop_duplicates("ensemble").groupby("worst_leave_one_day_out_100ms").size()
+            .rename("ensembles").reset_index())
+    by_sym.to_csv(out / "three_seed_by_symbol_exploratory.csv", index=False)
+    lodo.to_csv(out / "three_seed_leave_one_day_out_exploratory.csv", index=False)
+
     # ---- seed spread: single seeds, three-seed and nine-seed ensembles
     sp = []
     for (s, hz, t), g in r.groupby(["symbol", "horizon_ms", "training"]):

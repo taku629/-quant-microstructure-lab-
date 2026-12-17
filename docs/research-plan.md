@@ -133,5 +133,9 @@ pipeline; it is **not** enough for general conclusions.
   before each test day, with each day weighted 2^(−age/H) for half-lives of
   2, 4 and 8 days, against equal weights through the same code path and
   against the most recent 4 and 8 days alone.
+* **Phase 12 (done, see [phase12-plan.md](phase12-plan.md), [results-phase12.md](results-phase12.md)).**
+  Seed robustness: Phase 11's CNN refitted with nine seeds, to test whether
+  its recency verdict replicates on new, independent seed ensembles and holds
+  with nine seeds when any one test day is left out.
 * **Later phases (not started; need approval).** Depth beyond L1, other
   venues, larger models. No live trading, ever.

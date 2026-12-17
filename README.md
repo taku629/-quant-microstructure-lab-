@@ -12,11 +12,11 @@ predictability, latency, and transaction costs (simulated, never live).
   [docs/results-phase1.md](docs/results-phase1.md), [phase 2](docs/results-phase2.md),
   [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md), [phase 5](docs/results-phase5.md),
   [phase 6](docs/results-phase6.md), [phase 7](docs/results-phase7.md), [phase 8](docs/results-phase8.md),
-  [phase 9](docs/results-phase9.md), [phase 10](docs/results-phase10.md) and
-  [phase 11](docs/results-phase11.md), including the hypotheses that were
+  [phase 9](docs/results-phase9.md), [phase 10](docs/results-phase10.md),
+  [phase 11](docs/results-phase11.md) and [phase 12](docs/results-phase12.md), including the hypotheses that were
   **not** supported.
 
-**Status: Phase 11 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 12 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -48,6 +48,8 @@ process on one core.
 Phase 11: the same 16 training days with each day weighted by recency
 (half-lives of 2, 4 and 8 days), against equal weights and against the most
 recent days alone.
+Phase 12: Phase 11's CNN refitted with nine seeds instead of three, to measure
+how much of its verdict is the draw of random seeds.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -261,6 +263,23 @@ container (4 cores, 16 GB):
 
 Outputs go to `reports/phase11/`.
 
+### Phase 12
+
+```bash
+pip install -e ".[deep]"
+# needs the Phase 9 panel and cached jobs, and Phase 11's cached H = 4 jobs (see above)
+python scripts/run_phase12.py --stage check                               # networks-only path vs Phase 11, one job
+python scripts/run_phase12.py --stage fit --jobs 4 --mem-gb 13.5          # 64 jobs, CNN with 9 seeds, one core each
+python scripts/run_phase12.py --stage report                              # ensembles, hypotheses, figure
+python scripts/run_phase12.py --stage repro                               # optional: refit one job, compare bit for bit
+```
+
+Measured in our container (4 cores, 16 GB): the fit stage takes 67.2
+CPU-hours (a median of 60 min per job, at most 3.9 GB each; about 24 h with
+three jobs at a time) and stores 5.5 GB of test predictions in the
+git-ignored `data/processed/phase12/`. The report takes a few minutes.
+Outputs go to `reports/phase12/`.
+
 ## Layout
 
 ```
@@ -300,6 +319,7 @@ scripts/run_phase8.py   Phase 8 pipeline (neural networks vs ridge and trees, fo
 scripts/run_phase9.py   Phase 9 pipeline (learning curves over 1-16 training days)
 scripts/run_phase10.py  Phase 10 pipeline (age of the training data; Phase 8 on one core)
 scripts/run_phase11.py  Phase 11 pipeline (recency-weighted training days)
+scripts/run_phase12.py  Phase 12 pipeline (CNN verdicts against the seed draw)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -533,7 +553,7 @@ weighted 2^(−age/H) and compared with equal weights through the same code path
 * The CNN gains 0.28–0.52 pp on 3 of 4 (5–15%). Its point estimate is
   positive on all 4 contracts at all four horizons, but the count of 3 of 4
   drops to 1–2 when any test day but the first is left out, so it is marked
-  fragile.
+  fragile. (Phase 12: with nine seeds it is robust; see below.)
 * Ridge on 8 summary features gains on none (0 of 4). Ridge on the raw
   32-step window gains a little on 1–3 of 4 at every horizon.
 * Keeping the old days at a low weight also beats dropping them: at 100 ms,
@@ -541,6 +561,28 @@ weighted 2^(−age/H) and compared with equal weights through the same code path
   and 3 of 4 for the CNN. The CNN's gap to the trees is unchanged.
 
 Details: [docs/results-phase11.md](docs/results-phase11.md).
+
+## Phase 12 headline (nine CNN seeds, 100 ms)
+
+Both pre-registered hypotheses held. Phase 11's CNN jobs were refitted with
+seeds 0–8; seeds 0–2 reproduce the published networks bit for bit on all 64
+jobs.
+
+* The CNN's recency gain (H = 4 against equal weights) replicates on two new
+  three-seed ensembles, seeds 3-5 and 6-8: CI > 0 on 3 of 4 contracts each,
+  the same three (SOL, LTC, ADA), with gains within 0.07 pp of the published
+  ones.
+* With nine seeds it is 0.29–0.45 pp on those three contracts, and the count
+  stays at 3 of 4 whichever test day is left out. BTC gains 0.11 pp, with an
+  interval that includes zero.
+* Of the 84 three-seed ensembles from the nine seeds, 80 give 3 of 4. The
+  published seeds 0-2 is the only one that drops to 1 of 4 when a test day
+  is left out: Phase 11's fragility was the seed draw, not the effect.
+* A single seed's R² on a day varies by 0.44 pp across seeds at 100 ms, as
+  much as the effect; three seeds cut that to 0.16 pp. Nine seeds add about
+  0.2 pp of R² over three.
+
+Details: [docs/results-phase12.md](docs/results-phase12.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence
