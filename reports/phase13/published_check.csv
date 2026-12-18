@@ -1,0 +1,1153 @@
+symbol,test_date,item,identical
+BTCUSDT,2023-08-01,predictions CNN seed 0,True
+BTCUSDT,2023-08-01,CNN seed 0 best epoch,True
+BTCUSDT,2023-08-01,CNN seed 0 epochs run,True
+BTCUSDT,2023-08-01,R² CNN seed 0,True
+BTCUSDT,2023-08-01,predictions CNN seed 1,True
+BTCUSDT,2023-08-01,CNN seed 1 best epoch,True
+BTCUSDT,2023-08-01,CNN seed 1 epochs run,True
+BTCUSDT,2023-08-01,R² CNN seed 1,True
+BTCUSDT,2023-08-01,predictions CNN seed 2,True
+BTCUSDT,2023-08-01,CNN seed 2 best epoch,True
+BTCUSDT,2023-08-01,CNN seed 2 epochs run,True
+BTCUSDT,2023-08-01,R² CNN seed 2,True
+BTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BTCUSDT,2023-09-01,predictions CNN seed 0,True
+BTCUSDT,2023-09-01,CNN seed 0 best epoch,True
+BTCUSDT,2023-09-01,CNN seed 0 epochs run,True
+BTCUSDT,2023-09-01,R² CNN seed 0,True
+BTCUSDT,2023-09-01,predictions CNN seed 1,True
+BTCUSDT,2023-09-01,CNN seed 1 best epoch,True
+BTCUSDT,2023-09-01,CNN seed 1 epochs run,True
+BTCUSDT,2023-09-01,R² CNN seed 1,True
+BTCUSDT,2023-09-01,predictions CNN seed 2,True
+BTCUSDT,2023-09-01,CNN seed 2 best epoch,True
+BTCUSDT,2023-09-01,CNN seed 2 epochs run,True
+BTCUSDT,2023-09-01,R² CNN seed 2,True
+BTCUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BTCUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BTCUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BTCUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BTCUSDT,2023-10-01,predictions CNN seed 0,True
+BTCUSDT,2023-10-01,CNN seed 0 best epoch,True
+BTCUSDT,2023-10-01,CNN seed 0 epochs run,True
+BTCUSDT,2023-10-01,R² CNN seed 0,True
+BTCUSDT,2023-10-01,predictions CNN seed 1,True
+BTCUSDT,2023-10-01,CNN seed 1 best epoch,True
+BTCUSDT,2023-10-01,CNN seed 1 epochs run,True
+BTCUSDT,2023-10-01,R² CNN seed 1,True
+BTCUSDT,2023-10-01,predictions CNN seed 2,True
+BTCUSDT,2023-10-01,CNN seed 2 best epoch,True
+BTCUSDT,2023-10-01,CNN seed 2 epochs run,True
+BTCUSDT,2023-10-01,R² CNN seed 2,True
+BTCUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BTCUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BTCUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BTCUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BTCUSDT,2023-11-01,predictions CNN seed 0,True
+BTCUSDT,2023-11-01,CNN seed 0 best epoch,True
+BTCUSDT,2023-11-01,CNN seed 0 epochs run,True
+BTCUSDT,2023-11-01,R² CNN seed 0,True
+BTCUSDT,2023-11-01,predictions CNN seed 1,True
+BTCUSDT,2023-11-01,CNN seed 1 best epoch,True
+BTCUSDT,2023-11-01,CNN seed 1 epochs run,True
+BTCUSDT,2023-11-01,R² CNN seed 1,True
+BTCUSDT,2023-11-01,predictions CNN seed 2,True
+BTCUSDT,2023-11-01,CNN seed 2 best epoch,True
+BTCUSDT,2023-11-01,CNN seed 2 epochs run,True
+BTCUSDT,2023-11-01,R² CNN seed 2,True
+BTCUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BTCUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BTCUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BTCUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BTCUSDT,2023-12-01,predictions CNN seed 0,True
+BTCUSDT,2023-12-01,CNN seed 0 best epoch,True
+BTCUSDT,2023-12-01,CNN seed 0 epochs run,True
+BTCUSDT,2023-12-01,R² CNN seed 0,True
+BTCUSDT,2023-12-01,predictions CNN seed 1,True
+BTCUSDT,2023-12-01,CNN seed 1 best epoch,True
+BTCUSDT,2023-12-01,CNN seed 1 epochs run,True
+BTCUSDT,2023-12-01,R² CNN seed 1,True
+BTCUSDT,2023-12-01,predictions CNN seed 2,True
+BTCUSDT,2023-12-01,CNN seed 2 best epoch,True
+BTCUSDT,2023-12-01,CNN seed 2 epochs run,True
+BTCUSDT,2023-12-01,R² CNN seed 2,True
+BTCUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BTCUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BTCUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BTCUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BTCUSDT,2024-01-01,predictions CNN seed 0,True
+BTCUSDT,2024-01-01,CNN seed 0 best epoch,True
+BTCUSDT,2024-01-01,CNN seed 0 epochs run,True
+BTCUSDT,2024-01-01,R² CNN seed 0,True
+BTCUSDT,2024-01-01,predictions CNN seed 1,True
+BTCUSDT,2024-01-01,CNN seed 1 best epoch,True
+BTCUSDT,2024-01-01,CNN seed 1 epochs run,True
+BTCUSDT,2024-01-01,R² CNN seed 1,True
+BTCUSDT,2024-01-01,predictions CNN seed 2,True
+BTCUSDT,2024-01-01,CNN seed 2 best epoch,True
+BTCUSDT,2024-01-01,CNN seed 2 epochs run,True
+BTCUSDT,2024-01-01,R² CNN seed 2,True
+BTCUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BTCUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BTCUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BTCUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BTCUSDT,2024-02-01,predictions CNN seed 0,True
+BTCUSDT,2024-02-01,CNN seed 0 best epoch,True
+BTCUSDT,2024-02-01,CNN seed 0 epochs run,True
+BTCUSDT,2024-02-01,R² CNN seed 0,True
+BTCUSDT,2024-02-01,predictions CNN seed 1,True
+BTCUSDT,2024-02-01,CNN seed 1 best epoch,True
+BTCUSDT,2024-02-01,CNN seed 1 epochs run,True
+BTCUSDT,2024-02-01,R² CNN seed 1,True
+BTCUSDT,2024-02-01,predictions CNN seed 2,True
+BTCUSDT,2024-02-01,CNN seed 2 best epoch,True
+BTCUSDT,2024-02-01,CNN seed 2 epochs run,True
+BTCUSDT,2024-02-01,R² CNN seed 2,True
+BTCUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BTCUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BTCUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BTCUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BTCUSDT,2024-03-01,predictions CNN seed 0,True
+BTCUSDT,2024-03-01,CNN seed 0 best epoch,True
+BTCUSDT,2024-03-01,CNN seed 0 epochs run,True
+BTCUSDT,2024-03-01,R² CNN seed 0,True
+BTCUSDT,2024-03-01,predictions CNN seed 1,True
+BTCUSDT,2024-03-01,CNN seed 1 best epoch,True
+BTCUSDT,2024-03-01,CNN seed 1 epochs run,True
+BTCUSDT,2024-03-01,R² CNN seed 1,True
+BTCUSDT,2024-03-01,predictions CNN seed 2,True
+BTCUSDT,2024-03-01,CNN seed 2 best epoch,True
+BTCUSDT,2024-03-01,CNN seed 2 epochs run,True
+BTCUSDT,2024-03-01,R² CNN seed 2,True
+BTCUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BTCUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BTCUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BTCUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ETHUSDT,2023-08-01,predictions CNN seed 0,True
+ETHUSDT,2023-08-01,CNN seed 0 best epoch,True
+ETHUSDT,2023-08-01,CNN seed 0 epochs run,True
+ETHUSDT,2023-08-01,R² CNN seed 0,True
+ETHUSDT,2023-08-01,predictions CNN seed 1,True
+ETHUSDT,2023-08-01,CNN seed 1 best epoch,True
+ETHUSDT,2023-08-01,CNN seed 1 epochs run,True
+ETHUSDT,2023-08-01,R² CNN seed 1,True
+ETHUSDT,2023-08-01,predictions CNN seed 2,True
+ETHUSDT,2023-08-01,CNN seed 2 best epoch,True
+ETHUSDT,2023-08-01,CNN seed 2 epochs run,True
+ETHUSDT,2023-08-01,R² CNN seed 2,True
+ETHUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ETHUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ETHUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ETHUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ETHUSDT,2023-09-01,predictions CNN seed 0,True
+ETHUSDT,2023-09-01,CNN seed 0 best epoch,True
+ETHUSDT,2023-09-01,CNN seed 0 epochs run,True
+ETHUSDT,2023-09-01,R² CNN seed 0,True
+ETHUSDT,2023-09-01,predictions CNN seed 1,True
+ETHUSDT,2023-09-01,CNN seed 1 best epoch,True
+ETHUSDT,2023-09-01,CNN seed 1 epochs run,True
+ETHUSDT,2023-09-01,R² CNN seed 1,True
+ETHUSDT,2023-09-01,predictions CNN seed 2,True
+ETHUSDT,2023-09-01,CNN seed 2 best epoch,True
+ETHUSDT,2023-09-01,CNN seed 2 epochs run,True
+ETHUSDT,2023-09-01,R² CNN seed 2,True
+ETHUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ETHUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ETHUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ETHUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ETHUSDT,2023-10-01,predictions CNN seed 0,True
+ETHUSDT,2023-10-01,CNN seed 0 best epoch,True
+ETHUSDT,2023-10-01,CNN seed 0 epochs run,True
+ETHUSDT,2023-10-01,R² CNN seed 0,True
+ETHUSDT,2023-10-01,predictions CNN seed 1,True
+ETHUSDT,2023-10-01,CNN seed 1 best epoch,True
+ETHUSDT,2023-10-01,CNN seed 1 epochs run,True
+ETHUSDT,2023-10-01,R² CNN seed 1,True
+ETHUSDT,2023-10-01,predictions CNN seed 2,True
+ETHUSDT,2023-10-01,CNN seed 2 best epoch,True
+ETHUSDT,2023-10-01,CNN seed 2 epochs run,True
+ETHUSDT,2023-10-01,R² CNN seed 2,True
+ETHUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ETHUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ETHUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ETHUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ETHUSDT,2023-11-01,predictions CNN seed 0,True
+ETHUSDT,2023-11-01,CNN seed 0 best epoch,True
+ETHUSDT,2023-11-01,CNN seed 0 epochs run,True
+ETHUSDT,2023-11-01,R² CNN seed 0,True
+ETHUSDT,2023-11-01,predictions CNN seed 1,True
+ETHUSDT,2023-11-01,CNN seed 1 best epoch,True
+ETHUSDT,2023-11-01,CNN seed 1 epochs run,True
+ETHUSDT,2023-11-01,R² CNN seed 1,True
+ETHUSDT,2023-11-01,predictions CNN seed 2,True
+ETHUSDT,2023-11-01,CNN seed 2 best epoch,True
+ETHUSDT,2023-11-01,CNN seed 2 epochs run,True
+ETHUSDT,2023-11-01,R² CNN seed 2,True
+ETHUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ETHUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ETHUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ETHUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ETHUSDT,2023-12-01,predictions CNN seed 0,True
+ETHUSDT,2023-12-01,CNN seed 0 best epoch,True
+ETHUSDT,2023-12-01,CNN seed 0 epochs run,True
+ETHUSDT,2023-12-01,R² CNN seed 0,True
+ETHUSDT,2023-12-01,predictions CNN seed 1,True
+ETHUSDT,2023-12-01,CNN seed 1 best epoch,True
+ETHUSDT,2023-12-01,CNN seed 1 epochs run,True
+ETHUSDT,2023-12-01,R² CNN seed 1,True
+ETHUSDT,2023-12-01,predictions CNN seed 2,True
+ETHUSDT,2023-12-01,CNN seed 2 best epoch,True
+ETHUSDT,2023-12-01,CNN seed 2 epochs run,True
+ETHUSDT,2023-12-01,R² CNN seed 2,True
+ETHUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ETHUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ETHUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ETHUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ETHUSDT,2024-01-01,predictions CNN seed 0,True
+ETHUSDT,2024-01-01,CNN seed 0 best epoch,True
+ETHUSDT,2024-01-01,CNN seed 0 epochs run,True
+ETHUSDT,2024-01-01,R² CNN seed 0,True
+ETHUSDT,2024-01-01,predictions CNN seed 1,True
+ETHUSDT,2024-01-01,CNN seed 1 best epoch,True
+ETHUSDT,2024-01-01,CNN seed 1 epochs run,True
+ETHUSDT,2024-01-01,R² CNN seed 1,True
+ETHUSDT,2024-01-01,predictions CNN seed 2,True
+ETHUSDT,2024-01-01,CNN seed 2 best epoch,True
+ETHUSDT,2024-01-01,CNN seed 2 epochs run,True
+ETHUSDT,2024-01-01,R² CNN seed 2,True
+ETHUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ETHUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ETHUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ETHUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ETHUSDT,2024-02-01,predictions CNN seed 0,True
+ETHUSDT,2024-02-01,CNN seed 0 best epoch,True
+ETHUSDT,2024-02-01,CNN seed 0 epochs run,True
+ETHUSDT,2024-02-01,R² CNN seed 0,True
+ETHUSDT,2024-02-01,predictions CNN seed 1,True
+ETHUSDT,2024-02-01,CNN seed 1 best epoch,True
+ETHUSDT,2024-02-01,CNN seed 1 epochs run,True
+ETHUSDT,2024-02-01,R² CNN seed 1,True
+ETHUSDT,2024-02-01,predictions CNN seed 2,True
+ETHUSDT,2024-02-01,CNN seed 2 best epoch,True
+ETHUSDT,2024-02-01,CNN seed 2 epochs run,True
+ETHUSDT,2024-02-01,R² CNN seed 2,True
+ETHUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ETHUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ETHUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ETHUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ETHUSDT,2024-03-01,predictions CNN seed 0,True
+ETHUSDT,2024-03-01,CNN seed 0 best epoch,True
+ETHUSDT,2024-03-01,CNN seed 0 epochs run,True
+ETHUSDT,2024-03-01,R² CNN seed 0,True
+ETHUSDT,2024-03-01,predictions CNN seed 1,True
+ETHUSDT,2024-03-01,CNN seed 1 best epoch,True
+ETHUSDT,2024-03-01,CNN seed 1 epochs run,True
+ETHUSDT,2024-03-01,R² CNN seed 1,True
+ETHUSDT,2024-03-01,predictions CNN seed 2,True
+ETHUSDT,2024-03-01,CNN seed 2 best epoch,True
+ETHUSDT,2024-03-01,CNN seed 2 epochs run,True
+ETHUSDT,2024-03-01,R² CNN seed 2,True
+ETHUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ETHUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ETHUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ETHUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BNBUSDT,2023-08-01,predictions CNN seed 0,True
+BNBUSDT,2023-08-01,CNN seed 0 best epoch,True
+BNBUSDT,2023-08-01,CNN seed 0 epochs run,True
+BNBUSDT,2023-08-01,R² CNN seed 0,True
+BNBUSDT,2023-08-01,predictions CNN seed 1,True
+BNBUSDT,2023-08-01,CNN seed 1 best epoch,True
+BNBUSDT,2023-08-01,CNN seed 1 epochs run,True
+BNBUSDT,2023-08-01,R² CNN seed 1,True
+BNBUSDT,2023-08-01,predictions CNN seed 2,True
+BNBUSDT,2023-08-01,CNN seed 2 best epoch,True
+BNBUSDT,2023-08-01,CNN seed 2 epochs run,True
+BNBUSDT,2023-08-01,R² CNN seed 2,True
+BNBUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BNBUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BNBUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BNBUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BNBUSDT,2023-09-01,predictions CNN seed 0,True
+BNBUSDT,2023-09-01,CNN seed 0 best epoch,True
+BNBUSDT,2023-09-01,CNN seed 0 epochs run,True
+BNBUSDT,2023-09-01,R² CNN seed 0,True
+BNBUSDT,2023-09-01,predictions CNN seed 1,True
+BNBUSDT,2023-09-01,CNN seed 1 best epoch,True
+BNBUSDT,2023-09-01,CNN seed 1 epochs run,True
+BNBUSDT,2023-09-01,R² CNN seed 1,True
+BNBUSDT,2023-09-01,predictions CNN seed 2,True
+BNBUSDT,2023-09-01,CNN seed 2 best epoch,True
+BNBUSDT,2023-09-01,CNN seed 2 epochs run,True
+BNBUSDT,2023-09-01,R² CNN seed 2,True
+BNBUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BNBUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BNBUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BNBUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BNBUSDT,2023-10-01,predictions CNN seed 0,True
+BNBUSDT,2023-10-01,CNN seed 0 best epoch,True
+BNBUSDT,2023-10-01,CNN seed 0 epochs run,True
+BNBUSDT,2023-10-01,R² CNN seed 0,True
+BNBUSDT,2023-10-01,predictions CNN seed 1,True
+BNBUSDT,2023-10-01,CNN seed 1 best epoch,True
+BNBUSDT,2023-10-01,CNN seed 1 epochs run,True
+BNBUSDT,2023-10-01,R² CNN seed 1,True
+BNBUSDT,2023-10-01,predictions CNN seed 2,True
+BNBUSDT,2023-10-01,CNN seed 2 best epoch,True
+BNBUSDT,2023-10-01,CNN seed 2 epochs run,True
+BNBUSDT,2023-10-01,R² CNN seed 2,True
+BNBUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BNBUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BNBUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BNBUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BNBUSDT,2023-11-01,predictions CNN seed 0,True
+BNBUSDT,2023-11-01,CNN seed 0 best epoch,True
+BNBUSDT,2023-11-01,CNN seed 0 epochs run,True
+BNBUSDT,2023-11-01,R² CNN seed 0,True
+BNBUSDT,2023-11-01,predictions CNN seed 1,True
+BNBUSDT,2023-11-01,CNN seed 1 best epoch,True
+BNBUSDT,2023-11-01,CNN seed 1 epochs run,True
+BNBUSDT,2023-11-01,R² CNN seed 1,True
+BNBUSDT,2023-11-01,predictions CNN seed 2,True
+BNBUSDT,2023-11-01,CNN seed 2 best epoch,True
+BNBUSDT,2023-11-01,CNN seed 2 epochs run,True
+BNBUSDT,2023-11-01,R² CNN seed 2,True
+BNBUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BNBUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BNBUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BNBUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BNBUSDT,2023-12-01,predictions CNN seed 0,True
+BNBUSDT,2023-12-01,CNN seed 0 best epoch,True
+BNBUSDT,2023-12-01,CNN seed 0 epochs run,True
+BNBUSDT,2023-12-01,R² CNN seed 0,True
+BNBUSDT,2023-12-01,predictions CNN seed 1,True
+BNBUSDT,2023-12-01,CNN seed 1 best epoch,True
+BNBUSDT,2023-12-01,CNN seed 1 epochs run,True
+BNBUSDT,2023-12-01,R² CNN seed 1,True
+BNBUSDT,2023-12-01,predictions CNN seed 2,True
+BNBUSDT,2023-12-01,CNN seed 2 best epoch,True
+BNBUSDT,2023-12-01,CNN seed 2 epochs run,True
+BNBUSDT,2023-12-01,R² CNN seed 2,True
+BNBUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BNBUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BNBUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BNBUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BNBUSDT,2024-01-01,predictions CNN seed 0,True
+BNBUSDT,2024-01-01,CNN seed 0 best epoch,True
+BNBUSDT,2024-01-01,CNN seed 0 epochs run,True
+BNBUSDT,2024-01-01,R² CNN seed 0,True
+BNBUSDT,2024-01-01,predictions CNN seed 1,True
+BNBUSDT,2024-01-01,CNN seed 1 best epoch,True
+BNBUSDT,2024-01-01,CNN seed 1 epochs run,True
+BNBUSDT,2024-01-01,R² CNN seed 1,True
+BNBUSDT,2024-01-01,predictions CNN seed 2,True
+BNBUSDT,2024-01-01,CNN seed 2 best epoch,True
+BNBUSDT,2024-01-01,CNN seed 2 epochs run,True
+BNBUSDT,2024-01-01,R² CNN seed 2,True
+BNBUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BNBUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BNBUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BNBUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BNBUSDT,2024-02-01,predictions CNN seed 0,True
+BNBUSDT,2024-02-01,CNN seed 0 best epoch,True
+BNBUSDT,2024-02-01,CNN seed 0 epochs run,True
+BNBUSDT,2024-02-01,R² CNN seed 0,True
+BNBUSDT,2024-02-01,predictions CNN seed 1,True
+BNBUSDT,2024-02-01,CNN seed 1 best epoch,True
+BNBUSDT,2024-02-01,CNN seed 1 epochs run,True
+BNBUSDT,2024-02-01,R² CNN seed 1,True
+BNBUSDT,2024-02-01,predictions CNN seed 2,True
+BNBUSDT,2024-02-01,CNN seed 2 best epoch,True
+BNBUSDT,2024-02-01,CNN seed 2 epochs run,True
+BNBUSDT,2024-02-01,R² CNN seed 2,True
+BNBUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BNBUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BNBUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BNBUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+BNBUSDT,2024-03-01,predictions CNN seed 0,True
+BNBUSDT,2024-03-01,CNN seed 0 best epoch,True
+BNBUSDT,2024-03-01,CNN seed 0 epochs run,True
+BNBUSDT,2024-03-01,R² CNN seed 0,True
+BNBUSDT,2024-03-01,predictions CNN seed 1,True
+BNBUSDT,2024-03-01,CNN seed 1 best epoch,True
+BNBUSDT,2024-03-01,CNN seed 1 epochs run,True
+BNBUSDT,2024-03-01,R² CNN seed 1,True
+BNBUSDT,2024-03-01,predictions CNN seed 2,True
+BNBUSDT,2024-03-01,CNN seed 2 best epoch,True
+BNBUSDT,2024-03-01,CNN seed 2 epochs run,True
+BNBUSDT,2024-03-01,R² CNN seed 2,True
+BNBUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BNBUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BNBUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BNBUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+SOLUSDT,2023-08-01,predictions CNN seed 0,True
+SOLUSDT,2023-08-01,CNN seed 0 best epoch,True
+SOLUSDT,2023-08-01,CNN seed 0 epochs run,True
+SOLUSDT,2023-08-01,R² CNN seed 0,True
+SOLUSDT,2023-08-01,predictions CNN seed 1,True
+SOLUSDT,2023-08-01,CNN seed 1 best epoch,True
+SOLUSDT,2023-08-01,CNN seed 1 epochs run,True
+SOLUSDT,2023-08-01,R² CNN seed 1,True
+SOLUSDT,2023-08-01,predictions CNN seed 2,True
+SOLUSDT,2023-08-01,CNN seed 2 best epoch,True
+SOLUSDT,2023-08-01,CNN seed 2 epochs run,True
+SOLUSDT,2023-08-01,R² CNN seed 2,True
+SOLUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+SOLUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+SOLUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+SOLUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+SOLUSDT,2023-09-01,predictions CNN seed 0,True
+SOLUSDT,2023-09-01,CNN seed 0 best epoch,True
+SOLUSDT,2023-09-01,CNN seed 0 epochs run,True
+SOLUSDT,2023-09-01,R² CNN seed 0,True
+SOLUSDT,2023-09-01,predictions CNN seed 1,True
+SOLUSDT,2023-09-01,CNN seed 1 best epoch,True
+SOLUSDT,2023-09-01,CNN seed 1 epochs run,True
+SOLUSDT,2023-09-01,R² CNN seed 1,True
+SOLUSDT,2023-09-01,predictions CNN seed 2,True
+SOLUSDT,2023-09-01,CNN seed 2 best epoch,True
+SOLUSDT,2023-09-01,CNN seed 2 epochs run,True
+SOLUSDT,2023-09-01,R² CNN seed 2,True
+SOLUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+SOLUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+SOLUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+SOLUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+SOLUSDT,2023-10-01,predictions CNN seed 0,True
+SOLUSDT,2023-10-01,CNN seed 0 best epoch,True
+SOLUSDT,2023-10-01,CNN seed 0 epochs run,True
+SOLUSDT,2023-10-01,R² CNN seed 0,True
+SOLUSDT,2023-10-01,predictions CNN seed 1,True
+SOLUSDT,2023-10-01,CNN seed 1 best epoch,True
+SOLUSDT,2023-10-01,CNN seed 1 epochs run,True
+SOLUSDT,2023-10-01,R² CNN seed 1,True
+SOLUSDT,2023-10-01,predictions CNN seed 2,True
+SOLUSDT,2023-10-01,CNN seed 2 best epoch,True
+SOLUSDT,2023-10-01,CNN seed 2 epochs run,True
+SOLUSDT,2023-10-01,R² CNN seed 2,True
+SOLUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+SOLUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+SOLUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+SOLUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+SOLUSDT,2023-11-01,predictions CNN seed 0,True
+SOLUSDT,2023-11-01,CNN seed 0 best epoch,True
+SOLUSDT,2023-11-01,CNN seed 0 epochs run,True
+SOLUSDT,2023-11-01,R² CNN seed 0,True
+SOLUSDT,2023-11-01,predictions CNN seed 1,True
+SOLUSDT,2023-11-01,CNN seed 1 best epoch,True
+SOLUSDT,2023-11-01,CNN seed 1 epochs run,True
+SOLUSDT,2023-11-01,R² CNN seed 1,True
+SOLUSDT,2023-11-01,predictions CNN seed 2,True
+SOLUSDT,2023-11-01,CNN seed 2 best epoch,True
+SOLUSDT,2023-11-01,CNN seed 2 epochs run,True
+SOLUSDT,2023-11-01,R² CNN seed 2,True
+SOLUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+SOLUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+SOLUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+SOLUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+SOLUSDT,2023-12-01,predictions CNN seed 0,True
+SOLUSDT,2023-12-01,CNN seed 0 best epoch,True
+SOLUSDT,2023-12-01,CNN seed 0 epochs run,True
+SOLUSDT,2023-12-01,R² CNN seed 0,True
+SOLUSDT,2023-12-01,predictions CNN seed 1,True
+SOLUSDT,2023-12-01,CNN seed 1 best epoch,True
+SOLUSDT,2023-12-01,CNN seed 1 epochs run,True
+SOLUSDT,2023-12-01,R² CNN seed 1,True
+SOLUSDT,2023-12-01,predictions CNN seed 2,True
+SOLUSDT,2023-12-01,CNN seed 2 best epoch,True
+SOLUSDT,2023-12-01,CNN seed 2 epochs run,True
+SOLUSDT,2023-12-01,R² CNN seed 2,True
+SOLUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+SOLUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+SOLUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+SOLUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+SOLUSDT,2024-01-01,predictions CNN seed 0,True
+SOLUSDT,2024-01-01,CNN seed 0 best epoch,True
+SOLUSDT,2024-01-01,CNN seed 0 epochs run,True
+SOLUSDT,2024-01-01,R² CNN seed 0,True
+SOLUSDT,2024-01-01,predictions CNN seed 1,True
+SOLUSDT,2024-01-01,CNN seed 1 best epoch,True
+SOLUSDT,2024-01-01,CNN seed 1 epochs run,True
+SOLUSDT,2024-01-01,R² CNN seed 1,True
+SOLUSDT,2024-01-01,predictions CNN seed 2,True
+SOLUSDT,2024-01-01,CNN seed 2 best epoch,True
+SOLUSDT,2024-01-01,CNN seed 2 epochs run,True
+SOLUSDT,2024-01-01,R² CNN seed 2,True
+SOLUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+SOLUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+SOLUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+SOLUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+SOLUSDT,2024-02-01,predictions CNN seed 0,True
+SOLUSDT,2024-02-01,CNN seed 0 best epoch,True
+SOLUSDT,2024-02-01,CNN seed 0 epochs run,True
+SOLUSDT,2024-02-01,R² CNN seed 0,True
+SOLUSDT,2024-02-01,predictions CNN seed 1,True
+SOLUSDT,2024-02-01,CNN seed 1 best epoch,True
+SOLUSDT,2024-02-01,CNN seed 1 epochs run,True
+SOLUSDT,2024-02-01,R² CNN seed 1,True
+SOLUSDT,2024-02-01,predictions CNN seed 2,True
+SOLUSDT,2024-02-01,CNN seed 2 best epoch,True
+SOLUSDT,2024-02-01,CNN seed 2 epochs run,True
+SOLUSDT,2024-02-01,R² CNN seed 2,True
+SOLUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+SOLUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+SOLUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+SOLUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+SOLUSDT,2024-03-01,predictions CNN seed 0,True
+SOLUSDT,2024-03-01,CNN seed 0 best epoch,True
+SOLUSDT,2024-03-01,CNN seed 0 epochs run,True
+SOLUSDT,2024-03-01,R² CNN seed 0,True
+SOLUSDT,2024-03-01,predictions CNN seed 1,True
+SOLUSDT,2024-03-01,CNN seed 1 best epoch,True
+SOLUSDT,2024-03-01,CNN seed 1 epochs run,True
+SOLUSDT,2024-03-01,R² CNN seed 1,True
+SOLUSDT,2024-03-01,predictions CNN seed 2,True
+SOLUSDT,2024-03-01,CNN seed 2 best epoch,True
+SOLUSDT,2024-03-01,CNN seed 2 epochs run,True
+SOLUSDT,2024-03-01,R² CNN seed 2,True
+SOLUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+SOLUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+SOLUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+SOLUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+XRPUSDT,2023-08-01,predictions CNN seed 0,True
+XRPUSDT,2023-08-01,CNN seed 0 best epoch,True
+XRPUSDT,2023-08-01,CNN seed 0 epochs run,True
+XRPUSDT,2023-08-01,R² CNN seed 0,True
+XRPUSDT,2023-08-01,predictions CNN seed 1,True
+XRPUSDT,2023-08-01,CNN seed 1 best epoch,True
+XRPUSDT,2023-08-01,CNN seed 1 epochs run,True
+XRPUSDT,2023-08-01,R² CNN seed 1,True
+XRPUSDT,2023-08-01,predictions CNN seed 2,True
+XRPUSDT,2023-08-01,CNN seed 2 best epoch,True
+XRPUSDT,2023-08-01,CNN seed 2 epochs run,True
+XRPUSDT,2023-08-01,R² CNN seed 2,True
+XRPUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+XRPUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+XRPUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+XRPUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+XRPUSDT,2023-09-01,predictions CNN seed 0,True
+XRPUSDT,2023-09-01,CNN seed 0 best epoch,True
+XRPUSDT,2023-09-01,CNN seed 0 epochs run,True
+XRPUSDT,2023-09-01,R² CNN seed 0,True
+XRPUSDT,2023-09-01,predictions CNN seed 1,True
+XRPUSDT,2023-09-01,CNN seed 1 best epoch,True
+XRPUSDT,2023-09-01,CNN seed 1 epochs run,True
+XRPUSDT,2023-09-01,R² CNN seed 1,True
+XRPUSDT,2023-09-01,predictions CNN seed 2,True
+XRPUSDT,2023-09-01,CNN seed 2 best epoch,True
+XRPUSDT,2023-09-01,CNN seed 2 epochs run,True
+XRPUSDT,2023-09-01,R² CNN seed 2,True
+XRPUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+XRPUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+XRPUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+XRPUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+XRPUSDT,2023-10-01,predictions CNN seed 0,True
+XRPUSDT,2023-10-01,CNN seed 0 best epoch,True
+XRPUSDT,2023-10-01,CNN seed 0 epochs run,True
+XRPUSDT,2023-10-01,R² CNN seed 0,True
+XRPUSDT,2023-10-01,predictions CNN seed 1,True
+XRPUSDT,2023-10-01,CNN seed 1 best epoch,True
+XRPUSDT,2023-10-01,CNN seed 1 epochs run,True
+XRPUSDT,2023-10-01,R² CNN seed 1,True
+XRPUSDT,2023-10-01,predictions CNN seed 2,True
+XRPUSDT,2023-10-01,CNN seed 2 best epoch,True
+XRPUSDT,2023-10-01,CNN seed 2 epochs run,True
+XRPUSDT,2023-10-01,R² CNN seed 2,True
+XRPUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+XRPUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+XRPUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+XRPUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+XRPUSDT,2023-11-01,predictions CNN seed 0,True
+XRPUSDT,2023-11-01,CNN seed 0 best epoch,True
+XRPUSDT,2023-11-01,CNN seed 0 epochs run,True
+XRPUSDT,2023-11-01,R² CNN seed 0,True
+XRPUSDT,2023-11-01,predictions CNN seed 1,True
+XRPUSDT,2023-11-01,CNN seed 1 best epoch,True
+XRPUSDT,2023-11-01,CNN seed 1 epochs run,True
+XRPUSDT,2023-11-01,R² CNN seed 1,True
+XRPUSDT,2023-11-01,predictions CNN seed 2,True
+XRPUSDT,2023-11-01,CNN seed 2 best epoch,True
+XRPUSDT,2023-11-01,CNN seed 2 epochs run,True
+XRPUSDT,2023-11-01,R² CNN seed 2,True
+XRPUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+XRPUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+XRPUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+XRPUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+XRPUSDT,2023-12-01,predictions CNN seed 0,True
+XRPUSDT,2023-12-01,CNN seed 0 best epoch,True
+XRPUSDT,2023-12-01,CNN seed 0 epochs run,True
+XRPUSDT,2023-12-01,R² CNN seed 0,True
+XRPUSDT,2023-12-01,predictions CNN seed 1,True
+XRPUSDT,2023-12-01,CNN seed 1 best epoch,True
+XRPUSDT,2023-12-01,CNN seed 1 epochs run,True
+XRPUSDT,2023-12-01,R² CNN seed 1,True
+XRPUSDT,2023-12-01,predictions CNN seed 2,True
+XRPUSDT,2023-12-01,CNN seed 2 best epoch,True
+XRPUSDT,2023-12-01,CNN seed 2 epochs run,True
+XRPUSDT,2023-12-01,R² CNN seed 2,True
+XRPUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+XRPUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+XRPUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+XRPUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+XRPUSDT,2024-01-01,predictions CNN seed 0,True
+XRPUSDT,2024-01-01,CNN seed 0 best epoch,True
+XRPUSDT,2024-01-01,CNN seed 0 epochs run,True
+XRPUSDT,2024-01-01,R² CNN seed 0,True
+XRPUSDT,2024-01-01,predictions CNN seed 1,True
+XRPUSDT,2024-01-01,CNN seed 1 best epoch,True
+XRPUSDT,2024-01-01,CNN seed 1 epochs run,True
+XRPUSDT,2024-01-01,R² CNN seed 1,True
+XRPUSDT,2024-01-01,predictions CNN seed 2,True
+XRPUSDT,2024-01-01,CNN seed 2 best epoch,True
+XRPUSDT,2024-01-01,CNN seed 2 epochs run,True
+XRPUSDT,2024-01-01,R² CNN seed 2,True
+XRPUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+XRPUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+XRPUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+XRPUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+XRPUSDT,2024-02-01,predictions CNN seed 0,True
+XRPUSDT,2024-02-01,CNN seed 0 best epoch,True
+XRPUSDT,2024-02-01,CNN seed 0 epochs run,True
+XRPUSDT,2024-02-01,R² CNN seed 0,True
+XRPUSDT,2024-02-01,predictions CNN seed 1,True
+XRPUSDT,2024-02-01,CNN seed 1 best epoch,True
+XRPUSDT,2024-02-01,CNN seed 1 epochs run,True
+XRPUSDT,2024-02-01,R² CNN seed 1,True
+XRPUSDT,2024-02-01,predictions CNN seed 2,True
+XRPUSDT,2024-02-01,CNN seed 2 best epoch,True
+XRPUSDT,2024-02-01,CNN seed 2 epochs run,True
+XRPUSDT,2024-02-01,R² CNN seed 2,True
+XRPUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+XRPUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+XRPUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+XRPUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+XRPUSDT,2024-03-01,predictions CNN seed 0,True
+XRPUSDT,2024-03-01,CNN seed 0 best epoch,True
+XRPUSDT,2024-03-01,CNN seed 0 epochs run,True
+XRPUSDT,2024-03-01,R² CNN seed 0,True
+XRPUSDT,2024-03-01,predictions CNN seed 1,True
+XRPUSDT,2024-03-01,CNN seed 1 best epoch,True
+XRPUSDT,2024-03-01,CNN seed 1 epochs run,True
+XRPUSDT,2024-03-01,R² CNN seed 1,True
+XRPUSDT,2024-03-01,predictions CNN seed 2,True
+XRPUSDT,2024-03-01,CNN seed 2 best epoch,True
+XRPUSDT,2024-03-01,CNN seed 2 epochs run,True
+XRPUSDT,2024-03-01,R² CNN seed 2,True
+XRPUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+XRPUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+XRPUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+XRPUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+DOGEUSDT,2023-08-01,predictions CNN seed 0,True
+DOGEUSDT,2023-08-01,CNN seed 0 best epoch,True
+DOGEUSDT,2023-08-01,CNN seed 0 epochs run,True
+DOGEUSDT,2023-08-01,R² CNN seed 0,True
+DOGEUSDT,2023-08-01,predictions CNN seed 1,True
+DOGEUSDT,2023-08-01,CNN seed 1 best epoch,True
+DOGEUSDT,2023-08-01,CNN seed 1 epochs run,True
+DOGEUSDT,2023-08-01,R² CNN seed 1,True
+DOGEUSDT,2023-08-01,predictions CNN seed 2,True
+DOGEUSDT,2023-08-01,CNN seed 2 best epoch,True
+DOGEUSDT,2023-08-01,CNN seed 2 epochs run,True
+DOGEUSDT,2023-08-01,R² CNN seed 2,True
+DOGEUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+DOGEUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+DOGEUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+DOGEUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+DOGEUSDT,2023-09-01,predictions CNN seed 0,True
+DOGEUSDT,2023-09-01,CNN seed 0 best epoch,True
+DOGEUSDT,2023-09-01,CNN seed 0 epochs run,True
+DOGEUSDT,2023-09-01,R² CNN seed 0,True
+DOGEUSDT,2023-09-01,predictions CNN seed 1,True
+DOGEUSDT,2023-09-01,CNN seed 1 best epoch,True
+DOGEUSDT,2023-09-01,CNN seed 1 epochs run,True
+DOGEUSDT,2023-09-01,R² CNN seed 1,True
+DOGEUSDT,2023-09-01,predictions CNN seed 2,True
+DOGEUSDT,2023-09-01,CNN seed 2 best epoch,True
+DOGEUSDT,2023-09-01,CNN seed 2 epochs run,True
+DOGEUSDT,2023-09-01,R² CNN seed 2,True
+DOGEUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+DOGEUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+DOGEUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+DOGEUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+DOGEUSDT,2023-10-01,predictions CNN seed 0,True
+DOGEUSDT,2023-10-01,CNN seed 0 best epoch,True
+DOGEUSDT,2023-10-01,CNN seed 0 epochs run,True
+DOGEUSDT,2023-10-01,R² CNN seed 0,True
+DOGEUSDT,2023-10-01,predictions CNN seed 1,True
+DOGEUSDT,2023-10-01,CNN seed 1 best epoch,True
+DOGEUSDT,2023-10-01,CNN seed 1 epochs run,True
+DOGEUSDT,2023-10-01,R² CNN seed 1,True
+DOGEUSDT,2023-10-01,predictions CNN seed 2,True
+DOGEUSDT,2023-10-01,CNN seed 2 best epoch,True
+DOGEUSDT,2023-10-01,CNN seed 2 epochs run,True
+DOGEUSDT,2023-10-01,R² CNN seed 2,True
+DOGEUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+DOGEUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+DOGEUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+DOGEUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+DOGEUSDT,2023-11-01,predictions CNN seed 0,True
+DOGEUSDT,2023-11-01,CNN seed 0 best epoch,True
+DOGEUSDT,2023-11-01,CNN seed 0 epochs run,True
+DOGEUSDT,2023-11-01,R² CNN seed 0,True
+DOGEUSDT,2023-11-01,predictions CNN seed 1,True
+DOGEUSDT,2023-11-01,CNN seed 1 best epoch,True
+DOGEUSDT,2023-11-01,CNN seed 1 epochs run,True
+DOGEUSDT,2023-11-01,R² CNN seed 1,True
+DOGEUSDT,2023-11-01,predictions CNN seed 2,True
+DOGEUSDT,2023-11-01,CNN seed 2 best epoch,True
+DOGEUSDT,2023-11-01,CNN seed 2 epochs run,True
+DOGEUSDT,2023-11-01,R² CNN seed 2,True
+DOGEUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+DOGEUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+DOGEUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+DOGEUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+DOGEUSDT,2023-12-01,predictions CNN seed 0,True
+DOGEUSDT,2023-12-01,CNN seed 0 best epoch,True
+DOGEUSDT,2023-12-01,CNN seed 0 epochs run,True
+DOGEUSDT,2023-12-01,R² CNN seed 0,True
+DOGEUSDT,2023-12-01,predictions CNN seed 1,True
+DOGEUSDT,2023-12-01,CNN seed 1 best epoch,True
+DOGEUSDT,2023-12-01,CNN seed 1 epochs run,True
+DOGEUSDT,2023-12-01,R² CNN seed 1,True
+DOGEUSDT,2023-12-01,predictions CNN seed 2,True
+DOGEUSDT,2023-12-01,CNN seed 2 best epoch,True
+DOGEUSDT,2023-12-01,CNN seed 2 epochs run,True
+DOGEUSDT,2023-12-01,R² CNN seed 2,True
+DOGEUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+DOGEUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+DOGEUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+DOGEUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+DOGEUSDT,2024-01-01,predictions CNN seed 0,True
+DOGEUSDT,2024-01-01,CNN seed 0 best epoch,True
+DOGEUSDT,2024-01-01,CNN seed 0 epochs run,True
+DOGEUSDT,2024-01-01,R² CNN seed 0,True
+DOGEUSDT,2024-01-01,predictions CNN seed 1,True
+DOGEUSDT,2024-01-01,CNN seed 1 best epoch,True
+DOGEUSDT,2024-01-01,CNN seed 1 epochs run,True
+DOGEUSDT,2024-01-01,R² CNN seed 1,True
+DOGEUSDT,2024-01-01,predictions CNN seed 2,True
+DOGEUSDT,2024-01-01,CNN seed 2 best epoch,True
+DOGEUSDT,2024-01-01,CNN seed 2 epochs run,True
+DOGEUSDT,2024-01-01,R² CNN seed 2,True
+DOGEUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+DOGEUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+DOGEUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+DOGEUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+DOGEUSDT,2024-02-01,predictions CNN seed 0,True
+DOGEUSDT,2024-02-01,CNN seed 0 best epoch,True
+DOGEUSDT,2024-02-01,CNN seed 0 epochs run,True
+DOGEUSDT,2024-02-01,R² CNN seed 0,True
+DOGEUSDT,2024-02-01,predictions CNN seed 1,True
+DOGEUSDT,2024-02-01,CNN seed 1 best epoch,True
+DOGEUSDT,2024-02-01,CNN seed 1 epochs run,True
+DOGEUSDT,2024-02-01,R² CNN seed 1,True
+DOGEUSDT,2024-02-01,predictions CNN seed 2,True
+DOGEUSDT,2024-02-01,CNN seed 2 best epoch,True
+DOGEUSDT,2024-02-01,CNN seed 2 epochs run,True
+DOGEUSDT,2024-02-01,R² CNN seed 2,True
+DOGEUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+DOGEUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+DOGEUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+DOGEUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+DOGEUSDT,2024-03-01,predictions CNN seed 0,True
+DOGEUSDT,2024-03-01,CNN seed 0 best epoch,True
+DOGEUSDT,2024-03-01,CNN seed 0 epochs run,True
+DOGEUSDT,2024-03-01,R² CNN seed 0,True
+DOGEUSDT,2024-03-01,predictions CNN seed 1,True
+DOGEUSDT,2024-03-01,CNN seed 1 best epoch,True
+DOGEUSDT,2024-03-01,CNN seed 1 epochs run,True
+DOGEUSDT,2024-03-01,R² CNN seed 1,True
+DOGEUSDT,2024-03-01,predictions CNN seed 2,True
+DOGEUSDT,2024-03-01,CNN seed 2 best epoch,True
+DOGEUSDT,2024-03-01,CNN seed 2 epochs run,True
+DOGEUSDT,2024-03-01,R² CNN seed 2,True
+DOGEUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+DOGEUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+DOGEUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+DOGEUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ADAUSDT,2023-08-01,predictions CNN seed 0,True
+ADAUSDT,2023-08-01,CNN seed 0 best epoch,True
+ADAUSDT,2023-08-01,CNN seed 0 epochs run,True
+ADAUSDT,2023-08-01,R² CNN seed 0,True
+ADAUSDT,2023-08-01,predictions CNN seed 1,True
+ADAUSDT,2023-08-01,CNN seed 1 best epoch,True
+ADAUSDT,2023-08-01,CNN seed 1 epochs run,True
+ADAUSDT,2023-08-01,R² CNN seed 1,True
+ADAUSDT,2023-08-01,predictions CNN seed 2,True
+ADAUSDT,2023-08-01,CNN seed 2 best epoch,True
+ADAUSDT,2023-08-01,CNN seed 2 epochs run,True
+ADAUSDT,2023-08-01,R² CNN seed 2,True
+ADAUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ADAUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ADAUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ADAUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ADAUSDT,2023-09-01,predictions CNN seed 0,True
+ADAUSDT,2023-09-01,CNN seed 0 best epoch,True
+ADAUSDT,2023-09-01,CNN seed 0 epochs run,True
+ADAUSDT,2023-09-01,R² CNN seed 0,True
+ADAUSDT,2023-09-01,predictions CNN seed 1,True
+ADAUSDT,2023-09-01,CNN seed 1 best epoch,True
+ADAUSDT,2023-09-01,CNN seed 1 epochs run,True
+ADAUSDT,2023-09-01,R² CNN seed 1,True
+ADAUSDT,2023-09-01,predictions CNN seed 2,True
+ADAUSDT,2023-09-01,CNN seed 2 best epoch,True
+ADAUSDT,2023-09-01,CNN seed 2 epochs run,True
+ADAUSDT,2023-09-01,R² CNN seed 2,True
+ADAUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ADAUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ADAUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ADAUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ADAUSDT,2023-10-01,predictions CNN seed 0,True
+ADAUSDT,2023-10-01,CNN seed 0 best epoch,True
+ADAUSDT,2023-10-01,CNN seed 0 epochs run,True
+ADAUSDT,2023-10-01,R² CNN seed 0,True
+ADAUSDT,2023-10-01,predictions CNN seed 1,True
+ADAUSDT,2023-10-01,CNN seed 1 best epoch,True
+ADAUSDT,2023-10-01,CNN seed 1 epochs run,True
+ADAUSDT,2023-10-01,R² CNN seed 1,True
+ADAUSDT,2023-10-01,predictions CNN seed 2,True
+ADAUSDT,2023-10-01,CNN seed 2 best epoch,True
+ADAUSDT,2023-10-01,CNN seed 2 epochs run,True
+ADAUSDT,2023-10-01,R² CNN seed 2,True
+ADAUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ADAUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ADAUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ADAUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ADAUSDT,2023-11-01,predictions CNN seed 0,True
+ADAUSDT,2023-11-01,CNN seed 0 best epoch,True
+ADAUSDT,2023-11-01,CNN seed 0 epochs run,True
+ADAUSDT,2023-11-01,R² CNN seed 0,True
+ADAUSDT,2023-11-01,predictions CNN seed 1,True
+ADAUSDT,2023-11-01,CNN seed 1 best epoch,True
+ADAUSDT,2023-11-01,CNN seed 1 epochs run,True
+ADAUSDT,2023-11-01,R² CNN seed 1,True
+ADAUSDT,2023-11-01,predictions CNN seed 2,True
+ADAUSDT,2023-11-01,CNN seed 2 best epoch,True
+ADAUSDT,2023-11-01,CNN seed 2 epochs run,True
+ADAUSDT,2023-11-01,R² CNN seed 2,True
+ADAUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ADAUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ADAUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ADAUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ADAUSDT,2023-12-01,predictions CNN seed 0,True
+ADAUSDT,2023-12-01,CNN seed 0 best epoch,True
+ADAUSDT,2023-12-01,CNN seed 0 epochs run,True
+ADAUSDT,2023-12-01,R² CNN seed 0,True
+ADAUSDT,2023-12-01,predictions CNN seed 1,True
+ADAUSDT,2023-12-01,CNN seed 1 best epoch,True
+ADAUSDT,2023-12-01,CNN seed 1 epochs run,True
+ADAUSDT,2023-12-01,R² CNN seed 1,True
+ADAUSDT,2023-12-01,predictions CNN seed 2,True
+ADAUSDT,2023-12-01,CNN seed 2 best epoch,True
+ADAUSDT,2023-12-01,CNN seed 2 epochs run,True
+ADAUSDT,2023-12-01,R² CNN seed 2,True
+ADAUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ADAUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ADAUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ADAUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ADAUSDT,2024-01-01,predictions CNN seed 0,True
+ADAUSDT,2024-01-01,CNN seed 0 best epoch,True
+ADAUSDT,2024-01-01,CNN seed 0 epochs run,True
+ADAUSDT,2024-01-01,R² CNN seed 0,True
+ADAUSDT,2024-01-01,predictions CNN seed 1,True
+ADAUSDT,2024-01-01,CNN seed 1 best epoch,True
+ADAUSDT,2024-01-01,CNN seed 1 epochs run,True
+ADAUSDT,2024-01-01,R² CNN seed 1,True
+ADAUSDT,2024-01-01,predictions CNN seed 2,True
+ADAUSDT,2024-01-01,CNN seed 2 best epoch,True
+ADAUSDT,2024-01-01,CNN seed 2 epochs run,True
+ADAUSDT,2024-01-01,R² CNN seed 2,True
+ADAUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ADAUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ADAUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ADAUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ADAUSDT,2024-02-01,predictions CNN seed 0,True
+ADAUSDT,2024-02-01,CNN seed 0 best epoch,True
+ADAUSDT,2024-02-01,CNN seed 0 epochs run,True
+ADAUSDT,2024-02-01,R² CNN seed 0,True
+ADAUSDT,2024-02-01,predictions CNN seed 1,True
+ADAUSDT,2024-02-01,CNN seed 1 best epoch,True
+ADAUSDT,2024-02-01,CNN seed 1 epochs run,True
+ADAUSDT,2024-02-01,R² CNN seed 1,True
+ADAUSDT,2024-02-01,predictions CNN seed 2,True
+ADAUSDT,2024-02-01,CNN seed 2 best epoch,True
+ADAUSDT,2024-02-01,CNN seed 2 epochs run,True
+ADAUSDT,2024-02-01,R² CNN seed 2,True
+ADAUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ADAUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ADAUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ADAUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+ADAUSDT,2024-03-01,predictions CNN seed 0,True
+ADAUSDT,2024-03-01,CNN seed 0 best epoch,True
+ADAUSDT,2024-03-01,CNN seed 0 epochs run,True
+ADAUSDT,2024-03-01,R² CNN seed 0,True
+ADAUSDT,2024-03-01,predictions CNN seed 1,True
+ADAUSDT,2024-03-01,CNN seed 1 best epoch,True
+ADAUSDT,2024-03-01,CNN seed 1 epochs run,True
+ADAUSDT,2024-03-01,R² CNN seed 1,True
+ADAUSDT,2024-03-01,predictions CNN seed 2,True
+ADAUSDT,2024-03-01,CNN seed 2 best epoch,True
+ADAUSDT,2024-03-01,CNN seed 2 epochs run,True
+ADAUSDT,2024-03-01,R² CNN seed 2,True
+ADAUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+ADAUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+ADAUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+ADAUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LTCUSDT,2023-08-01,predictions CNN seed 0,True
+LTCUSDT,2023-08-01,CNN seed 0 best epoch,True
+LTCUSDT,2023-08-01,CNN seed 0 epochs run,True
+LTCUSDT,2023-08-01,R² CNN seed 0,True
+LTCUSDT,2023-08-01,predictions CNN seed 1,True
+LTCUSDT,2023-08-01,CNN seed 1 best epoch,True
+LTCUSDT,2023-08-01,CNN seed 1 epochs run,True
+LTCUSDT,2023-08-01,R² CNN seed 1,True
+LTCUSDT,2023-08-01,predictions CNN seed 2,True
+LTCUSDT,2023-08-01,CNN seed 2 best epoch,True
+LTCUSDT,2023-08-01,CNN seed 2 epochs run,True
+LTCUSDT,2023-08-01,R² CNN seed 2,True
+LTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LTCUSDT,2023-09-01,predictions CNN seed 0,True
+LTCUSDT,2023-09-01,CNN seed 0 best epoch,True
+LTCUSDT,2023-09-01,CNN seed 0 epochs run,True
+LTCUSDT,2023-09-01,R² CNN seed 0,True
+LTCUSDT,2023-09-01,predictions CNN seed 1,True
+LTCUSDT,2023-09-01,CNN seed 1 best epoch,True
+LTCUSDT,2023-09-01,CNN seed 1 epochs run,True
+LTCUSDT,2023-09-01,R² CNN seed 1,True
+LTCUSDT,2023-09-01,predictions CNN seed 2,True
+LTCUSDT,2023-09-01,CNN seed 2 best epoch,True
+LTCUSDT,2023-09-01,CNN seed 2 epochs run,True
+LTCUSDT,2023-09-01,R² CNN seed 2,True
+LTCUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LTCUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LTCUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LTCUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LTCUSDT,2023-10-01,predictions CNN seed 0,True
+LTCUSDT,2023-10-01,CNN seed 0 best epoch,True
+LTCUSDT,2023-10-01,CNN seed 0 epochs run,True
+LTCUSDT,2023-10-01,R² CNN seed 0,True
+LTCUSDT,2023-10-01,predictions CNN seed 1,True
+LTCUSDT,2023-10-01,CNN seed 1 best epoch,True
+LTCUSDT,2023-10-01,CNN seed 1 epochs run,True
+LTCUSDT,2023-10-01,R² CNN seed 1,True
+LTCUSDT,2023-10-01,predictions CNN seed 2,True
+LTCUSDT,2023-10-01,CNN seed 2 best epoch,True
+LTCUSDT,2023-10-01,CNN seed 2 epochs run,True
+LTCUSDT,2023-10-01,R² CNN seed 2,True
+LTCUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LTCUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LTCUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LTCUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LTCUSDT,2023-11-01,predictions CNN seed 0,True
+LTCUSDT,2023-11-01,CNN seed 0 best epoch,True
+LTCUSDT,2023-11-01,CNN seed 0 epochs run,True
+LTCUSDT,2023-11-01,R² CNN seed 0,True
+LTCUSDT,2023-11-01,predictions CNN seed 1,True
+LTCUSDT,2023-11-01,CNN seed 1 best epoch,True
+LTCUSDT,2023-11-01,CNN seed 1 epochs run,True
+LTCUSDT,2023-11-01,R² CNN seed 1,True
+LTCUSDT,2023-11-01,predictions CNN seed 2,True
+LTCUSDT,2023-11-01,CNN seed 2 best epoch,True
+LTCUSDT,2023-11-01,CNN seed 2 epochs run,True
+LTCUSDT,2023-11-01,R² CNN seed 2,True
+LTCUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LTCUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LTCUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LTCUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LTCUSDT,2023-12-01,predictions CNN seed 0,True
+LTCUSDT,2023-12-01,CNN seed 0 best epoch,True
+LTCUSDT,2023-12-01,CNN seed 0 epochs run,True
+LTCUSDT,2023-12-01,R² CNN seed 0,True
+LTCUSDT,2023-12-01,predictions CNN seed 1,True
+LTCUSDT,2023-12-01,CNN seed 1 best epoch,True
+LTCUSDT,2023-12-01,CNN seed 1 epochs run,True
+LTCUSDT,2023-12-01,R² CNN seed 1,True
+LTCUSDT,2023-12-01,predictions CNN seed 2,True
+LTCUSDT,2023-12-01,CNN seed 2 best epoch,True
+LTCUSDT,2023-12-01,CNN seed 2 epochs run,True
+LTCUSDT,2023-12-01,R² CNN seed 2,True
+LTCUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LTCUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LTCUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LTCUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LTCUSDT,2024-01-01,predictions CNN seed 0,True
+LTCUSDT,2024-01-01,CNN seed 0 best epoch,True
+LTCUSDT,2024-01-01,CNN seed 0 epochs run,True
+LTCUSDT,2024-01-01,R² CNN seed 0,True
+LTCUSDT,2024-01-01,predictions CNN seed 1,True
+LTCUSDT,2024-01-01,CNN seed 1 best epoch,True
+LTCUSDT,2024-01-01,CNN seed 1 epochs run,True
+LTCUSDT,2024-01-01,R² CNN seed 1,True
+LTCUSDT,2024-01-01,predictions CNN seed 2,True
+LTCUSDT,2024-01-01,CNN seed 2 best epoch,True
+LTCUSDT,2024-01-01,CNN seed 2 epochs run,True
+LTCUSDT,2024-01-01,R² CNN seed 2,True
+LTCUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LTCUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LTCUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LTCUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LTCUSDT,2024-02-01,predictions CNN seed 0,True
+LTCUSDT,2024-02-01,CNN seed 0 best epoch,True
+LTCUSDT,2024-02-01,CNN seed 0 epochs run,True
+LTCUSDT,2024-02-01,R² CNN seed 0,True
+LTCUSDT,2024-02-01,predictions CNN seed 1,True
+LTCUSDT,2024-02-01,CNN seed 1 best epoch,True
+LTCUSDT,2024-02-01,CNN seed 1 epochs run,True
+LTCUSDT,2024-02-01,R² CNN seed 1,True
+LTCUSDT,2024-02-01,predictions CNN seed 2,True
+LTCUSDT,2024-02-01,CNN seed 2 best epoch,True
+LTCUSDT,2024-02-01,CNN seed 2 epochs run,True
+LTCUSDT,2024-02-01,R² CNN seed 2,True
+LTCUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LTCUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LTCUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LTCUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LTCUSDT,2024-03-01,predictions CNN seed 0,True
+LTCUSDT,2024-03-01,CNN seed 0 best epoch,True
+LTCUSDT,2024-03-01,CNN seed 0 epochs run,True
+LTCUSDT,2024-03-01,R² CNN seed 0,True
+LTCUSDT,2024-03-01,predictions CNN seed 1,True
+LTCUSDT,2024-03-01,CNN seed 1 best epoch,True
+LTCUSDT,2024-03-01,CNN seed 1 epochs run,True
+LTCUSDT,2024-03-01,R² CNN seed 1,True
+LTCUSDT,2024-03-01,predictions CNN seed 2,True
+LTCUSDT,2024-03-01,CNN seed 2 best epoch,True
+LTCUSDT,2024-03-01,CNN seed 2 epochs run,True
+LTCUSDT,2024-03-01,R² CNN seed 2,True
+LTCUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LTCUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LTCUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LTCUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LINKUSDT,2023-08-01,predictions CNN seed 0,True
+LINKUSDT,2023-08-01,CNN seed 0 best epoch,True
+LINKUSDT,2023-08-01,CNN seed 0 epochs run,True
+LINKUSDT,2023-08-01,R² CNN seed 0,True
+LINKUSDT,2023-08-01,predictions CNN seed 1,True
+LINKUSDT,2023-08-01,CNN seed 1 best epoch,True
+LINKUSDT,2023-08-01,CNN seed 1 epochs run,True
+LINKUSDT,2023-08-01,R² CNN seed 1,True
+LINKUSDT,2023-08-01,predictions CNN seed 2,True
+LINKUSDT,2023-08-01,CNN seed 2 best epoch,True
+LINKUSDT,2023-08-01,CNN seed 2 epochs run,True
+LINKUSDT,2023-08-01,R² CNN seed 2,True
+LINKUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LINKUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LINKUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LINKUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LINKUSDT,2023-09-01,predictions CNN seed 0,True
+LINKUSDT,2023-09-01,CNN seed 0 best epoch,True
+LINKUSDT,2023-09-01,CNN seed 0 epochs run,True
+LINKUSDT,2023-09-01,R² CNN seed 0,True
+LINKUSDT,2023-09-01,predictions CNN seed 1,True
+LINKUSDT,2023-09-01,CNN seed 1 best epoch,True
+LINKUSDT,2023-09-01,CNN seed 1 epochs run,True
+LINKUSDT,2023-09-01,R² CNN seed 1,True
+LINKUSDT,2023-09-01,predictions CNN seed 2,True
+LINKUSDT,2023-09-01,CNN seed 2 best epoch,True
+LINKUSDT,2023-09-01,CNN seed 2 epochs run,True
+LINKUSDT,2023-09-01,R² CNN seed 2,True
+LINKUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LINKUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LINKUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LINKUSDT,2023-09-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LINKUSDT,2023-10-01,predictions CNN seed 0,True
+LINKUSDT,2023-10-01,CNN seed 0 best epoch,True
+LINKUSDT,2023-10-01,CNN seed 0 epochs run,True
+LINKUSDT,2023-10-01,R² CNN seed 0,True
+LINKUSDT,2023-10-01,predictions CNN seed 1,True
+LINKUSDT,2023-10-01,CNN seed 1 best epoch,True
+LINKUSDT,2023-10-01,CNN seed 1 epochs run,True
+LINKUSDT,2023-10-01,R² CNN seed 1,True
+LINKUSDT,2023-10-01,predictions CNN seed 2,True
+LINKUSDT,2023-10-01,CNN seed 2 best epoch,True
+LINKUSDT,2023-10-01,CNN seed 2 epochs run,True
+LINKUSDT,2023-10-01,R² CNN seed 2,True
+LINKUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LINKUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LINKUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LINKUSDT,2023-10-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LINKUSDT,2023-11-01,predictions CNN seed 0,True
+LINKUSDT,2023-11-01,CNN seed 0 best epoch,True
+LINKUSDT,2023-11-01,CNN seed 0 epochs run,True
+LINKUSDT,2023-11-01,R² CNN seed 0,True
+LINKUSDT,2023-11-01,predictions CNN seed 1,True
+LINKUSDT,2023-11-01,CNN seed 1 best epoch,True
+LINKUSDT,2023-11-01,CNN seed 1 epochs run,True
+LINKUSDT,2023-11-01,R² CNN seed 1,True
+LINKUSDT,2023-11-01,predictions CNN seed 2,True
+LINKUSDT,2023-11-01,CNN seed 2 best epoch,True
+LINKUSDT,2023-11-01,CNN seed 2 epochs run,True
+LINKUSDT,2023-11-01,R² CNN seed 2,True
+LINKUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LINKUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LINKUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LINKUSDT,2023-11-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LINKUSDT,2023-12-01,predictions CNN seed 0,True
+LINKUSDT,2023-12-01,CNN seed 0 best epoch,True
+LINKUSDT,2023-12-01,CNN seed 0 epochs run,True
+LINKUSDT,2023-12-01,R² CNN seed 0,True
+LINKUSDT,2023-12-01,predictions CNN seed 1,True
+LINKUSDT,2023-12-01,CNN seed 1 best epoch,True
+LINKUSDT,2023-12-01,CNN seed 1 epochs run,True
+LINKUSDT,2023-12-01,R² CNN seed 1,True
+LINKUSDT,2023-12-01,predictions CNN seed 2,True
+LINKUSDT,2023-12-01,CNN seed 2 best epoch,True
+LINKUSDT,2023-12-01,CNN seed 2 epochs run,True
+LINKUSDT,2023-12-01,R² CNN seed 2,True
+LINKUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LINKUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LINKUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LINKUSDT,2023-12-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LINKUSDT,2024-01-01,predictions CNN seed 0,True
+LINKUSDT,2024-01-01,CNN seed 0 best epoch,True
+LINKUSDT,2024-01-01,CNN seed 0 epochs run,True
+LINKUSDT,2024-01-01,R² CNN seed 0,True
+LINKUSDT,2024-01-01,predictions CNN seed 1,True
+LINKUSDT,2024-01-01,CNN seed 1 best epoch,True
+LINKUSDT,2024-01-01,CNN seed 1 epochs run,True
+LINKUSDT,2024-01-01,R² CNN seed 1,True
+LINKUSDT,2024-01-01,predictions CNN seed 2,True
+LINKUSDT,2024-01-01,CNN seed 2 best epoch,True
+LINKUSDT,2024-01-01,CNN seed 2 epochs run,True
+LINKUSDT,2024-01-01,R² CNN seed 2,True
+LINKUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LINKUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LINKUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LINKUSDT,2024-01-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LINKUSDT,2024-02-01,predictions CNN seed 0,True
+LINKUSDT,2024-02-01,CNN seed 0 best epoch,True
+LINKUSDT,2024-02-01,CNN seed 0 epochs run,True
+LINKUSDT,2024-02-01,R² CNN seed 0,True
+LINKUSDT,2024-02-01,predictions CNN seed 1,True
+LINKUSDT,2024-02-01,CNN seed 1 best epoch,True
+LINKUSDT,2024-02-01,CNN seed 1 epochs run,True
+LINKUSDT,2024-02-01,R² CNN seed 1,True
+LINKUSDT,2024-02-01,predictions CNN seed 2,True
+LINKUSDT,2024-02-01,CNN seed 2 best epoch,True
+LINKUSDT,2024-02-01,CNN seed 2 epochs run,True
+LINKUSDT,2024-02-01,R² CNN seed 2,True
+LINKUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LINKUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LINKUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LINKUSDT,2024-02-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
+LINKUSDT,2024-03-01,predictions CNN seed 0,True
+LINKUSDT,2024-03-01,CNN seed 0 best epoch,True
+LINKUSDT,2024-03-01,CNN seed 0 epochs run,True
+LINKUSDT,2024-03-01,R² CNN seed 0,True
+LINKUSDT,2024-03-01,predictions CNN seed 1,True
+LINKUSDT,2024-03-01,CNN seed 1 best epoch,True
+LINKUSDT,2024-03-01,CNN seed 1 epochs run,True
+LINKUSDT,2024-03-01,R² CNN seed 1,True
+LINKUSDT,2024-03-01,predictions CNN seed 2,True
+LINKUSDT,2024-03-01,CNN seed 2 best epoch,True
+LINKUSDT,2024-03-01,CNN seed 2 epochs run,True
+LINKUSDT,2024-03-01,R² CNN seed 2,True
+LINKUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+LINKUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+LINKUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+LINKUSDT,2024-03-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True

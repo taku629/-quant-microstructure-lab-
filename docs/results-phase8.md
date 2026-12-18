@@ -3,7 +3,8 @@
 Produced by `python scripts/run_phase8.py` (stages `fit`, `econ`, `report`,
 `repro`). **Addendum (Phase 10):** the whole run was repeated with every
 process on one core; H36 does not survive it and is marked *fragile*
-(Section I). Plan and pre-registered hypotheses: [phase8-plan.md](phase8-plan.md),
+(Section I). **Addendum (Phase 13):** with nine CNN seeds, H36 is again 6 of
+9 (not supported) and H37 holds (Section J). Plan and pre-registered hypotheses: [phase8-plan.md](phase8-plan.md),
 committed before any Phase 8 out-of-sample statistic was computed. All tables
 are in [`reports/phase8/`](../reports/phase8/); the run configuration, library
 versions and thread settings are in `run_metadata.json`. Rows and files marked
@@ -84,7 +85,7 @@ SOL. It is not ordered by relative tick size.
 contracts, by 0.7–1.6 pp. On BTC (+0.48) and SOL (+0.09) the interval
 includes zero. Refitted on one core (Phase 10, Section I below), ADA's
 interval includes zero as well (+1.42 [−0.09, +2.93]), and H36 is not
-supported (6 of 9).
+supported (6 of 9). With nine seeds (Phase 13, Section J) it is still 6 of 9.
 
 **H37 — supported (0 of 9).** The CNN beats the trees nowhere. It is
 significantly **worse** on 7 of 9 contracts (by 0.7–1.6 pp); only BNB and LINK
@@ -356,3 +357,18 @@ Per contract, CNN − ridge full at 100 ms, pp of R² (✓ CI > 0):
   2.5 pp on a day with an unstable seed. This is training noise that the
   day-to-day confidence intervals above do not include.
 
+## J. Addendum (Phase 13): nine CNN seeds
+
+Phase 13 refitted the CNN jobs of this phase with seeds 0–8, on one core
+([results-phase13.md](results-phase13.md)). Seeds 0–2 reproduce Section I's
+networks bit for bit.
+
+* **H36 with nine seeds:** CI > 0 on 6 of 9 contracts at 100 ms (ADA +1.61
+  [−0.22, +3.43]; BTC and SOL also include zero). Two new three-seed
+  ensembles give 4 and 5 of 9, and only 2 of the 84 three-seed ensembles
+  that can be formed from the nine seeds reach 7. The published 7 of 9 was a
+  favourable draw.
+* **H37 with nine seeds:** CI > 0 on 0 of 9; the CNN is significantly worse
+  than the trees on 5 of 9 (7 with three seeds).
+* A single CNN seed is below ridge on average at 100 ms (1.78% against
+  1.90% R²); the CNN's edge over ridge comes from averaging seeds.

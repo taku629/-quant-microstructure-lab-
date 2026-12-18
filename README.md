@@ -13,10 +13,11 @@ predictability, latency, and transaction costs (simulated, never live).
   [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md), [phase 5](docs/results-phase5.md),
   [phase 6](docs/results-phase6.md), [phase 7](docs/results-phase7.md), [phase 8](docs/results-phase8.md),
   [phase 9](docs/results-phase9.md), [phase 10](docs/results-phase10.md),
-  [phase 11](docs/results-phase11.md) and [phase 12](docs/results-phase12.md), including the hypotheses that were
+  [phase 11](docs/results-phase11.md), [phase 12](docs/results-phase12.md) and
+  [phase 13](docs/results-phase13.md), including the hypotheses that were
   **not** supported.
 
-**Status: Phase 12 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 13 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -50,6 +51,8 @@ Phase 11: the same 16 training days with each day weighted by recency
 recent days alone.
 Phase 12: Phase 11's CNN refitted with nine seeds instead of three, to measure
 how much of its verdict is the draw of random seeds.
+Phase 13: Phase 8's CNN verdicts against ridge and the trees re-judged with
+nine seeds.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -280,6 +283,23 @@ three jobs at a time) and stores 5.5 GB of test predictions in the
 git-ignored `data/processed/phase12/`. The report takes a few minutes.
 Outputs go to `reports/phase12/`.
 
+### Phase 13
+
+```bash
+pip install -e ".[deep]"
+# needs the Phase 4 grids and Phase 10's one-core cache of Phase 8 (data/processed/phase8_one_core/),
+# and for Part B the Phase 12 predictions and Phase 11's cached GBM jobs (see above)
+python scripts/run_phase13.py --stage check                               # networks-only path vs Phase 10, one job
+python scripts/run_phase13.py --stage fit --jobs 4 --mem-gb 13.5          # 72 jobs, CNN with 9 seeds, one core each
+python scripts/run_phase13.py --stage report                              # ensembles, hypotheses, Part B, figure
+python scripts/run_phase13.py --stage repro                               # optional: refit one job, compare bit for bit
+```
+
+Measured in our container (4 cores, 16 GB): the fit stage takes 13.1
+CPU-hours (a median of 11 min per job, at most 2.4 GB each; about 3 h 20 min
+with four jobs at a time) and stores 6.2 GB of test predictions in the
+git-ignored `data/processed/phase13/`. Outputs go to `reports/phase13/`.
+
 ## Layout
 
 ```
@@ -320,6 +340,7 @@ scripts/run_phase9.py   Phase 9 pipeline (learning curves over 1-16 training day
 scripts/run_phase10.py  Phase 10 pipeline (age of the training data; Phase 8 on one core)
 scripts/run_phase11.py  Phase 11 pipeline (recency-weighted training days)
 scripts/run_phase12.py  Phase 12 pipeline (CNN verdicts against the seed draw)
+scripts/run_phase13.py  Phase 13 pipeline (Phase 8's CNN verdicts with nine seeds)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -472,7 +493,8 @@ saying a linear model gains from seeing the history.
   ridge's R²).
 * A small causal CNN on the last 3.2 s of the book (32 steps of 100 ms,
   three seeds averaged) beats ridge on 7 of 9 contracts. This is fragile:
-  refitted with XLA on one thread instead of four (Phase 10), it does so on 6.
+  refitted with XLA on one thread instead of four (Phase 10), it does so on 6,
+  and with nine seeds (Phase 13) still on 6.
   It beats the trees on none and is significantly worse on 7. An MLP on the same inputs beats ridge on
   1 of 9. Ridge on the same 258 history inputs beats ridge on the 8 summary
   features on none, with the pre-registered penalty grid or a wider one.
@@ -583,6 +605,30 @@ jobs.
   0.2 pp of R² over three.
 
 Details: [docs/results-phase12.md](docs/results-phase12.md).
+
+## Phase 13 headline (Phase 8's CNN with nine seeds, 100 ms)
+
+One of three pre-registered hypotheses held. Phase 8's CNN jobs were refitted
+with seeds 0–8 on one core; seeds 0–2 reproduce Phase 10's one-core networks
+bit for bit on all 72 jobs.
+
+* Against ridge, the nine-seed CNN has CI > 0 on 6 of 9 contracts, not the
+  7 that Phase 8's H36 required (H55 not supported). ADA's gain rises to
+  +1.61 pp but its interval is [−0.22, +3.43]. Leaving out one test day can
+  drop the count to 5 (H56 not supported).
+* Of the 84 three-seed ensembles from the nine seeds, only 2 reach 7 of 9;
+  most give 4–6. Phase 8's published "7 of 9" was a lucky draw. The CNN
+  beats ridge with every named ensemble on ETH, XRP, DOGE and LINK.
+* Against the trees, the nine-seed CNN wins on 0 of 9 (H57 supported) and is
+  significantly worse on 5 of 9, down from 7 with three seeds.
+* The CNN's edge over ridge is an ensembling effect: a single seed's mean R²
+  at 100 ms (1.78%) is below ridge's (1.90%); three seeds give 2.66% and nine
+  2.96%.
+* On Phase 11's 16-day panel (no new fit), the nine-seed CNN is level with or
+  better than the trees: CI > 0 on 1 of 4 contracts at 100 ms and 4 of 4 at
+  500 ms, CI < 0 on none.
+
+Details: [docs/results-phase13.md](docs/results-phase13.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence

@@ -227,6 +227,8 @@ criterion):
   On one core ADAUSDT drops out: CNN − ridge full is +1.58 [+0.10, +3.06] pp
   with 4 threads and +1.42 [−0.09, +2.93] pp on one core. The other eight
   contracts change by 0.01–0.11 pp, and BTC and SOL stay non-significant.
+  (Phase 13: with nine seeds the count is still 6 of 9, and only 2 of 84
+  three-seed ensembles reach 7; see [results-phase13.md](results-phase13.md).)
 * **H39 (CNN) holds with 8 of 9 instead of 9.** On one core the CNN's gain
   over ridge on BTCUSDT is larger at 5 s (+0.69 pp) than at 100 ms (+0.38 pp).
   Neither is significant.

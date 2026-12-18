@@ -137,5 +137,9 @@ pipeline; it is **not** enough for general conclusions.
   Seed robustness: Phase 11's CNN refitted with nine seeds, to test whether
   its recency verdict replicates on new, independent seed ensembles and holds
   with nine seeds when any one test day is left out.
+* **Phase 13 (done, see [phase13-plan.md](phase13-plan.md), [results-phase13.md](results-phase13.md)).**
+  Phase 8's CNN verdicts against ridge (H36) and the trees (H37) re-judged
+  with nine seeds on one core, with a leave-one-day-out rule; Phase 11's CNN
+  against the trees with nine seeds from the Phase 12 predictions.
 * **Later phases (not started; need approval).** Depth beyond L1, other
   venues, larger models. No live trading, ever.

@@ -368,9 +368,35 @@ Open items found during Phase 12
      day-to-day variation of one fitted ensemble. A seed-aware interval (for
      example, resampling seeds and days together) is untested — `eval`
 
-Phase 13 (approved, in progress; plan and issue list in
-[phase13-plan.md](phase13-plan.md)): Phase 8's CNN verdicts (H36, H37) with
-nine seeds, and Phase 11's CNN against the trees with nine seeds (item 112).
+Phase 13 (implemented; plan and issue list in [phase13-plan.md](phase13-plan.md),
+results in [results-phase13.md](results-phase13.md)): Phase 8's CNN verdicts
+(H36, H37) with nine seeds, and Phase 11's CNN against the trees with nine
+seeds (item 112)
+
+114. Runner (nine seeds on the Phase 8 panel, one core per job), code-path
+     check, check of seeds 0-2 against the one-core jobs — **done** (P13-1).
+115. Paired comparisons with ridge and the trees, leave-one-day-out,
+     three-seed distribution, seed spread, Part B, hypotheses, figure, refit
+     check — **done** (P13-2).
+116. Results write-up — **done** (P13-3).
+
+Open items found during Phase 13
+
+112 (closed). **eval: refit earlier CNN verdicts with more seeds** — with
+     nine seeds H36 fails (6 of 9) and H37 holds (0 of 9; CNN worse on 5).
+     Phase 11's CNN against the trees with nine seeds: level or better. The
+     MLP (three seeds in Phase 8) is not re-judged — `eval`, `models`
+113. (still open, more pressing) **eval: seed noise in the intervals** —
+     Phase 13 shows seed-to-seed variation of the same order as the margins
+     tested (single-seed s.d. 0.70 pp on a day at 100 ms) — `eval`
+117. **models: ensemble size as a model setting** — a single CNN seed is
+     below ridge at 100 ms on the Phase 8 panel; three and nine seeds are
+     above. Comparisons of networks with linear models should fix and report
+     the ensemble size; the gain beyond nine seeds is untested — `models`
+118. **eval: CNN against the trees by training length** — the trees beat the
+     CNN with 2 training days (Phase 8 panel) and not with 16 (Phase 9
+     panel), but the panels also differ in contracts and test days. A
+     same-panel comparison with nine seeds is untested — `eval`
 
 Phase 14+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

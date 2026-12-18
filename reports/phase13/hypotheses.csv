@@ -1,0 +1,4 @@
+hypothesis,criterion,ci_above_0,ci_below_0,of,holds
+H55,"seeds 0-8, CNN - ridge full: CI > 0 on >= 7 of 9",6,0.0,9,False
+H56,the same with any one test day left out (worst of 8),5,,9,False
+H57,"seeds 0-8, CNN - GBM full: CI > 0 on at most 2 of 9",0,5.0,9,True
