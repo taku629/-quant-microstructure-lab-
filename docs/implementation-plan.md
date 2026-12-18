@@ -368,5 +368,9 @@ Open items found during Phase 12
      day-to-day variation of one fitted ensemble. A seed-aware interval (for
      example, resampling seeds and days together) is untested — `eval`
 
-Phase 13+ (do **not** start without approval): multi-level depth (Tardis.dev
+Phase 13 (approved, in progress; plan and issue list in
+[phase13-plan.md](phase13-plan.md)): Phase 8's CNN verdicts (H36, H37) with
+nine seeds, and Phase 11's CNN against the trees with nine seeds (item 112).
+
+Phase 14+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

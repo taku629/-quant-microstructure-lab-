@@ -1,0 +1,17 @@
+symbol,test_date,item,identical
+BTCUSDT,2023-08-01,predictions CNN seed 0,True
+BTCUSDT,2023-08-01,CNN seed 0 best epoch,True
+BTCUSDT,2023-08-01,CNN seed 0 epochs run,True
+BTCUSDT,2023-08-01,R² CNN seed 0,True
+BTCUSDT,2023-08-01,predictions CNN seed 1,True
+BTCUSDT,2023-08-01,CNN seed 1 best epoch,True
+BTCUSDT,2023-08-01,CNN seed 1 epochs run,True
+BTCUSDT,2023-08-01,R² CNN seed 1,True
+BTCUSDT,2023-08-01,predictions CNN seed 2,True
+BTCUSDT,2023-08-01,CNN seed 2 best epoch,True
+BTCUSDT,2023-08-01,CNN seed 2 epochs run,True
+BTCUSDT,2023-08-01,R² CNN seed 2,True
+BTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 100ms from stored predictions,True
+BTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 500ms from stored predictions,True
+BTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 1000ms from stored predictions,True
+BTCUSDT,2023-08-01,R² CNN ensemble (seeds 0-2) 5000ms from stored predictions,True
