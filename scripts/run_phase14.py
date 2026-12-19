@@ -75,7 +75,12 @@ MODELS = ("ridge full", "GBM full", "CNN")
 COMPARISONS = {"GBM full - ridge full": ("GBM full", "ridge full"),
                "CNN - ridge full": ("CNN", "ridge full"),
                "GBM full - CNN": ("GBM full", "CNN")}
+# Direction: pooled lower end > 0 AND Phase 8's count rule (H35, H36, H37 unchanged). Size: the new
+# pooled mean is at least half the old one (point estimates). See docs/phase14-plan.md.
 HYPOTHESES = {"H58": "GBM full - ridge full", "H59": "CNN - ridge full", "H60": "GBM full - CNN"}
+SIZE_HYPOTHESES = {"H61": "GBM full - ridge full", "H62": "CNN - ridge full", "H63": "GBM full - CNN"}
+N_COUNT = 7  # H35/H36: CI > 0 on >= 7 of 9; H37: CNN - GBM full CI > 0 on at most 2 of 9
+N_H37 = 2
 N_BOOT, BOOT_SEED = 2000, 14
 CACHE = "phase14"
 CHECK_CASE = ("BTCUSDT", phase8.TEST_DAYS[0])  # old data: Phase 8's first job
@@ -363,16 +368,6 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
     pool.to_csv(out / "pooled.csv", index=False, float_format="%.6g")
     pd.DataFrame(single).to_csv(out / "cnn_minus_ridge_by_seed_count.csv", index=False, float_format="%.6g")
 
-    # ---- hypotheses
-    hyp = []
-    for hname, comp in HYPOTHESES.items():
-        v = pool[(pool.horizon_ms == 100) & (pool.comparison == comp)].iloc[0]
-        hyp.append({"hypothesis": hname, "criterion": f"{comp}, 100 ms, pooled over contracts: lower end > 0",
-                    "mean": v["mean"], "lo": v["lo"], "hi": v["hi"], "holds": bool(v["lo"] > 0)})
-    hyp = pd.DataFrame(hyp)
-    hyp.to_csv(out / "hypotheses.csv", index=False, float_format="%.6g")
-    print(hyp.to_string(), flush=True)
-
     # ---- per contract, Phase 8 style (mean ± 1.96 s.e. over days), with Phase 8's count rules
     wide = r[r.model.isin(MODELS)].pivot_table(index=["symbol", "test_date", "horizon_ms"], columns="model",
                                                values="oos_r2").reset_index()
@@ -411,6 +406,33 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
                         "new_minus_old": diff, "new_minus_old_lo": diff - 1.96 * se,
                         "new_minus_old_hi": diff + 1.96 * se})
     pd.DataFrame(old).to_csv(out / "old_vs_new_days.csv", index=False, float_format="%.6g")
+
+    # ---- hypotheses (100 ms)
+    old = pd.DataFrame(old)
+    c100 = cnt[cnt.horizon_ms == 100].set_index("comparison")
+    hyp = []
+    for hname, comp in HYPOTHESES.items():
+        v = pool[(pool.horizon_ms == 100) & (pool.comparison == comp)].iloc[0]
+        if comp == "GBM full - CNN":  # Phase 8 H37: CNN - GBM full has CI > 0 on at most 2 of 9
+            k, count_ok = int(c100.loc[comp, "ci_below_0"]), int(c100.loc[comp, "ci_below_0"]) <= N_H37
+            rule = f"CNN - GBM full CI > 0 on at most {N_H37} of {len(symbols)}"
+        else:
+            k, count_ok = int(c100.loc[comp, "ci_above_0"]), int(c100.loc[comp, "ci_above_0"]) >= N_COUNT
+            rule = f"CI > 0 on >= {N_COUNT} of {len(symbols)}"
+        hyp.append({"hypothesis": hname, "comparison": comp,
+                    "criterion": f"(a) pooled lower end > 0 and (b) {rule}", "mean": v["mean"], "lo": v["lo"],
+                    "hi": v["hi"], "pooled_holds": bool(v["lo"] > 0), "count": k, "count_holds": bool(count_ok),
+                    "holds": bool(v["lo"] > 0 and count_ok)})
+    for hname, comp in SIZE_HYPOTHESES.items():
+        o = old[(old.horizon_ms == 100) & (old.comparison == comp)].iloc[0]
+        hyp.append({"hypothesis": hname, "comparison": comp,
+                    "criterion": "new pooled mean >= 0.5 x old pooled mean (point estimates)",
+                    "mean": o["new_mean"], "old_mean": o["old_mean"], "threshold": 0.5 * o["old_mean"],
+                    "lo": o["new_minus_old_lo"], "hi": o["new_minus_old_hi"],
+                    "holds": bool(o["new_mean"] >= 0.5 * o["old_mean"])})
+    hyp = pd.DataFrame(hyp)
+    hyp.to_csv(out / "hypotheses.csv", index=False, float_format="%.6g")
+    print(hyp.to_string(), flush=True)
 
     # ---- figure: per contract at 100 ms, the three comparisons
     fig = per[per.horizon_ms == 100].rename(columns={"comparison": "label"})

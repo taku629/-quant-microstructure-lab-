@@ -1,6 +1,7 @@
 # Phase 14 plan
 
-Written before any Phase 14 data were downloaded (2026-12-19). Hypotheses are
+Written before any Phase 14 data were downloaded (2026-12-19); amended the
+same day, still before any download (see Statistic). Hypotheses are
 pre-registered here and will be reported in
 [results-phase14.md](results-phase14.md) whether supported or not.
 
@@ -142,38 +143,93 @@ evidence. At 100 ms, in pp of R²:
 
 The pooled rule is **more lenient** than the count rules it replaces. H36,
 which failed in Phase 13 as a count, passes here on the old days. We chose
-it because it answers the question we care about: is the average effect
-positive? The per-contract counts are still reported (secondary). The
-change is stated here so that it cannot be mistaken for moving the
-goalposts after seeing the new data.
+the pooled rule after the count rule had failed and after seeing that it
+passes on the old days. That is moving the goalposts, so it cannot be the
+only criterion.
+
+**Amendment (before any Phase 14 data were downloaded).** The first
+version of this plan (commit `06dbd9d`) judged H58–H60 by the pooled rule
+alone. A self-review found three weaknesses:
+* that criterion was chosen after seeing it pass on the old days;
+* all three hypotheses would very likely pass even if the effects had
+  shrunk a lot, so passing would say little;
+* the "fresh" days share their months with the old ones.
+
+The hypotheses below therefore:
+* require **both** the pooled rule and **Phase 8's original count rule,
+  unchanged**;
+* add three hypotheses on the **size** of the effects, which fail if an
+  effect has shrunk to less than half its old size.
+
+No new-day data had been downloaded when this amendment was written.
 
 ## Hypotheses (pre-registered; 100 ms, test days 2023-08-04 … 2024-03-04)
 
-* **H58 (trees beat ridge; Phase 8 H35).** GBM full − ridge full, pooled:
-  lower end > 0.
+Per-contract intervals are mean ± 1.96 s.e. over the 8 test days, exactly
+as in Phase 8. The count part of each hypothesis is Phase 8's rule, word
+for word.
+
+**Direction (each holds only if both parts hold):**
+
+* **H58 (trees beat ridge; Phase 8 H35).** GBM full − ridge full:
+  * (a) pooled lower end > 0;
+  * (b) CI > 0 on ≥ 7 of 9 contracts.
 * **H59 (the nine-seed CNN beats ridge; Phase 8 H36, Phase 13 H55).** CNN
-  (seeds 0-8) − ridge full, pooled, with the seed component: lower end > 0.
+  (seeds 0-8) − ridge full:
+  * (a) pooled lower end > 0, with the seed component;
+  * (b) CI > 0 on ≥ 7 of 9 contracts.
 * **H60 (the trees beat the CNN; Phase 8 H37, Phase 13 H57).** GBM full −
-  CNN (seeds 0-8), pooled, with the seed component: lower end > 0.
-  * H37 was phrased as "the CNN does not beat the trees", which a null
-    result would satisfy.
-  * H60 asks for the stronger claim, that the trees are better. If H60
-    fails because the interval includes zero, we will say that the lab's
-    "trees beat the CNN" is not confirmed. We will not say that it is
-    refuted.
+  CNN (seeds 0-8):
+  * (a) pooled lower end > 0, with the seed component;
+  * (b) CNN − GBM full has CI > 0 on at most 2 of 9 contracts.
 
-**What we expect, and why.**
-* On the old days, all three hold, with means 4 to 7 standard errors
-  above zero.
-* If the effects on new days are about the same size, all three should
-  hold. H60 is the most likely to fail: its margin is the smallest, and
-  the old days already showed the CNN–tree gap varying by contract.
-* H58 failing would be the biggest surprise. Trees have beaten ridge at
-  100 ms in every phase since Phase 3.
+  Part (a) asks for more than H37 did: that the trees are better, not just
+  that the CNN does not beat them. If (a) fails because the interval
+  includes zero, we will say that "trees beat the CNN" is not confirmed.
+  We will not say that it is refuted.
 
-Three hypotheses are tested, each at the 95% level. No multiple-testing
-correction is applied. Each criterion is one-sided at 2.5%. With three true nulls, the chance of
-at least one false confirmation would be up to about 7%. We will say so in the results.
+**Size (does the effect replicate at, at least, half its old size?):**
+
+* **H61.** The pooled GBM full − ridge full on the new days is at least
+  half its value on the old Phase 8 days.
+* **H62.** The same for CNN (seeds 0-8) − ridge full.
+* **H63.** The same for GBM full − CNN (seeds 0-8).
+
+"Old" is computed by the report with the same code, from Phase 10's
+one-core baselines and Phase 13's nine-seed CNN: +1.85, +1.06 and
++0.79 pp. So the thresholds are about 0.92, 0.53 and 0.39 pp.
+* **The criterion is on the point estimates, on purpose.** An interval
+  criterion would make H61–H63 either almost impossible to pass or almost
+  impossible to fail with 8 days.
+* **The interval is reported.** new − old, with ± 1.96 s.e., appears in
+  `old_vs_new_days.csv` so that the uncertainty is visible.
+
+**What we expect, and why.** Here are the old-day results under the same
+rules:
+* **H58:** holds; 9 of 9 contracts.
+* **H59:** fails on part (b). The count was 6 of 9 with nine seeds in
+  Phase 13.
+* **H60:** holds; CNN − GBM full CI > 0 on 0 of 9.
+
+On new days, assuming effects of the same size:
+* **H59 is likely to fail again on its count.**
+* **H58 and H60 are likely to hold.**
+* **Size.** Effects on fresh days are often smaller than on the days where
+  they were found. We expect H61 to hold (trees over ridge has been stable
+  since Phase 3). H62 and H63 are each about even.
+
+The report stage was dry-run end to end on the old days, dressed as a
+Phase 14 cache. With old = new, it gave exactly these old-day verdicts:
+H58 and H60 hold, H59 fails on its count (6 of 9), and H61–H63 hold
+trivially.
+
+A pass on H58–H60 tells us the direction replicates. H61–H63 tell us
+whether the size does.
+
+Six hypotheses are tested. No multiple-testing correction is applied. Each
+pooled part is one-sided at 2.5%, and requiring the count part as well
+makes a false confirmation less likely, not more. We will say so in the
+results.
 
 ## Secondary (descriptive; no hypothesis)
 
