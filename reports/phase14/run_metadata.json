@@ -1,0 +1,65 @@
+{
+ "version": "0.1.0",
+ "thread_env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMBA_NUM_THREADS": "1",
+  "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
+ },
+ "fit_jobs_pinned_to_one_core": true,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "scikit-learn": "1.10.0",
+ "jax": "0.12.1",
+ "jaxlib": "0.12.1",
+ "optax": "0.2.9",
+ "symbols": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "BNBUSDT",
+  "SOLUSDT",
+  "XRPUSDT",
+  "DOGEUSDT",
+  "ADAUSDT",
+  "LTCUSDT",
+  "LINKUSDT"
+ ],
+ "days": [
+  "2023-06-04",
+  "2023-07-04",
+  "2023-08-04",
+  "2023-09-04",
+  "2023-10-04",
+  "2023-11-04",
+  "2023-12-04",
+  "2024-01-04",
+  "2024-02-04",
+  "2024-03-04"
+ ],
+ "test_days": [
+  "2023-08-04",
+  "2023-09-04",
+  "2023-10-04",
+  "2023-11-04",
+  "2023-12-04",
+  "2024-01-04",
+  "2024-02-04",
+  "2024-03-04"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "n_seed_resamples": 2000,
+ "resample_seed": 14,
+ "models": "Phase 8 job frozen: ridge full, ridge window, GBM full, CNN (9 seeds)"
+}

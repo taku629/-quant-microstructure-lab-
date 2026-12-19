@@ -13,11 +13,11 @@ predictability, latency, and transaction costs (simulated, never live).
   [phase 3](docs/results-phase3.md), [phase 4](docs/results-phase4.md), [phase 5](docs/results-phase5.md),
   [phase 6](docs/results-phase6.md), [phase 7](docs/results-phase7.md), [phase 8](docs/results-phase8.md),
   [phase 9](docs/results-phase9.md), [phase 10](docs/results-phase10.md),
-  [phase 11](docs/results-phase11.md), [phase 12](docs/results-phase12.md) and
-  [phase 13](docs/results-phase13.md), including the hypotheses that were
+  [phase 11](docs/results-phase11.md), [phase 12](docs/results-phase12.md),
+  [phase 13](docs/results-phase13.md) and [phase 14](docs/results-phase14.md), including the hypotheses that were
   **not** supported.
 
-**Status: Phase 13 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 14 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -53,6 +53,8 @@ Phase 12: Phase 11's CNN refitted with nine seeds instead of three, to measure
 how much of its verdict is the draw of random seeds.
 Phase 13: Phase 8's CNN verdicts against ridge and the trees re-judged with
 nine seeds.
+Phase 14: a one-shot confirmation. The frozen Phase 8 job was run once on ten
+days that no phase had used (the 4th of each month).
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -300,6 +302,25 @@ CPU-hours (a median of 11 min per job, at most 2.4 GB each; about 3 h 20 min
 with four jobs at a time) and stores 6.2 GB of test predictions in the
 git-ignored `data/processed/phase13/`. Outputs go to `reports/phase13/`.
 
+### Phase 14
+
+```bash
+pip install -e ".[deep]"
+python scripts/run_phase14.py --stage check                               # frozen job on old data vs Phases 10 and 13
+python scripts/run_phase14.py --stage data --jobs 3 --mem-gb 13.5         # download + grid the 4th of each month, 9 contracts
+python scripts/run_phase14.py --stage fit --jobs 4 --mem-gb 13.5          # 72 jobs, ridge, GBM, CNN with 9 seeds, one core each
+python scripts/run_phase14.py --stage report                              # pooled statistic, hypotheses, tables, figure
+python scripts/run_phase14.py --stage repro                               # optional: refit one job, compare bit for bit
+```
+
+Measured in our container (4 cores, 16 GB): the data stage downloads 90
+symbol-days and writes 4.1 GB of grids to the git-ignored
+`data/processed/phase14/`. The fit stage takes 14.2 CPU-hours (a median of
+11.5 min per job, at most 2.4 GB each; about 3 h 40 min with four jobs at a
+time) and stores only sufficient statistics of the test predictions. The old-day
+comparison in the report needs Phase 13's predictions and Phase 10's one-core
+cache. Outputs go to `reports/phase14/`.
+
 ## Layout
 
 ```
@@ -341,6 +362,7 @@ scripts/run_phase10.py  Phase 10 pipeline (age of the training data; Phase 8 on 
 scripts/run_phase11.py  Phase 11 pipeline (recency-weighted training days)
 scripts/run_phase12.py  Phase 12 pipeline (CNN verdicts against the seed draw)
 scripts/run_phase13.py  Phase 13 pipeline (Phase 8's CNN verdicts with nine seeds)
+scripts/run_phase14.py  Phase 14 pipeline (one-shot confirmation on untouched days)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -629,6 +651,30 @@ bit for bit on all 72 jobs.
   500 ms, CI < 0 on none.
 
 Details: [docs/results-phase13.md](docs/results-phase13.md).
+
+## Phase 14 headline (one-shot confirmation on untouched days, 100 ms)
+
+Five of six pre-registered hypotheses held. The frozen Phase 8 job (ridge,
+trees, nine-seed CNN, one core) was run once on 8 test days no phase had used
+(the 4th of each month, 2023-08 … 2024-03), and judged by the average effect
+across the nine contracts, with an interval that includes day and seed noise.
+
+* The ranking replicates at about its old size: GBM − ridge +1.74 pp
+  [+1.28, +2.19], CNN − ridge +1.09 [+0.65, +1.52], GBM − CNN +0.65
+  [+0.32, +0.99]. On the old days these were +1.85, +1.06 and +0.79. None of
+  the new − old differences is distinguishable from zero (H58, H60–H63
+  supported).
+* The CNN beats ridge on 6 of 9 contracts, short of Phase 8's 7 (H59 not
+  supported, as predicted). The misses are BNB, SOL and XRP; on the old days
+  they were ADA, BTC and SOL.
+* No single CNN seed beats ridge at 100 ms (8 of 9 have a negative pooled
+  mean); every three-seed ensemble does.
+* The trees lead the CNN only at 100 ms; at 500 ms and 1 s they are level.
+* The days lie within the same ten months as the old ones (the free
+  tick-level archive ends on 2024-03-30), so this says nothing about later
+  regimes.
+
+Details: [docs/results-phase14.md](docs/results-phase14.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence

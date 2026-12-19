@@ -5,6 +5,11 @@ Produced by `python scripts/run_phase13.py` (stages `check`, `fit`, `report`,
 committed before any Phase 13 out-of-sample statistic was computed. All tables
 are in [`reports/phase13/`](../reports/phase13/).
 
+> **Follow-up (Phase 14).** The same job on 8 untouched test days gives the
+> same picture: CNN − ridge is positive pooled (+1.09 pp) but CI > 0 on 6 of
+> 9 contracts, with BNB, SOL and XRP missing; no single seed beats ridge. See
+> [results-phase14.md](results-phase14.md).
+
 > **Scope.** Phase 8's CNN jobs, refitted with **nine seeds** (0, 1, …, 8)
 > instead of three. The data are nine Binance USD-M perpetuals with 8
 > walk-forward test days (the first of each month, 2023-08-01 … 2024-03-01).

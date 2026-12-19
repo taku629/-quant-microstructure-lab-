@@ -398,10 +398,26 @@ Open items found during Phase 13
      panel), but the panels also differ in contracts and test days. A
      same-panel comparison with nine seeds is untested — `eval`
 
-Phase 14 (plan committed; data and fit **not** started; plan and issue list in
-[phase14-plan.md](phase14-plan.md)): the frozen Phase 8 job, once, on ten
-untouched days (the 4th of each month), judged with a pooled, seed-aware
-statistic (items 113, 117).
+Phase 14 (implemented; plan and issue list in [phase14-plan.md](phase14-plan.md),
+results in [results-phase14.md](results-phase14.md)): the frozen Phase 8 job,
+once, on ten untouched days (the 4th of each month), judged with a pooled,
+seed-aware statistic (items 113, 117).
+
+119. ~~**eval: one-shot confirmation on untouched days**~~ — done: P14-1 …
+     P14-4. GBM > nine-seed CNN > ridge at 100 ms replicates at about its old
+     size; the CNN's per-contract count against ridge is again 6 of 9
+120. **data: a later regime** — the free tick-level `bookTicker` archive ends
+     on 2024-03-30, so every panel lies in 2023-05 … 2024-03. Whether the
+     rankings persist needs another free source of tick-level L1 data
+     (e.g. Tardis.dev free files, once the quota allows) — `data`
+121. **eval: retire count rules for model comparisons** — with 8 test days,
+     "CI > 0 on ≥ 7 of 9" mostly measures power: the CNN − ridge misses
+     moved from ADA, BTC, SOL to BNB, SOL, XRP with the same pooled effect.
+     Later phases should pre-register a pooled statistic, with seed noise,
+     as the primary criterion — `eval`
+122. **eval: the best configuration on fresh days** — Phase 14 confirmed the
+     frozen two-day job only; the consecutive-day, longer-training setting
+     of Phases 9–11 has not been tested on unused days — `eval`
 
 Phase 15+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

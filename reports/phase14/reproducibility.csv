@@ -1,0 +1,26 @@
+symbol,test_date,item,identical
+DOGEUSDT,2024-03-04,predictions ridge full 100ms,True
+DOGEUSDT,2024-03-04,predictions ridge full 500ms,True
+DOGEUSDT,2024-03-04,predictions ridge full 1000ms,True
+DOGEUSDT,2024-03-04,predictions ridge full 5000ms,True
+DOGEUSDT,2024-03-04,predictions GBM full 100ms,True
+DOGEUSDT,2024-03-04,predictions GBM full 500ms,True
+DOGEUSDT,2024-03-04,predictions GBM full 1000ms,True
+DOGEUSDT,2024-03-04,predictions GBM full 5000ms,True
+DOGEUSDT,2024-03-04,predictions ridge window 100ms,True
+DOGEUSDT,2024-03-04,predictions ridge window 500ms,True
+DOGEUSDT,2024-03-04,predictions ridge window 1000ms,True
+DOGEUSDT,2024-03-04,predictions ridge window 5000ms,True
+DOGEUSDT,2024-03-04,predictions CNN seed 0,True
+DOGEUSDT,2024-03-04,predictions CNN seed 1,True
+DOGEUSDT,2024-03-04,predictions CNN seed 2,True
+DOGEUSDT,2024-03-04,predictions CNN seed 3,True
+DOGEUSDT,2024-03-04,predictions CNN seed 4,True
+DOGEUSDT,2024-03-04,predictions CNN seed 5,True
+DOGEUSDT,2024-03-04,predictions CNN seed 6,True
+DOGEUSDT,2024-03-04,predictions CNN seed 7,True
+DOGEUSDT,2024-03-04,predictions CNN seed 8,True
+DOGEUSDT,2024-03-04,predictions CNN,True
+DOGEUSDT,2024-03-04,all R² values,True
+DOGEUSDT,2024-03-04,chosen settings,True
+DOGEUSDT,2024-03-04,sufficient statistics,True

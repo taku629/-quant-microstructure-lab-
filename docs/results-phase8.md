@@ -4,7 +4,10 @@ Produced by `python scripts/run_phase8.py` (stages `fit`, `econ`, `report`,
 `repro`). **Addendum (Phase 10):** the whole run was repeated with every
 process on one core; H36 does not survive it and is marked *fragile*
 (Section I). **Addendum (Phase 13):** with nine CNN seeds, H36 is again 6 of
-9 (not supported) and H37 holds (Section J). Plan and pre-registered hypotheses: [phase8-plan.md](phase8-plan.md),
+9 (not supported) and H37 holds (Section J). **Addendum (Phase 14):** on 8
+untouched test days, the ranking GBM full > CNN > ridge full at 100 ms
+replicates at about the same size, and the CNN again beats ridge on 6 of 9
+contracts ([results-phase14.md](results-phase14.md)). Plan and pre-registered hypotheses: [phase8-plan.md](phase8-plan.md),
 committed before any Phase 8 out-of-sample statistic was computed. All tables
 are in [`reports/phase8/`](../reports/phase8/); the run configuration, library
 versions and thread settings are in `run_metadata.json`. Rows and files marked

@@ -141,9 +141,10 @@ pipeline; it is **not** enough for general conclusions.
   Phase 8's CNN verdicts against ridge (H36) and the trees (H37) re-judged
   with nine seeds on one core, with a leave-one-day-out rule; Phase 11's CNN
   against the trees with nine seeds from the Phase 12 predictions.
-* **Phase 14 (planned, see [phase14-plan.md](phase14-plan.md)).** A one-shot
-  confirmation: the frozen Phase 8 job (ridge, trees, nine-seed CNN) on ten
-  days no phase has used, judged by the average effect across contracts with
-  an interval that includes seed noise.
+* **Phase 14 (done, see [phase14-plan.md](phase14-plan.md), [results-phase14.md](results-phase14.md)).**
+  A one-shot confirmation: the frozen Phase 8 job (ridge, trees, nine-seed
+  CNN) on ten days no phase had used, judged by the average effect across
+  contracts with an interval that includes seed noise, together with Phase 8's
+  count rules and a check that each effect kept at least half its size.
 * **Later phases (not started; need approval).** Depth beyond L1, other
   venues, larger models. No live trading, ever.
