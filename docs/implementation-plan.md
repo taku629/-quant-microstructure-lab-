@@ -398,5 +398,10 @@ Open items found during Phase 13
      panel), but the panels also differ in contracts and test days. A
      same-panel comparison with nine seeds is untested — `eval`
 
-Phase 14+ (do **not** start without approval): multi-level depth (Tardis.dev
+Phase 14 (plan committed; data and fit **not** started; plan and issue list in
+[phase14-plan.md](phase14-plan.md)): the frozen Phase 8 job, once, on ten
+untouched days (the 4th of each month), judged with a pooled, seed-aware
+statistic (items 113, 117).
+
+Phase 15+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.
