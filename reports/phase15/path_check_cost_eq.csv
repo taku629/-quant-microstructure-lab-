@@ -1,0 +1,2 @@
+config,fit_seconds,max_rss_gb,cpu_cores,xla_threads
+eq,3062,3.788,1,1

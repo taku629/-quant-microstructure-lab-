@@ -1,0 +1,37 @@
+symbol,test_date,config,reference,item,identical
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest ridge full 100ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest ridge full 500ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest ridge full 1000ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest ridge full 5000ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest GBM full 100ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest GBM full 500ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest GBM full 1000ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest GBM full 5000ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest ridge window 100ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest ridge window 500ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest ridge window 1000ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,digest ridge window 5000ms,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,R² ridge full,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,R² GBM full,True
+BTCUSDT,2023-11-23,eq,phase11 H=0,R² ridge window,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,digest CNN seed 0,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,digest CNN seed 1,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,digest CNN seed 2,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,digest CNN seed 3,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,digest CNN seed 4,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,digest CNN seed 5,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,digest CNN seed 6,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,digest CNN seed 7,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,digest CNN seed 8,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,digest CNN,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,R² CNN seed 0,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,R² CNN seed 1,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,R² CNN seed 2,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,R² CNN seed 3,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,R² CNN seed 4,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,R² CNN seed 5,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,R² CNN seed 6,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,R² CNN seed 7,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,R² CNN seed 8,True
+BTCUSDT,2023-11-23,eq,phase12 H=0,R² CNN,True
+BTCUSDT,2023-11-23,eq,this job,nine-seed R² from sufficient statistics (|diff| < 1e-6),True
