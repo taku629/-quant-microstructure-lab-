@@ -419,5 +419,10 @@ seed-aware statistic (items 113, 117).
      frozen two-day job only; the consecutive-day, longer-training setting
      of Phases 9–11 has not been tested on unused days — `eval`
 
-Phase 15+ (do **not** start without approval): multi-level depth (Tardis.dev
+Phase 15 (plan committed; data and fit **not** started; plan and issue list in
+[phase15-plan.md](phase15-plan.md)): Phases 9–12's 16-day, recency-weighted
+training against 2 days and against equal weights, once, on two untouched
+20-day blocks (items 121, 122).
+
+Phase 16+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

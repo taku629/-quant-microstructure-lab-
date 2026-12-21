@@ -114,7 +114,8 @@ COMPARISONS = {
 HYPOTHESES = {"H64": ("GBM: 16d H=4 - 2d", 100), "H65": ("CNN: 16d H=4 - 2d", 100),
               "H66": ("CNN gain - GBM gain (16d H=4 vs 2d)", 100), "H67": ("GBM: H=4 - equal", 100),
               "H68": ("CNN: H=4 - equal", 100), "H69": ("CNN - GBM, 16d H=4", 500)}
-SIZE_HYPOTHESES = {"H70": ("GBM: 16d H=4 - 2d", 100), "H71": ("CNN: 16d H=4 - 2d", 100)}
+SIZE_HYPOTHESES = {"H70": ("GBM: 16d H=4 - 2d", 100), "H71": ("CNN: 16d H=4 - 2d", 100),
+                   "H72": ("CNN - GBM, 16d H=4", 500)}
 
 
 def parse_args():
@@ -443,12 +444,13 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
     # ---- by block (4 test days each; secondary)
     blk = []
     for bname, b in BLOCKS.items():
-        keep = [i for i, d in enumerate(TEST_DAYS) if d in b]
+        keep = [i for i, d in enumerate(TEST_DAYS) if d in b[-N_TEST:]]
         for h in HORIZONS:
             for name, coefs in COMPARISONS.items():
                 blk.append({"block": bname, "test_days": f"{b[-N_TEST]} … {b[-1]}", "horizon_ms": h,
                             "comparison": name} | combine(new_arr[h], coefs, keep))
-    pd.DataFrame(blk).to_csv(out / "pooled_by_block.csv", index=False, float_format="%.6g")
+    blk = pd.DataFrame(blk)
+    blk.to_csv(out / "pooled_by_block.csv", index=False, float_format="%.6g")
 
     # ---- leave one test day out (100 ms; 500 ms for H69)
     loo = []
@@ -479,9 +481,12 @@ def report(root: Path, out: Path, symbols: list[str]) -> None:
     hyp = []
     for hname, (comp, h) in HYPOTHESES.items():
         v = pool[(pool.horizon_ms == h) & (pool.comparison == comp)].iloc[0]
+        bm = blk[(blk.horizon_ms == h) & (blk.comparison == comp)].set_index("block")["mean"]
         hyp.append({"hypothesis": hname, "comparison": comp, "horizon_ms": h,
-                    "criterion": "pooled lower end > 0", "mean": v["mean"], "lo": v["lo"], "hi": v["hi"],
-                    "holds": bool(v["lo"] > 0)})
+                    "criterion": "(a) pooled lower end > 0 and (b) mean > 0 in each block", "mean": v["mean"],
+                    "lo": v["lo"], "hi": v["hi"], "pooled_holds": bool(v["lo"] > 0),
+                    **{f"block {k} mean": float(bm[k]) for k in BLOCKS},
+                    "blocks_hold": bool((bm > 0).all()), "holds": bool(v["lo"] > 0 and (bm > 0).all())})
     for hname, (comp, h) in SIZE_HYPOTHESES.items():
         o = old[(old.horizon_ms == h) & (old.comparison == comp)].iloc[0]
         hyp.append({"hypothesis": hname, "comparison": comp, "horizon_ms": h,
