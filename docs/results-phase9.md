@@ -8,6 +8,11 @@ out-of-sample statistic was computed. All tables are in
 and thread settings are in `run_metadata.json`. Rows and files marked
 *exploratory* were **not** pre-registered.
 
+**Addendum (Phase 15):** on two untouched blocks, 16 training days (with a
+4-day half-life) beat 2 days by +0.62 pp for the trees and +1.49 pp for the
+nine-seed CNN at 100 ms, so the learning-curve gain replicates
+([results-phase15.md](results-phase15.md)).
+
 > **Scope.** How does each forecaster's out-of-sample R² change with the number
 > of training days? Four Binance USD-M perpetuals (BTCUSDT, SOLUSDT, LTCUSDT,
 > ADAUSDT; relative tick 0.03–2.84 bps), 24 consecutive days

@@ -1,0 +1,72 @@
+{
+ "version": "0.1.0",
+ "thread_env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMBA_NUM_THREADS": "1",
+  "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
+ },
+ "fit_jobs_pinned_to_one_core": true,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "scikit-learn": "1.10.0",
+ "jax": "0.12.1",
+ "jaxlib": "0.12.1",
+ "optax": "0.2.9",
+ "symbols": [
+  "BTCUSDT",
+  "SOLUSDT",
+  "LTCUSDT",
+  "ADAUSDT"
+ ],
+ "blocks": {
+  "A": [
+   "2023-07-04",
+   "2023-07-23"
+  ],
+  "B": [
+   "2024-02-04",
+   "2024-02-23"
+  ]
+ },
+ "test_days": [
+  "2023-07-20",
+  "2023-07-21",
+  "2023-07-22",
+  "2023-07-23",
+  "2024-02-20",
+  "2024-02-21",
+  "2024-02-22",
+  "2024-02-23"
+ ],
+ "old_test_days": [
+  "2023-11-23",
+  "2023-11-24",
+  "2023-11-25",
+  "2023-11-26",
+  "2023-11-27",
+  "2023-11-28",
+  "2023-11-29",
+  "2023-11-30"
+ ],
+ "configs": {
+  "n2": "2 days, unweighted",
+  "eq": "16 days, equal weights",
+  "h4": "16 days, half-life 4 days"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "n_seed_resamples": 2000,
+ "resample_seed": 15
+}

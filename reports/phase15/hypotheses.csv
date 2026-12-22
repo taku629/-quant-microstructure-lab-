@@ -1,0 +1,10 @@
+hypothesis,comparison,horizon_ms,criterion,mean,lo,hi,pooled_holds,block A mean,block B mean,blocks_hold,holds,old_mean,threshold,new_minus_old_lo,new_minus_old_hi
+H64,GBM: 16d H=4 - 2d,100,(a) pooled lower end > 0 and (b) mean > 0 in each block,0.00624923,0.00531789,0.00718057,True,0.00563824,0.00686023,True,True,,,,
+H65,CNN: 16d H=4 - 2d,100,(a) pooled lower end > 0 and (b) mean > 0 in each block,0.0149445,0.0127846,0.0171044,True,0.0150952,0.0147937,True,True,,,,
+H66,CNN gain - GBM gain (16d H=4 vs 2d),100,(a) pooled lower end > 0 and (b) mean > 0 in each block,0.00869526,0.00662151,0.010769,True,0.009457,0.00793351,True,True,,,,
+H67,GBM: H=4 - equal,100,(a) pooled lower end > 0 and (b) mean > 0 in each block,-0.000311601,-0.000775096,0.000151895,False,-0.0001549,-0.000468302,False,False,,,,
+H68,CNN: H=4 - equal,100,(a) pooled lower end > 0 and (b) mean > 0 in each block,-0.000671199,-0.00212386,0.000781463,False,-7.78468e-05,-0.00126455,False,False,,,,
+H69,"CNN - GBM, 16d H=4",500,(a) pooled lower end > 0 and (b) mean > 0 in each block,0.0100792,0.00722667,0.0129317,True,0.00837253,0.0117858,True,True,,,,
+H70,GBM: 16d H=4 - 2d,100,new pooled mean >= 0.5 x old pooled mean (point estimates),0.00624923,,,,,,,True,0.00863908,0.00431954,-0.00447109,-0.000308601
+H71,CNN: 16d H=4 - 2d,100,new pooled mean >= 0.5 x old pooled mean (point estimates),0.0149445,,,,,,,True,0.0146133,0.00730666,-0.00305442,0.00371675
+H72,"CNN - GBM, 16d H=4",500,new pooled mean >= 0.5 x old pooled mean (point estimates),0.0100792,,,,,,,True,0.00911355,0.00455677,-0.00276385,0.00469509

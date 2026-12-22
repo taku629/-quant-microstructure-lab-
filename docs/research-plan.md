@@ -146,9 +146,10 @@ pipeline; it is **not** enough for general conclusions.
   CNN) on ten days no phase had used, judged by the average effect across
   contracts with an interval that includes seed noise, together with Phase 8's
   count rules and a check that each effect kept at least half its size.
-* **Phase 15 (planned, see [phase15-plan.md](phase15-plan.md)).** The
+* **Phase 15 (done, see [phase15-plan.md](phase15-plan.md), [results-phase15.md](results-phase15.md)).** The
   longer, recency-weighted training of Phases 9–12 (16 days, half-life 4
   days) against 2 days and against equal weights, with the nine-seed CNN and
-  the trees, once on two untouched blocks (July 2023, February 2024).
+  the trees, once on two untouched blocks (July 2023, February 2024). More
+  days replicate; recency weighting does not.
 * **Later phases (not started; need approval).** Depth beyond L1, other
   venues, larger models. No live trading, ever.

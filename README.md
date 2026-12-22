@@ -14,10 +14,11 @@ predictability, latency, and transaction costs (simulated, never live).
   [phase 6](docs/results-phase6.md), [phase 7](docs/results-phase7.md), [phase 8](docs/results-phase8.md),
   [phase 9](docs/results-phase9.md), [phase 10](docs/results-phase10.md),
   [phase 11](docs/results-phase11.md), [phase 12](docs/results-phase12.md),
-  [phase 13](docs/results-phase13.md) and [phase 14](docs/results-phase14.md), including the hypotheses that were
+  [phase 13](docs/results-phase13.md), [phase 14](docs/results-phase14.md) and
+  [phase 15](docs/results-phase15.md), including the hypotheses that were
   **not** supported.
 
-**Status: Phase 14 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 15 complete.** Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs
@@ -55,6 +56,9 @@ Phase 13: Phase 8's CNN verdicts against ridge and the trees re-judged with
 nine seeds.
 Phase 14: a one-shot confirmation. The frozen Phase 8 job was run once on ten
 days that no phase had used (the 4th of each month).
+Phase 15: a second one-shot test. 16 training days, weighted by recency or
+equally, against 2 days, run once on two untouched 20-day blocks of four
+perpetuals.
 No further phase is started. See [docs/research-plan.md](docs/research-plan.md).
 
 ## Reproduce Phase 1 (Ubuntu / WSL2)
@@ -321,6 +325,28 @@ time) and stores only sufficient statistics of the test predictions. The old-day
 comparison in the report needs Phase 13's predictions and Phase 10's one-core
 cache. Outputs go to `reports/phase14/`.
 
+### Phase 15
+
+```bash
+pip install -e ".[deep]"
+python scripts/run_phase15.py --stage oldref --jobs 3                     # 2-day job with 9 seeds on Phase 9's test days
+python scripts/run_phase15.py --stage check --configs eq                  # 16-day paths vs Phases 11 and 12
+python scripts/run_phase15.py --stage check --configs h4
+python scripts/run_phase15.py --stage data --jobs 2 --mem-gb 13.5         # two 20-day blocks, 4 contracts (grid BTCUSDT alone)
+python scripts/run_phase15.py --stage fit --jobs 3 --mem-gb 13.5          # 96 jobs: 3 configurations, CNN with 9 seeds, one core each
+python scripts/run_phase15.py --stage report                              # pooled statistic, block rule, hypotheses, tables, figure
+python scripts/run_phase15.py --stage repro                               # optional: refit one job, compare bit for bit
+```
+
+Measured in our container (4 cores, 16 GB): the data stage writes 7.4 GB of
+grids to the git-ignored `data/processed/phase15/` and deletes the raw zips.
+Gridding one BTCUSDT day of February 2024 needs up to 9 GB, so grid
+BTCUSDT on its own (`--symbols BTCUSDT --jobs 1`). The fit stage takes
+75.6 CPU-hours (medians of 12 min for a 2-day job and about an hour for a
+16-day job, at most 3.9 GB each; about 31 h with three jobs at a time). The
+old-day reference needs Phase 9's, 11's and 12's caches. Outputs go to
+`reports/phase15/`.
+
 ## Layout
 
 ```
@@ -363,6 +389,7 @@ scripts/run_phase11.py  Phase 11 pipeline (recency-weighted training days)
 scripts/run_phase12.py  Phase 12 pipeline (CNN verdicts against the seed draw)
 scripts/run_phase13.py  Phase 13 pipeline (Phase 8's CNN verdicts with nine seeds)
 scripts/run_phase14.py  Phase 14 pipeline (one-shot confirmation on untouched days)
+scripts/run_phase15.py  Phase 15 pipeline (16 recency-weighted training days on untouched blocks)
 tests/                  pytest suite (incl. causality / no-look-ahead tests)
 docs/                   research plan, data source notes, results, issue list
 reports/phase*/         generated figures and aggregate tables (no raw data)
@@ -675,6 +702,29 @@ across the nine contracts, with an interval that includes day and seed noise.
   regimes.
 
 Details: [docs/results-phase14.md](docs/results-phase14.md).
+
+## Phase 15 headline (longer training on untouched days)
+
+Seven of nine pre-registered hypotheses held. Three frozen configurations
+(2 training days; 16 days with equal weights; 16 days with a 4-day
+half-life) were run once on 8 test days in two untouched blocks (July 2023,
+February 2024) for four perpetuals.
+
+* Training on 16 days instead of 2 replicates: at 100 ms +0.62 pp
+  [+0.53, +0.72] for the trees (old +0.86) and +1.49 pp [+1.28, +1.71] for
+  the nine-seed CNN (old +1.46). The CNN gains more (H64–H66, H70, H71
+  supported).
+* Weighting recent days more does **not** replicate: H=4 − equal is
+  −0.03 pp for the trees and −0.07 pp for the CNN, both intervals
+  including zero and both negative in each block (H67, H68 not supported).
+  Equal weights do as well.
+* With 16 days the CNN beats the trees at 500 ms, +1.01 pp [+0.72, +1.29],
+  on all four contracts (H69, H72 supported). At 100 ms it leads by
+  +0.48 pp, mostly on BTCUSDT; with 2 days the trees lead (−0.39 pp).
+* Much of the 100 ms gain from longer training is on BTCUSDT. Both blocks
+  lie in the same ten months as every earlier phase.
+
+Details: [docs/results-phase15.md](docs/results-phase15.md).
 Open questions: [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Data licence

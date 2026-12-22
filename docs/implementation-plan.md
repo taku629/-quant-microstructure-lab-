@@ -393,7 +393,10 @@ Open items found during Phase 13
      below ridge at 100 ms on the Phase 8 panel; three and nine seeds are
      above. Comparisons of networks with linear models should fix and report
      the ensemble size; the gain beyond nine seeds is untested — `models`
-118. **eval: CNN against the trees by training length** — the trees beat the
+118. ~~**eval: CNN against the trees by training length**~~ — answered
+     in Phase 15 on one panel: with 2 days the trees lead at 100 ms
+     (−0.39 pp CNN − GBM), with 16 days the CNN leads (+0.48 pp, mostly
+     BTCUSDT; +1.01 pp at 500 ms). Originally: the trees beat the
      CNN with 2 training days (Phase 8 panel) and not with 16 (Phase 9
      panel), but the panels also differ in contracts and test days. A
      same-panel comparison with nine seeds is untested — `eval`
@@ -415,14 +418,32 @@ seed-aware statistic (items 113, 117).
      moved from ADA, BTC, SOL to BNB, SOL, XRP with the same pooled effect.
      Later phases should pre-register a pooled statistic, with seed noise,
      as the primary criterion — `eval`
-122. **eval: the best configuration on fresh days** — Phase 14 confirmed the
+122. ~~**eval: the best configuration on fresh days**~~ — done in
+     Phase 15. Originally: Phase 14 confirmed the
      frozen two-day job only; the consecutive-day, longer-training setting
      of Phases 9–11 has not been tested on unused days — `eval`
 
-Phase 15 (plan committed; data and fit **not** started; plan and issue list in
-[phase15-plan.md](phase15-plan.md)): Phases 9–12's 16-day, recency-weighted
-training against 2 days and against equal weights, once, on two untouched
-20-day blocks (items 121, 122).
+Phase 15 (implemented; plan and issue list in [phase15-plan.md](phase15-plan.md),
+results in [results-phase15.md](results-phase15.md)): Phases 9–12's 16-day,
+recency-weighted training against 2 days and against equal weights, once, on
+two untouched 20-day blocks (items 121, 122).
+
+123. ~~**eval: longer and recency-weighted training on untouched days**~~ —
+     done: P15-1 … P15-4. 16 days beat 2 for both models (most for the CNN);
+     a 4-day half-life does not beat equal weights (H67, H68 not supported)
+124. **models: drop recency weighting as the default** — Phase 11's H = 4
+     gain was specific to its block. Later phases should train on 16 days
+     with equal weights unless a new test supports weighting — `models`
+125. **eval: per-contract concentration** — much of the 100 ms gain from
+     longer training, and the CNN's 100 ms lead over the trees, comes from
+     BTCUSDT. Whether it is the contract's tick size, its volume or its
+     share of the panel is untested — `eval`
+126. **eval: more than 16 days** — the CNN's gain from 2 to 16 days has not
+     levelled off at 100 ms; 24 or 32 days are untested, and memory
+     (3.9 GB per 16-day job) is the limit on this machine — `eval`, `infra`
+127. **infra: data-stage memory** — gridding one BTCUSDT day of February
+     2024 needs up to 9 GB; the data stage should cap its parallelism by
+     measured size, not by day count — `infra`
 
 Phase 16+ (do **not** start without approval): multi-level depth (Tardis.dev
 free files, once the anonymous quota allows), other venues, larger models.

@@ -6,6 +6,12 @@ committed before any Phase 11 out-of-sample statistic was computed. All tables
 are in [`reports/phase11/`](../reports/phase11/). Rows and files marked
 *exploratory* were **not** pre-registered.
 
+**Addendum (Phase 15):** on two untouched blocks (July 2023, February 2024),
+H = 4 does **not** beat equal weights: −0.03 pp for the trees and −0.07 pp
+for the nine-seed CNN at 100 ms, both intervals including zero. The gain of
+16 days over 2 replicates. The recency result here is specific to this
+block ([results-phase15.md](results-phase15.md)).
+
 > **Scope.** Same panel, models and settings as Phases 9 and 10: four Binance
 > USD-M perpetuals, test days 2023-11-23 … 2023-11-30, ridge on 8 hand-built
 > features (ridge full), ridge on the 32-step window (ridge window),
