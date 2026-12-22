@@ -90,10 +90,15 @@ What this settles and what it does not:
 * **One core per fit.** All 96 jobs ran on one CPU core and one XLA thread
   (`chosen_settings.csv`). The report checks this and refuses to run
   otherwise.
-* **Refit check.** LTCUSDT 2024-02-23 (`h4`) is being refitted from scratch
-  and compared bit for bit; the result is added when it finishes.
+* **Refit check (passed).** LTCUSDT 2024-02-23 (`h4`) was refitted from
+  scratch after the main run. All **25 of 25** items are identical
+  (`reproducibility.csv`):
+  * the prediction digests of ridge full, GBM full and ridge window at
+    four horizons;
+  * the digests of CNN seeds 0-8 and of the ensemble;
+  * all R² values, the chosen settings and the sufficient statistics.
 * **Report rerun.** Running the report stage a second time gave
-  byte-identical CSVs and figure (md5).
+  byte-identical output for all 18 files in `reports/phase15/` (md5).
 * **One shot.** The hypotheses were computed by the first report run.
   Nothing in the code, settings or statistic was changed after the data
   stage started (`git diff` against `1f61239` was empty before the fit
