@@ -24,6 +24,15 @@ Checked on 2026-12-03/04 from this project's build environment.
   this project's environment returned code 277 with `retryAfterSeconds` ≈ 1.08 M
   (≈ 12.5 days). `qml.data.download` retries 429 with back-off; if you get code
   277, wait or use another network.
+* **Re-checked on 2026-12-23** (for a later-regime test, implementation-plan
+  item 120): every request for `binance-futures` `quotes`, `trades` and
+  `book_ticker` on 2024-06-01, 2025-06-01 and 2025-07-01 returned code 277,
+  with `retryAfterSeconds` between about 0.2 M and 0.96 M (2.5–11 days),
+  varying from request to request. One request first answered 302 and the
+  next request for the same file answered 277. The limit seems to apply to
+  a shared pool of egress addresses, so it cannot be relied on from this
+  environment. A download from another network (e.g. the user's own
+  machine) may work.
 
 ## `quotes` schema (observed in the downloaded file)
 
@@ -75,6 +84,12 @@ Checked on 2026-12-13.
   exists for older dates only. Every date we requested from 2023-06-01 to
   2024-03-15 was present; 2024-04-01 and later (e.g. 2025-11-01) return 404.
   Earlier dates were not probed systematically.
+* **The last USD-M futures `bookTicker` day is 2024-03-30** (bucket listing
+  for BTCUSDT, checked 2026-12-23). Later days have futures `trades` and
+  `bookDepth`, but `bookDepth` is not a substitute. It holds snapshots
+  about every 20–60 s of the cumulative depth within ±1 … ±5% of the price
+  (`timestamp, percentage, depth, notional`), with no best bid or ask. It
+  cannot support the 100 ms L1 models of Phases 3–15.
 
 ## Spot `trades` (no header row)
 
