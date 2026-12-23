@@ -18,7 +18,8 @@ predictability, latency, and transaction costs (simulated, never live).
   [phase 15](docs/results-phase15.md), including the hypotheses that were
   **not** supported.
 
-**Status: Phase 15 complete.** Phase 1: data pipeline and descriptive/univariate
+**Status: Phase 15 complete.** What the fifteen phases established, what was
+overturned and what is untested: [docs/synthesis.md](docs/synthesis.md). Phase 1: data pipeline and descriptive/univariate
 analysis on one day. Phase 2: trades, trade-flow imbalance, Stoikov micro-price,
 ridge models with bootstrap CIs, cost break-even, tick-by-tick vs conflated feeds.
 Phase 3: a 10-day tick-by-tick futures panel, walk-forward ridge vs

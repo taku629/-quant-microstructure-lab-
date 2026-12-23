@@ -32,7 +32,23 @@ Checked on 2026-12-03/04 from this project's build environment.
   next request for the same file answered 277. The limit seems to apply to
   a shared pool of egress addresses, so it cannot be relied on from this
   environment. A download from another network (e.g. the user's own
-  machine) may work.
+  machine) may work. The limit is also intermittent: on the same day one
+  file (`binance-futures` `quotes`, BTCUSDT 2024-04-01, 18.4 MB) did
+  download, and the next request was refused again.
+* **`binance-futures` `quotes` are not tick-by-tick** (BTCUSDT 2024-04-01,
+  measured 2026-12-23; the file was deleted after the check). It has
+  1,300,451 rows. The gap between consecutive exchange timestamps is at
+  least 51 ms, with a median of 52 ms and a 99th percentile of 240 ms. That
+  is a ~50 ms snapshot feed, against 9–15 million tick-by-tick
+  `bookTicker` updates per BTCUSDT day on data.binance.vision in 2023
+  (`reports/phase15/data_summary.csv`). A later-regime test on it would
+  change the feed and the period at once. Tardis.dev's `book_ticker` type
+  should be the tick-by-tick stream, but it could not be downloaded to
+  check (quota).
+* `scripts/fetch_tardis_free.py` downloads free files (default:
+  `binance-futures` `book_ticker` and `trades`, nine contracts,
+  2024-04 … 2026-12). It records each file's SHA-256 in a manifest and
+  stops at the first code-277 refusal. Rerun it to resume.
 
 ## `quotes` schema (observed in the downloaded file)
 
