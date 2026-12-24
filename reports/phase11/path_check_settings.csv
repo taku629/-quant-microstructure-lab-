@@ -1,0 +1,19 @@
+setting,phase9,weighted,identical
+ridge full alpha 100ms,0.0,0.0,True
+ridge full alpha 500ms,0.0,0.0,True
+ridge full alpha 1000ms,0.0,0.0,True
+ridge full alpha 5000ms,0.0,0.0,True
+GBM iterations 100ms,124.0,128.0,False
+GBM iterations 500ms,203.0,179.0,False
+GBM iterations 1000ms,76.0,73.0,False
+GBM iterations 5000ms,53.0,59.0,False
+ridge window alpha 100ms,0.01,0.01,True
+ridge window alpha 500ms,0.0,0.0,True
+ridge window alpha 1000ms,0.0,0.0,True
+ridge window alpha 5000ms,0.1,0.1,True
+CNN seed 0 best epoch,2.0,2.0,True
+CNN seed 0 epochs run,5.0,5.0,True
+CNN seed 1 best epoch,4.0,4.0,True
+CNN seed 1 epochs run,7.0,7.0,True
+CNN seed 2 best epoch,7.0,7.0,True
+CNN seed 2 epochs run,10.0,10.0,True

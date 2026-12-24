@@ -1,0 +1,26 @@
+symbol,test_date,config,item,identical
+LTCUSDT,2024-02-23,h4,predictions ridge full 100ms,True
+LTCUSDT,2024-02-23,h4,predictions ridge full 500ms,True
+LTCUSDT,2024-02-23,h4,predictions ridge full 1000ms,True
+LTCUSDT,2024-02-23,h4,predictions ridge full 5000ms,True
+LTCUSDT,2024-02-23,h4,predictions GBM full 100ms,True
+LTCUSDT,2024-02-23,h4,predictions GBM full 500ms,True
+LTCUSDT,2024-02-23,h4,predictions GBM full 1000ms,True
+LTCUSDT,2024-02-23,h4,predictions GBM full 5000ms,True
+LTCUSDT,2024-02-23,h4,predictions ridge window 100ms,True
+LTCUSDT,2024-02-23,h4,predictions ridge window 500ms,True
+LTCUSDT,2024-02-23,h4,predictions ridge window 1000ms,True
+LTCUSDT,2024-02-23,h4,predictions ridge window 5000ms,True
+LTCUSDT,2024-02-23,h4,predictions CNN seed 0,True
+LTCUSDT,2024-02-23,h4,predictions CNN seed 1,True
+LTCUSDT,2024-02-23,h4,predictions CNN seed 2,True
+LTCUSDT,2024-02-23,h4,predictions CNN seed 3,True
+LTCUSDT,2024-02-23,h4,predictions CNN seed 4,True
+LTCUSDT,2024-02-23,h4,predictions CNN seed 5,True
+LTCUSDT,2024-02-23,h4,predictions CNN seed 6,True
+LTCUSDT,2024-02-23,h4,predictions CNN seed 7,True
+LTCUSDT,2024-02-23,h4,predictions CNN seed 8,True
+LTCUSDT,2024-02-23,h4,predictions CNN,True
+LTCUSDT,2024-02-23,h4,all R² values,True
+LTCUSDT,2024-02-23,h4,chosen settings,True
+LTCUSDT,2024-02-23,h4,sufficient statistics,True

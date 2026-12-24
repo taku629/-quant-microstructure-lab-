@@ -1,0 +1,3 @@
+queue_model,n_symbol_days,max_abs_diff_fill_rate,max_abs_diff_markout_1s
+pessimistic,90,4.95875e-07,4.89059e-06
+proportional,90,4.82728e-07,4.85626e-06

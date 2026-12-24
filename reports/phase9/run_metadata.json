@@ -1,0 +1,116 @@
+{
+ "version": "0.1.0",
+ "thread_env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMBA_NUM_THREADS": "1",
+  "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
+ },
+ "fit_jobs_pinned_to_one_core": true,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "scikit-learn": "1.10.0",
+ "jax": "0.12.1",
+ "jaxlib": "0.12.1",
+ "optax": "0.2.9",
+ "symbols": [
+  "BTCUSDT",
+  "SOLUSDT",
+  "LTCUSDT",
+  "ADAUSDT"
+ ],
+ "block": [
+  "2023-11-07",
+  "2023-11-08",
+  "2023-11-09",
+  "2023-11-10",
+  "2023-11-11",
+  "2023-11-12",
+  "2023-11-13",
+  "2023-11-14",
+  "2023-11-15",
+  "2023-11-16",
+  "2023-11-17",
+  "2023-11-18",
+  "2023-11-19",
+  "2023-11-20",
+  "2023-11-21",
+  "2023-11-22",
+  "2023-11-23",
+  "2023-11-24",
+  "2023-11-25",
+  "2023-11-26",
+  "2023-11-27",
+  "2023-11-28",
+  "2023-11-29",
+  "2023-11-30"
+ ],
+ "test_days": [
+  "2023-11-23",
+  "2023-11-24",
+  "2023-11-25",
+  "2023-11-26",
+  "2023-11-27",
+  "2023-11-28",
+  "2023-11-29",
+  "2023-11-30"
+ ],
+ "windows": [
+  1,
+  2,
+  4,
+  8,
+  16
+ ],
+ "config": {
+  "horizons_ms": [
+   100,
+   500,
+   1000,
+   5000
+  ],
+  "train_stride": 5,
+  "val_fraction": 0.2,
+  "alphas": [
+   0.0,
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ],
+  "gbm": {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 500,
+   "l2_regularization": 1.0,
+   "max_iter": 300,
+   "early_stopping": false,
+   "random_state": 0
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "window_steps": 32,
+  "net": {
+   "lr": 0.001,
+   "weight_decay": 0.0001,
+   "batch": 1024,
+   "max_epochs": 30,
+   "patience": 3,
+   "cnn_channels": 16,
+   "cnn_dilations": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "cnn_kernel": 3,
+   "cnn_head": 32
+  }
+ }
+}

@@ -1,0 +1,4 @@
+hypothesis,test,alternative,n_symbols,spearman_symbol_means,p_exact_one_sided,supported_at_0.05,per_day_spearman_mean,per_day_spearman_lo,per_day_spearman_hi,n_days,n_days_in_predicted_direction
+exploratory,"rel tick vs OBI hit rate on non-zero moves, 100 ms",greater,9,-0.183333,0.693298,False,-0.266667,-0.383132,-0.150201,10,1
+exploratory,rel tick vs queue at touch in seconds of traded volume,greater,9,0.833333,0.0041336,True,0.628333,0.536834,0.719832,10,10
+exploratory,"rel tick vs markout τ=1 s of short-queue fills, proportional",greater,9,-0.85,0.997746,False,-0.851667,-0.919046,-0.784287,10,0

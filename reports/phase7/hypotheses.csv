@@ -1,0 +1,10 @@
+hypothesis,criterion,count,of,supported,queue_model
+H30,"S0 PnL per fill CI < 0, every symbol, both models",18,18,True,
+H31,S1 - S0 PnL per fill CI > 0 on >= 7 of 9,0,9,False,pessimistic
+H31,S1 - S0 PnL per fill CI > 0 on >= 7 of 9,0,9,False,proportional
+H32,"S1 PnL per fill CI < 0, every symbol, both models",18,18,True,
+H33,S0 L=50 - L=1 PnL per fill CI < 0 on >= 7 of 9,9,9,True,pessimistic
+H33,S0 L=50 - L=1 PnL per fill CI < 0 on >= 7 of 9,7,9,True,proportional
+H34a,"S0 spread + adverse(1 s) CI < 0, every symbol, both models",18,18,True,
+H34b,fast component >= half of total loss per fill on >= 7 of 9,9,9,True,pessimistic
+H34b,fast component >= half of total loss per fill on >= 7 of 9,9,9,True,proportional

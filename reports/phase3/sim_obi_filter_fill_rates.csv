@@ -1,0 +1,15 @@
+queue_model,fill_rate,se,lo,hi,n_days,filter
+pessimistic,0.0610638,0.00939633,0.042647,0.0794806,10,favourable (sign only)
+proportional,0.0698036,0.0110335,0.048178,0.0914293,10,favourable (sign only)
+pessimistic,0.247443,0.0265453,0.195414,0.299472,10,unfavourable (sign only)
+proportional,0.285161,0.0318232,0.222788,0.347535,10,unfavourable (sign only)
+pessimistic,0.0466972,0.00712596,0.0327304,0.0606641,10,"favourable, |OBI| > 0.5"
+proportional,0.0528261,0.00823288,0.0366896,0.0689625,10,"favourable, |OBI| > 0.5"
+pessimistic,0.339388,0.0343975,0.271969,0.406807,10,"unfavourable, |OBI| > 0.5"
+proportional,0.389038,0.040436,0.309783,0.468292,10,"unfavourable, |OBI| > 0.5"
+pessimistic,0.0385488,0.00590995,0.0269652,0.0501323,10,"favourable, |OBI| > 0.8"
+proportional,0.0429749,0.00669625,0.0298502,0.0560996,10,"favourable, |OBI| > 0.8"
+pessimistic,0.458124,0.0363167,0.386944,0.529305,10,"unfavourable, |OBI| > 0.8"
+proportional,0.515982,0.0414675,0.434705,0.597258,10,"unfavourable, |OBI| > 0.8"
+pessimistic,0.154261,0.0178778,0.11922,0.189301,10,none
+proportional,0.177491,0.0213061,0.135731,0.219251,10,none

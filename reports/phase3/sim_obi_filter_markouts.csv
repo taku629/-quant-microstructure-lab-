@@ -1,0 +1,71 @@
+queue_model,tau_ms,mean,se,lo,hi,n_days,filter
+pessimistic,0,-0.0362821,0.0276647,-0.090505,0.0179408,10,favourable (sign only)
+pessimistic,100,-0.646674,0.0151035,-0.676277,-0.617072,10,favourable (sign only)
+pessimistic,1000,-0.877111,0.0244806,-0.925093,-0.829129,10,favourable (sign only)
+pessimistic,5000,-1.01868,0.0251425,-1.06796,-0.969405,10,favourable (sign only)
+pessimistic,30000,-1.04518,0.0468836,-1.13707,-0.953286,10,favourable (sign only)
+proportional,0,-0.0151771,0.021131,-0.0565939,0.0262397,10,favourable (sign only)
+proportional,100,-0.549653,0.0191495,-0.587186,-0.51212,10,favourable (sign only)
+proportional,1000,-0.773216,0.0302141,-0.832436,-0.713997,10,favourable (sign only)
+proportional,5000,-0.908744,0.0327292,-0.972893,-0.844595,10,favourable (sign only)
+proportional,30000,-0.92952,0.0485989,-1.02477,-0.834266,10,favourable (sign only)
+pessimistic,0,-0.0364386,0.0195935,-0.0748418,0.00196462,10,unfavourable (sign only)
+pessimistic,100,-0.413745,0.0147699,-0.442694,-0.384796,10,unfavourable (sign only)
+pessimistic,1000,-0.629491,0.0217265,-0.672075,-0.586907,10,unfavourable (sign only)
+pessimistic,5000,-0.811496,0.0208445,-0.852351,-0.770641,10,unfavourable (sign only)
+pessimistic,30000,-0.881953,0.0374813,-0.955416,-0.808489,10,unfavourable (sign only)
+proportional,0,-0.0228841,0.0151861,-0.0526488,0.00688067,10,unfavourable (sign only)
+proportional,100,-0.344369,0.0149737,-0.373717,-0.315021,10,unfavourable (sign only)
+proportional,1000,-0.551307,0.02246,-0.595329,-0.507286,10,unfavourable (sign only)
+proportional,5000,-0.734116,0.0212743,-0.775813,-0.692418,10,unfavourable (sign only)
+proportional,30000,-0.807822,0.0399493,-0.886122,-0.729521,10,unfavourable (sign only)
+pessimistic,0,-0.0280261,0.0295877,-0.086018,0.0299659,10,"favourable, |OBI| > 0.5"
+pessimistic,100,-0.681299,0.0154172,-0.711516,-0.651081,10,"favourable, |OBI| > 0.5"
+pessimistic,1000,-0.915348,0.028593,-0.971391,-0.859306,10,"favourable, |OBI| > 0.5"
+pessimistic,5000,-1.03763,0.0242249,-1.08511,-0.990144,10,"favourable, |OBI| > 0.5"
+pessimistic,30000,-1.0989,0.0879862,-1.27135,-0.926446,10,"favourable, |OBI| > 0.5"
+proportional,0,-0.00745668,0.0231912,-0.0529115,0.0379982,10,"favourable, |OBI| > 0.5"
+proportional,100,-0.585307,0.0197557,-0.624028,-0.546585,10,"favourable, |OBI| > 0.5"
+proportional,1000,-0.815677,0.0336904,-0.88171,-0.749643,10,"favourable, |OBI| > 0.5"
+proportional,5000,-0.934262,0.029664,-0.992404,-0.876121,10,"favourable, |OBI| > 0.5"
+proportional,30000,-0.987711,0.0834477,-1.15127,-0.824154,10,"favourable, |OBI| > 0.5"
+pessimistic,0,-0.0352467,0.0186646,-0.0718292,0.0013359,10,"unfavourable, |OBI| > 0.5"
+pessimistic,100,-0.37504,0.0133112,-0.40113,-0.34895,10,"unfavourable, |OBI| > 0.5"
+pessimistic,1000,-0.585443,0.0210816,-0.626763,-0.544123,10,"unfavourable, |OBI| > 0.5"
+pessimistic,5000,-0.780718,0.0221624,-0.824156,-0.737279,10,"unfavourable, |OBI| > 0.5"
+pessimistic,30000,-0.849394,0.0380247,-0.923922,-0.774866,10,"unfavourable, |OBI| > 0.5"
+proportional,0,-0.0231023,0.0146916,-0.0518979,0.00569329,10,"unfavourable, |OBI| > 0.5"
+proportional,100,-0.312656,0.0130295,-0.338194,-0.287118,10,"unfavourable, |OBI| > 0.5"
+proportional,1000,-0.514953,0.0208428,-0.555805,-0.474102,10,"unfavourable, |OBI| > 0.5"
+proportional,5000,-0.712284,0.0218217,-0.755054,-0.669513,10,"unfavourable, |OBI| > 0.5"
+proportional,30000,-0.78531,0.039181,-0.862105,-0.708516,10,"unfavourable, |OBI| > 0.5"
+pessimistic,0,-0.0160335,0.0321928,-0.0791314,0.0470643,10,"favourable, |OBI| > 0.8"
+pessimistic,100,-0.679707,0.017353,-0.713719,-0.645696,10,"favourable, |OBI| > 0.8"
+pessimistic,1000,-0.942792,0.0480212,-1.03691,-0.848671,10,"favourable, |OBI| > 0.8"
+pessimistic,5000,-1.09266,0.0742862,-1.23826,-0.947062,10,"favourable, |OBI| > 0.8"
+pessimistic,30000,-1.26127,0.19227,-1.63812,-0.884424,10,"favourable, |OBI| > 0.8"
+proportional,0,0.00231672,0.0260249,-0.048692,0.0533255,10,"favourable, |OBI| > 0.8"
+proportional,100,-0.592432,0.0177654,-0.627252,-0.557612,10,"favourable, |OBI| > 0.8"
+proportional,1000,-0.851787,0.0516996,-0.953118,-0.750456,10,"favourable, |OBI| > 0.8"
+proportional,5000,-0.992689,0.0764757,-1.14258,-0.842796,10,"favourable, |OBI| > 0.8"
+proportional,30000,-1.1589,0.187576,-1.52655,-0.791249,10,"favourable, |OBI| > 0.8"
+pessimistic,0,-0.0346457,0.0181785,-0.0702756,0.000984168,10,"unfavourable, |OBI| > 0.8"
+pessimistic,100,-0.343326,0.0131492,-0.369099,-0.317554,10,"unfavourable, |OBI| > 0.8"
+pessimistic,1000,-0.551084,0.0220602,-0.594322,-0.507846,10,"unfavourable, |OBI| > 0.8"
+pessimistic,5000,-0.754575,0.0261178,-0.805766,-0.703384,10,"unfavourable, |OBI| > 0.8"
+pessimistic,30000,-0.825602,0.0401017,-0.904201,-0.747002,10,"unfavourable, |OBI| > 0.8"
+proportional,0,-0.0243357,0.0147739,-0.0532924,0.00462106,10,"unfavourable, |OBI| > 0.8"
+proportional,100,-0.291392,0.0125916,-0.316072,-0.266713,10,"unfavourable, |OBI| > 0.8"
+proportional,1000,-0.493018,0.0210897,-0.534353,-0.451682,10,"unfavourable, |OBI| > 0.8"
+proportional,5000,-0.697823,0.0248058,-0.746443,-0.649204,10,"unfavourable, |OBI| > 0.8"
+proportional,30000,-0.775457,0.0409132,-0.855647,-0.695268,10,"unfavourable, |OBI| > 0.8"
+pessimistic,0,-0.0365501,0.0211746,-0.0780524,0.00495209,10,none
+pessimistic,100,-0.457527,0.0164857,-0.489839,-0.425215,10,none
+pessimistic,1000,-0.675282,0.0206178,-0.715693,-0.634872,10,none
+pessimistic,5000,-0.850017,0.0188315,-0.886926,-0.813107,10,none
+pessimistic,30000,-0.911166,0.033557,-0.976937,-0.845394,10,none
+proportional,0,-0.0215184,0.0163172,-0.0535002,0.0104634,10,none
+proportional,100,-0.382594,0.0169638,-0.415843,-0.349345,10,none
+proportional,1000,-0.591852,0.0224977,-0.635948,-0.547757,10,none
+proportional,5000,-0.765843,0.0205795,-0.806179,-0.725508,10,none
+proportional,30000,-0.828956,0.0363882,-0.900277,-0.757635,10,none

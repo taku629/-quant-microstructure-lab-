@@ -1,0 +1,6 @@
+hypothesis,criterion,ci_above_0,ci_below_0,of,supported
+H41,"GBM full n=16 - n=2, 100 ms: CI > 0 on >= 3 of 4",4,0,4,True
+H42,"CNN n=16 - n=2, 100 ms: CI > 0 on >= 3 of 4",3,0,4,True
+H43,"[CNN - GBM full] n=16 minus n=2, 100 ms: CI > 0 on >= 3 of 4",3,0,4,True
+H44,"CNN - GBM full at n=16, 100 ms: CI > 0 on 0 of 4",0,0,4,True
+H45,"ridge full n=16 - n=2, 100 ms: CI > 0 on at most 1 of 4",1,0,4,True

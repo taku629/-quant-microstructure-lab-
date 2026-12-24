@@ -1,0 +1,5 @@
+hypothesis,criterion,ensemble,ci_above_0,ci_below_0,of,holds
+H53,seeds 3-5: CI > 0 on >= 3 of 4,seeds 3-5,3,0.0,4,True
+H53,seeds 6-8: CI > 0 on >= 3 of 4,seeds 6-8,3,0.0,4,True
+H54,seeds 0-8: CI > 0 on >= 3 of 4,seeds 0-8,3,0.0,4,True
+H54,seeds 0-8: CI > 0 on >= 3 of 4 with any one test day left out,seeds 0-8,3,,4,True

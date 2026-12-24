@@ -1,0 +1,105 @@
+symbol,test_date,setting,value_4_threads,value_1_core,identical
+BTCUSDT,2023-08-01,"ridge full (wide alpha grid, exploratory) alpha 100ms",1.0,1.0,True
+BTCUSDT,2023-08-01,ridge full alpha 100ms,1.0,1.0,True
+BTCUSDT,2023-08-01,"ridge full (wide alpha grid, exploratory) alpha 500ms",1.0,1.0,True
+BTCUSDT,2023-08-01,ridge full alpha 500ms,1.0,1.0,True
+BTCUSDT,2023-08-01,"ridge full (wide alpha grid, exploratory) alpha 1000ms",1.0,1.0,True
+BTCUSDT,2023-08-01,ridge full alpha 1000ms,1.0,1.0,True
+BTCUSDT,2023-08-01,"ridge full (wide alpha grid, exploratory) alpha 5000ms",1.0,1.0,True
+BTCUSDT,2023-08-01,ridge full alpha 5000ms,1.0,1.0,True
+BTCUSDT,2023-08-01,GBM iterations 100ms,31,31,True
+BTCUSDT,2023-08-01,GBM iterations 500ms,17,17,True
+BTCUSDT,2023-08-01,GBM iterations 1000ms,14,14,True
+BTCUSDT,2023-08-01,GBM iterations 5000ms,14,14,True
+BTCUSDT,2023-08-01,ridge window alpha 100ms,1.0,1.0,True
+BTCUSDT,2023-08-01,"ridge window (wide alpha grid, exploratory) alpha 100ms",1.0,1.0,True
+BTCUSDT,2023-08-01,ridge window alpha 500ms,1.0,1.0,True
+BTCUSDT,2023-08-01,"ridge window (wide alpha grid, exploratory) alpha 500ms",10.0,10.0,True
+BTCUSDT,2023-08-01,ridge window alpha 1000ms,1.0,1.0,True
+BTCUSDT,2023-08-01,"ridge window (wide alpha grid, exploratory) alpha 1000ms",100.0,100.0,True
+BTCUSDT,2023-08-01,ridge window alpha 5000ms,1.0,1.0,True
+BTCUSDT,2023-08-01,"ridge window (wide alpha grid, exploratory) alpha 5000ms",10.0,10.0,True
+BTCUSDT,2023-08-01,MLP seed 0 best epoch,3,3,True
+BTCUSDT,2023-08-01,MLP seed 0 epochs run,6,6,True
+BTCUSDT,2023-08-01,MLP seed 1 best epoch,4,4,True
+BTCUSDT,2023-08-01,MLP seed 1 epochs run,7,7,True
+BTCUSDT,2023-08-01,MLP seed 2 best epoch,7,7,True
+BTCUSDT,2023-08-01,MLP seed 2 epochs run,10,10,True
+BTCUSDT,2023-08-01,CNN seed 0 best epoch,12,12,True
+BTCUSDT,2023-08-01,CNN seed 0 epochs run,15,15,True
+BTCUSDT,2023-08-01,CNN seed 1 best epoch,9,9,True
+BTCUSDT,2023-08-01,CNN seed 1 epochs run,12,12,True
+BTCUSDT,2023-08-01,CNN seed 2 best epoch,7,7,True
+BTCUSDT,2023-08-01,CNN seed 2 epochs run,10,10,True
+BTCUSDT,2023-08-01,predictions ridge full 100ms,510a5d3616d5,510a5d3616d5,True
+BTCUSDT,2023-08-01,predictions ridge full 500ms,c3da4695a7d9,c3da4695a7d9,True
+BTCUSDT,2023-08-01,predictions ridge full 1000ms,11d2277c2f2a,11d2277c2f2a,True
+BTCUSDT,2023-08-01,predictions ridge full 5000ms,bb91bcdd5f30,bb91bcdd5f30,True
+BTCUSDT,2023-08-01,predictions GBM full 100ms,8e1cc777a53c,8e1cc777a53c,True
+BTCUSDT,2023-08-01,predictions GBM full 500ms,c89441fa58c8,c89441fa58c8,True
+BTCUSDT,2023-08-01,predictions GBM full 1000ms,7aa7654be7d2,7aa7654be7d2,True
+BTCUSDT,2023-08-01,predictions GBM full 5000ms,715255f8c2f7,715255f8c2f7,True
+BTCUSDT,2023-08-01,predictions ridge window 100ms,e8328c702e61,e8328c702e61,True
+BTCUSDT,2023-08-01,predictions ridge window 500ms,dbd339cbc696,dbd339cbc696,True
+BTCUSDT,2023-08-01,predictions ridge window 1000ms,78b3eb481a74,78b3eb481a74,True
+BTCUSDT,2023-08-01,predictions ridge window 5000ms,81c0a33dc5b4,81c0a33dc5b4,True
+BTCUSDT,2023-08-01,predictions MLP seed 0,fd67044d4264,fd67044d4264,True
+BTCUSDT,2023-08-01,predictions MLP seed 1,3df039b168db,3df039b168db,True
+BTCUSDT,2023-08-01,predictions MLP seed 2,afab0c7dc93b,afab0c7dc93b,True
+BTCUSDT,2023-08-01,predictions MLP,9b8f29553e58,9b8f29553e58,True
+BTCUSDT,2023-08-01,predictions CNN seed 0,e43fcb055709,973367ef1316,False
+BTCUSDT,2023-08-01,predictions CNN seed 1,57c81000f307,fa9bd01cf8c9,False
+BTCUSDT,2023-08-01,predictions CNN seed 2,c162ed212b8b,ecdc77a10f0c,False
+BTCUSDT,2023-08-01,predictions CNN,11a37cd24916,6b8c0d1cd80b,False
+DOGEUSDT,2024-03-01,"ridge full (wide alpha grid, exploratory) alpha 100ms",1.0,1.0,True
+DOGEUSDT,2024-03-01,ridge full alpha 100ms,1.0,1.0,True
+DOGEUSDT,2024-03-01,"ridge full (wide alpha grid, exploratory) alpha 500ms",1.0,1.0,True
+DOGEUSDT,2024-03-01,ridge full alpha 500ms,1.0,1.0,True
+DOGEUSDT,2024-03-01,"ridge full (wide alpha grid, exploratory) alpha 1000ms",1.0,1.0,True
+DOGEUSDT,2024-03-01,ridge full alpha 1000ms,1.0,1.0,True
+DOGEUSDT,2024-03-01,"ridge full (wide alpha grid, exploratory) alpha 5000ms",0.1,0.1,True
+DOGEUSDT,2024-03-01,ridge full alpha 5000ms,0.1,0.1,True
+DOGEUSDT,2024-03-01,GBM iterations 100ms,98,98,True
+DOGEUSDT,2024-03-01,GBM iterations 500ms,30,30,True
+DOGEUSDT,2024-03-01,GBM iterations 1000ms,29,29,True
+DOGEUSDT,2024-03-01,GBM iterations 5000ms,28,28,True
+DOGEUSDT,2024-03-01,ridge window alpha 100ms,1.0,1.0,True
+DOGEUSDT,2024-03-01,"ridge window (wide alpha grid, exploratory) alpha 100ms",1.0,1.0,True
+DOGEUSDT,2024-03-01,ridge window alpha 500ms,0.1,0.1,True
+DOGEUSDT,2024-03-01,"ridge window (wide alpha grid, exploratory) alpha 500ms",0.1,0.1,True
+DOGEUSDT,2024-03-01,ridge window alpha 1000ms,0.1,0.1,True
+DOGEUSDT,2024-03-01,"ridge window (wide alpha grid, exploratory) alpha 1000ms",0.1,0.1,True
+DOGEUSDT,2024-03-01,ridge window alpha 5000ms,0.1,0.1,True
+DOGEUSDT,2024-03-01,"ridge window (wide alpha grid, exploratory) alpha 5000ms",0.1,0.1,True
+DOGEUSDT,2024-03-01,MLP seed 0 best epoch,7,7,True
+DOGEUSDT,2024-03-01,MLP seed 0 epochs run,10,10,True
+DOGEUSDT,2024-03-01,MLP seed 1 best epoch,4,4,True
+DOGEUSDT,2024-03-01,MLP seed 1 epochs run,7,7,True
+DOGEUSDT,2024-03-01,MLP seed 2 best epoch,3,3,True
+DOGEUSDT,2024-03-01,MLP seed 2 epochs run,6,6,True
+DOGEUSDT,2024-03-01,CNN seed 0 best epoch,7,7,True
+DOGEUSDT,2024-03-01,CNN seed 0 epochs run,10,10,True
+DOGEUSDT,2024-03-01,CNN seed 1 best epoch,8,8,True
+DOGEUSDT,2024-03-01,CNN seed 1 epochs run,11,11,True
+DOGEUSDT,2024-03-01,CNN seed 2 best epoch,9,9,True
+DOGEUSDT,2024-03-01,CNN seed 2 epochs run,12,12,True
+DOGEUSDT,2024-03-01,predictions ridge full 100ms,1bec9ce690e6,1bec9ce690e6,True
+DOGEUSDT,2024-03-01,predictions ridge full 500ms,090f48c81e76,090f48c81e76,True
+DOGEUSDT,2024-03-01,predictions ridge full 1000ms,49757e223c0d,49757e223c0d,True
+DOGEUSDT,2024-03-01,predictions ridge full 5000ms,3d29a41d92ce,3d29a41d92ce,True
+DOGEUSDT,2024-03-01,predictions GBM full 100ms,977df484a834,977df484a834,True
+DOGEUSDT,2024-03-01,predictions GBM full 500ms,de2a3dfa2f29,de2a3dfa2f29,True
+DOGEUSDT,2024-03-01,predictions GBM full 1000ms,4a61c8a7029a,4a61c8a7029a,True
+DOGEUSDT,2024-03-01,predictions GBM full 5000ms,c1adf622a070,c1adf622a070,True
+DOGEUSDT,2024-03-01,predictions ridge window 100ms,18715fd37833,18715fd37833,True
+DOGEUSDT,2024-03-01,predictions ridge window 500ms,a582a7a979b0,a582a7a979b0,True
+DOGEUSDT,2024-03-01,predictions ridge window 1000ms,35b8070bbd95,35b8070bbd95,True
+DOGEUSDT,2024-03-01,predictions ridge window 5000ms,eba4bc8d2c4f,eba4bc8d2c4f,True
+DOGEUSDT,2024-03-01,predictions MLP seed 0,5d26e5431ddf,5d26e5431ddf,True
+DOGEUSDT,2024-03-01,predictions MLP seed 1,31c739963cde,31c739963cde,True
+DOGEUSDT,2024-03-01,predictions MLP seed 2,1beb4afb6c37,1beb4afb6c37,True
+DOGEUSDT,2024-03-01,predictions MLP,30ea96f650e7,30ea96f650e7,True
+DOGEUSDT,2024-03-01,predictions CNN seed 0,e9b7582b1c1f,9593b3b32021,False
+DOGEUSDT,2024-03-01,predictions CNN seed 1,66990bf31659,3c119eb1158b,False
+DOGEUSDT,2024-03-01,predictions CNN seed 2,b7e65bc81d4d,fae29fb37e0f,False
+DOGEUSDT,2024-03-01,predictions CNN,bf5323897c70,a8c66da6311a,False

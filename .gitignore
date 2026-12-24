@@ -1,0 +1,10 @@
+# Raw/processed market data must never be committed (third-party licence).
+data/
+*.csv.gz
+*.parquet
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/

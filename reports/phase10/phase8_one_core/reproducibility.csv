@@ -1,0 +1,47 @@
+symbol,test_date,item,identical
+BTCUSDT,2023-08-01,predictions ridge full 100ms,True
+BTCUSDT,2023-08-01,predictions ridge full 500ms,True
+BTCUSDT,2023-08-01,predictions ridge full 1000ms,True
+BTCUSDT,2023-08-01,predictions ridge full 5000ms,True
+BTCUSDT,2023-08-01,predictions GBM full 100ms,True
+BTCUSDT,2023-08-01,predictions GBM full 500ms,True
+BTCUSDT,2023-08-01,predictions GBM full 1000ms,True
+BTCUSDT,2023-08-01,predictions GBM full 5000ms,True
+BTCUSDT,2023-08-01,predictions ridge window 100ms,True
+BTCUSDT,2023-08-01,predictions ridge window 500ms,True
+BTCUSDT,2023-08-01,predictions ridge window 1000ms,True
+BTCUSDT,2023-08-01,predictions ridge window 5000ms,True
+BTCUSDT,2023-08-01,predictions MLP seed 0,True
+BTCUSDT,2023-08-01,predictions MLP seed 1,True
+BTCUSDT,2023-08-01,predictions MLP seed 2,True
+BTCUSDT,2023-08-01,predictions MLP,True
+BTCUSDT,2023-08-01,predictions CNN seed 0,True
+BTCUSDT,2023-08-01,predictions CNN seed 1,True
+BTCUSDT,2023-08-01,predictions CNN seed 2,True
+BTCUSDT,2023-08-01,predictions CNN,True
+BTCUSDT,2023-08-01,all R² values,True
+BTCUSDT,2023-08-01,thresholds and settings,True
+BTCUSDT,2023-08-01,withdrawal flags,True
+DOGEUSDT,2024-03-01,predictions ridge full 100ms,True
+DOGEUSDT,2024-03-01,predictions ridge full 500ms,True
+DOGEUSDT,2024-03-01,predictions ridge full 1000ms,True
+DOGEUSDT,2024-03-01,predictions ridge full 5000ms,True
+DOGEUSDT,2024-03-01,predictions GBM full 100ms,True
+DOGEUSDT,2024-03-01,predictions GBM full 500ms,True
+DOGEUSDT,2024-03-01,predictions GBM full 1000ms,True
+DOGEUSDT,2024-03-01,predictions GBM full 5000ms,True
+DOGEUSDT,2024-03-01,predictions ridge window 100ms,True
+DOGEUSDT,2024-03-01,predictions ridge window 500ms,True
+DOGEUSDT,2024-03-01,predictions ridge window 1000ms,True
+DOGEUSDT,2024-03-01,predictions ridge window 5000ms,True
+DOGEUSDT,2024-03-01,predictions MLP seed 0,True
+DOGEUSDT,2024-03-01,predictions MLP seed 1,True
+DOGEUSDT,2024-03-01,predictions MLP seed 2,True
+DOGEUSDT,2024-03-01,predictions MLP,True
+DOGEUSDT,2024-03-01,predictions CNN seed 0,True
+DOGEUSDT,2024-03-01,predictions CNN seed 1,True
+DOGEUSDT,2024-03-01,predictions CNN seed 2,True
+DOGEUSDT,2024-03-01,predictions CNN,True
+DOGEUSDT,2024-03-01,all R² values,True
+DOGEUSDT,2024-03-01,thresholds and settings,True
+DOGEUSDT,2024-03-01,withdrawal flags,True

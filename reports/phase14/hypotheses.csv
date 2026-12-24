@@ -1,0 +1,7 @@
+hypothesis,comparison,criterion,mean,lo,hi,pooled_holds,count,count_holds,holds,old_mean,threshold
+H58,GBM full - ridge full,(a) pooled lower end > 0 and (b) CI > 0 on >= 7 of 9,0.0173694,0.0128375,0.0219012,True,9,True,True,,
+H59,CNN - ridge full,(a) pooled lower end > 0 and (b) CI > 0 on >= 7 of 9,0.0108544,0.00647209,0.0152368,True,6,False,False,,
+H60,GBM full - CNN,(a) pooled lower end > 0 and (b) CNN - GBM full CI > 0 on at most 2 of 9,0.00651494,0.00315498,0.00987491,True,0,True,True,,
+H61,GBM full - ridge full,new pooled mean >= 0.5 x old pooled mean (point estimates),0.0173694,-0.00731895,0.0051339,,,,True,0.0184619,0.00923095
+H62,CNN - ridge full,new pooled mean >= 0.5 x old pooled mean (point estimates),0.0108544,-0.00578179,0.00630863,,,,True,0.010591,0.0052955
+H63,GBM full - CNN,new pooled mean >= 0.5 x old pooled mean (point estimates),0.00651494,-0.00601605,0.00330416,,,,True,0.00787089,0.00393545

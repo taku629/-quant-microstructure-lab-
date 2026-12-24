@@ -1,0 +1,7 @@
+queue_model,q0_tercile,q0
+pessimistic,short,0.241
+pessimistic,medium,1.7
+pessimistic,long,5.899
+proportional,short,0.272
+proportional,medium,1.753
+proportional,long,5.822

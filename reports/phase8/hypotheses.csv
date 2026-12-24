@@ -1,0 +1,9 @@
+hypothesis,criterion,count,of,supported
+H35,"GBM full - ridge full, 100 ms: CI > 0 on >= 7 of 9",9,9,True
+H36,"CNN - ridge full, 100 ms: CI > 0 on >= 7 of 9",7,9,True
+H37,"CNN - GBM full, 100 ms: CI > 0 on at most 2 of 9",0,9,True
+H38,"ridge window - ridge full, 100 ms: CI > 0 on >= 7 of 9",0,9,False
+H39,GBM full - ridge full: gain at 5 s < gain at 100 ms (point estimates) on >= 7 of 9,9,9,True
+H39,CNN - ridge full: gain at 5 s < gain at 100 ms (point estimates) on >= 7 of 9,9,9,True
+H40,"S1 (CNN forecast) - S0 PnL per fill, pessimistic: CI > 0 on at most 2 of 9",0,9,True
+H40,"S1 (CNN forecast) - S0 PnL per fill, proportional: CI > 0 on at most 2 of 9",0,9,True

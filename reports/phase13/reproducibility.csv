@@ -1,0 +1,14 @@
+symbol,test_date,item,identical
+DOGEUSDT,2024-03-01,predictions CNN seed 0,True
+DOGEUSDT,2024-03-01,predictions CNN seed 1,True
+DOGEUSDT,2024-03-01,predictions CNN seed 2,True
+DOGEUSDT,2024-03-01,predictions CNN seed 3,True
+DOGEUSDT,2024-03-01,predictions CNN seed 4,True
+DOGEUSDT,2024-03-01,predictions CNN seed 5,True
+DOGEUSDT,2024-03-01,predictions CNN seed 6,True
+DOGEUSDT,2024-03-01,predictions CNN seed 7,True
+DOGEUSDT,2024-03-01,predictions CNN seed 8,True
+DOGEUSDT,2024-03-01,predictions CNN,True
+DOGEUSDT,2024-03-01,all R² values,True
+DOGEUSDT,2024-03-01,chosen settings,True
+DOGEUSDT,2024-03-01,stored test predictions,True

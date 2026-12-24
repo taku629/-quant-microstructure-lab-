@@ -1,0 +1,37 @@
+symbol,test_date,age_days,item,identical
+BTCUSDT,2023-11-23,12,predictions ridge full 100ms,True
+BTCUSDT,2023-11-23,12,predictions ridge full 500ms,True
+BTCUSDT,2023-11-23,12,predictions ridge full 1000ms,True
+BTCUSDT,2023-11-23,12,predictions ridge full 5000ms,True
+BTCUSDT,2023-11-23,12,predictions GBM full 100ms,True
+BTCUSDT,2023-11-23,12,predictions GBM full 500ms,True
+BTCUSDT,2023-11-23,12,predictions GBM full 1000ms,True
+BTCUSDT,2023-11-23,12,predictions GBM full 5000ms,True
+BTCUSDT,2023-11-23,12,predictions ridge window 100ms,True
+BTCUSDT,2023-11-23,12,predictions ridge window 500ms,True
+BTCUSDT,2023-11-23,12,predictions ridge window 1000ms,True
+BTCUSDT,2023-11-23,12,predictions ridge window 5000ms,True
+BTCUSDT,2023-11-23,12,predictions CNN seed 0,True
+BTCUSDT,2023-11-23,12,predictions CNN seed 1,True
+BTCUSDT,2023-11-23,12,predictions CNN seed 2,True
+BTCUSDT,2023-11-23,12,predictions CNN,True
+BTCUSDT,2023-11-23,12,all R² values,True
+BTCUSDT,2023-11-23,12,chosen settings,True
+ADAUSDT,2023-11-30,4,predictions ridge full 100ms,True
+ADAUSDT,2023-11-30,4,predictions ridge full 500ms,True
+ADAUSDT,2023-11-30,4,predictions ridge full 1000ms,True
+ADAUSDT,2023-11-30,4,predictions ridge full 5000ms,True
+ADAUSDT,2023-11-30,4,predictions GBM full 100ms,True
+ADAUSDT,2023-11-30,4,predictions GBM full 500ms,True
+ADAUSDT,2023-11-30,4,predictions GBM full 1000ms,True
+ADAUSDT,2023-11-30,4,predictions GBM full 5000ms,True
+ADAUSDT,2023-11-30,4,predictions ridge window 100ms,True
+ADAUSDT,2023-11-30,4,predictions ridge window 500ms,True
+ADAUSDT,2023-11-30,4,predictions ridge window 1000ms,True
+ADAUSDT,2023-11-30,4,predictions ridge window 5000ms,True
+ADAUSDT,2023-11-30,4,predictions CNN seed 0,True
+ADAUSDT,2023-11-30,4,predictions CNN seed 1,True
+ADAUSDT,2023-11-30,4,predictions CNN seed 2,True
+ADAUSDT,2023-11-30,4,predictions CNN,True
+ADAUSDT,2023-11-30,4,all R² values,True
+ADAUSDT,2023-11-30,4,chosen settings,True
